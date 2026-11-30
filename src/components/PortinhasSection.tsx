@@ -27,6 +27,32 @@ const CATEGORY_LABEL: Record<PortinhaUnit["category"], string> = {
   delivery: "Delivery Only",
 };
 
+function UnitPhotoFrame({ unit }: { unit: PortinhaUnit }) {
+  const [failed, setFailed] = useState(false);
+
+  if (!unit.imageSrc || failed) {
+    return null;
+  }
+
+  return (
+    <div className="p-3 pb-0">
+      <div className="relative aspect-[4/3] w-full rounded-xl border-2 border-[#0047AB] shadow-[3px_3px_0px_#0047AB] overflow-hidden bg-white">
+        <Image
+          src={unit.imageSrc}
+          alt={unit.imageAlt ?? unit.name}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 380px"
+          className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+          onError={() => setFailed(true)}
+        />
+        <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#0047AB] text-white text-[10px] font-extrabold uppercase tracking-wider border border-white">
+          {unit.name}
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export function PortinhasSection() {
   const [activeFilter, setActiveFilter] = useState<FilterOption>("all");
 
@@ -100,7 +126,7 @@ export function PortinhasSection() {
           })}
         </div>
 
-        {/* Grid de Unidades — Topo Listrado + Foto Real na Portinha Brooklin */}
+        {/* Grid de Unidades — Topo Listrado + Foto Real em Moldura Retrô */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredUnits.map((unit) => (
             <article
@@ -114,21 +140,8 @@ export function PortinhasSection() {
                   className="h-3.5 w-full bg-patties-awning border-b-2 border-[#0047AB]"
                 />
 
-                {/* Foto Real quando disponível (Portinha Brooklin) */}
-                {unit.imageSrc && (
-                  <div className="relative h-56 w-full border-b-2 border-[#0047AB] overflow-hidden bg-white">
-                    <Image
-                      src={unit.imageSrc}
-                      alt={unit.imageAlt ?? unit.name}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 380px"
-                      className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#0047AB] text-white text-[10px] font-extrabold uppercase tracking-wider border border-white">
-                      Foto Real da Portinha
-                    </span>
-                  </div>
-                )}
+                {/* Foto Real com Moldura Retrô */}
+                <UnitPhotoFrame unit={unit} />
 
                 <div className="p-5 sm:p-6 space-y-4">
                   <div className="flex items-center justify-between gap-2">

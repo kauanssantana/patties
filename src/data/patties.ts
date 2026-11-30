@@ -17,17 +17,6 @@ export interface BurgerItem {
   highlights: string[];
 }
 
-export interface CollabItem {
-  id: string;
-  edition: string;
-  year: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  badgeColor: "mustard" | "red" | "blue";
-  collectibles: string[];
-}
-
 export interface PortinhaUnit {
   id: string;
   name: string;
@@ -133,42 +122,6 @@ export const CLASSIC_ITEMS: BurgerItem[] = [
   },
 ];
 
-export const COLLABS_DATA: CollabItem[] = [
-  {
-    id: "bob-esponja",
-    edition: "Collab Histórica",
-    year: "2021",
-    title: "Bikini Combo • Bob Esponja",
-    subtitle: "Fenda do Biquíni em SP",
-    description:
-      "Uma das collabs mais lembradas do Brasil: sanduíche temático, batatas hash brown quadradinhas, copos do Balde de Lixo do Plankton e boné + meias do Siri Cascudo.",
-    badgeColor: "mustard",
-    collectibles: ["Hash Brown Quadrada", "Copo Chum Bucket", "Boné Siri Cascudo"],
-  },
-  {
-    id: "lendas-paulistanas",
-    edition: "Edição Especial SP",
-    year: "Sazonal",
-    title: "Lendas Paulistanas",
-    subtitle: "Homenagem à nossa cidade",
-    description:
-      "Uma declaração de amor a São Paulo celebrando ícones clássicos da gastronomia de rua e botecos tradicionais paulistanos, reinterpretados no jeito ultra-smashed.",
-    badgeColor: "red",
-    collectibles: ["Receitas de SP", "Embalagem Colecionável", "Tiragem Limitada"],
-  },
-  {
-    id: "patties-legends",
-    edition: "Série Internacional",
-    year: "Sazonal",
-    title: "Patties Legends",
-    subtitle: "Tributo aos Diners Clássicos",
-    description:
-      "Mergulho profundo nas lanchonetes lendárias dos Estados Unidos para trazer técnicas históricas de chapa, cebola caramelizada na pressão e pães clássicos.",
-    badgeColor: "blue",
-    collectibles: ["Chapa Old School", "Selos Exclusivos", "Alma Retrô"],
-  },
-];
-
 export const PORTINHAS_DATA: PortinhaUnit[] = [
   {
     id: "brooklin",
@@ -179,7 +132,7 @@ export const PORTINHAS_DATA: PortinhaUnit[] = [
     hours: ["Seg a Qui: 11h30 às 22h", "Sex a Dom: 11h30 às 23h"],
     note: "Toldo azul listrado clássico no coração do Brooklin para almoço rápido ou larica noturna.",
     imageSrc: "/patties-burguer-frente-loja-brooklin.jpg",
-    imageAlt: "Fachada real da Portinha Patties Brooklin",
+    imageAlt: "Foto real da unidade Portinha Brooklin",
     orderUrl: "https://www.ifood.com.br/",
   },
   {
@@ -190,6 +143,8 @@ export const PORTINHAS_DATA: PortinhaUnit[] = [
     address: "Rua dos Pinheiros, 476 — Pinheiros, São Paulo - SP",
     hours: ["Seg a Qui: 12h às 22h", "Sex a Dom: 12h às 23h"],
     note: "A nossa primeira portinha de rua: pediu no balcão, pegou o saquinho e foi ser feliz.",
+    imageSrc: "/patties-pinheiros.jpg",
+    imageAlt: "Foto real da unidade Portinha Pinheiros",
     orderUrl: "https://www.ifood.com.br/",
   },
   {
@@ -200,25 +155,44 @@ export const PORTINHAS_DATA: PortinhaUnit[] = [
     address: "Av. Rebouças, 3970 — 3º Piso (Praça de Alimentação)",
     hours: ["Seg a Sáb: 10h às 22h", "Dom e Feriados: 12h às 22h"],
     note: "Chapa quente no meio do rolê com retirada rápida no balcão.",
+    imageSrc: "/patties-eldorado.jpg",
+    imageAlt: "Foto real da unidade Shopping Eldorado",
     orderUrl: "https://www.ifood.com.br/",
   },
   {
     id: "sp-market",
     name: "Shopping SP Market",
     category: "shopping",
-    neighborhood: "Zona Sul • SP",
-    address: "Av. das Nações Unidas, 22.540 — Térreo (em frente ao Parque da Mônica)",
-    hours: ["Seg a Sáb: 10h às 22h", "Dom e Feriados: 12h às 22h"],
+    neighborhood: "Jurubatuba • SP",
+    address: "Av. das Nações Unidas, 22540 – Jurubatuba, São Paulo – SP",
+    hours: [
+      "Segunda a sábado: 10h às 22h",
+      "Domingos: 11h às 22h",
+    ],
+    imageSrc: "/patties-sp.jpg",
+    imageAlt: "Foto real da unidade Shopping SP Market em Jurubatuba",
     orderUrl: "https://www.ifood.com.br/",
   },
   {
-    id: "taboao-tambore",
-    name: "Taboão & Tamboré",
+    id: "taboao",
+    name: "Shopping Taboão",
     category: "shopping",
-    neighborhood: "Grande São Paulo",
-    address:
-      "Shopping Taboão (Av. Taboão da Serra, 2643) & Shopping Tamboré (Av. Piracema, 669)",
+    neighborhood: "Taboão da Serra • SP",
+    address: "Rodovia Régis Bittencourt, km 271,5 (Av. Taboão da Serra, 2643)",
     hours: ["Seg a Sáb: 10h às 22h", "Dom e Feriados: 12h às 22h"],
+    imageSrc: "/patties-taboao.jpg",
+    imageAlt: "Foto real da unidade Shopping Taboão",
+    orderUrl: "https://www.ifood.com.br/",
+  },
+  {
+    id: "tambore",
+    name: "Shopping Tamboré",
+    category: "shopping",
+    neighborhood: "Barueri • Grande SP",
+    address: "Av. Piracema, 669 — Tamboré, Barueri - SP",
+    hours: ["Seg a Sáb: 10h às 22h", "Dom e Feriados: 12h às 22h"],
+    imageSrc: "/patties-tambore.jpg",
+    imageAlt: "Foto real da unidade Shopping Tamboré",
     orderUrl: "https://www.ifood.com.br/",
   },
   {
@@ -229,6 +203,8 @@ export const PORTINHAS_DATA: PortinhaUnit[] = [
     address: "Terminal 2 — Área de Embarque (pós-raio-X)",
     hours: ["Todos os dias: conforme voos do Terminal 2"],
     note: "Para embarcar com um ultrasmash quentinho na mão.",
+    imageSrc: "/patties-guarulhos.jpg",
+    imageAlt: "Foto real da unidade Aeroporto de Guarulhos Terminal 2",
     orderUrl: "https://www.ifood.com.br/",
   },
   {

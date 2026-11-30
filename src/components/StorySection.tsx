@@ -29,7 +29,7 @@ export function StorySection() {
               </span>
               <div>
                 <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#F5B800]">
-                  Manifesto Patties • Carta do Henrique
+                  Sobre Nós • CPF, não CNPJ
                 </p>
                 <h2 className="font-display font-black text-2xl sm:text-3xl leading-none">
                   Quem Somos Nozes
@@ -38,7 +38,7 @@ export function StorySection() {
             </div>
 
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#0047AB] text-xs font-extrabold uppercase tracking-wider border-2 border-[#F5B800] whitespace-nowrap">
-              Born in Brazil. Built for the World.
+              Democrático, Simples e Fresco
             </span>
           </div>
 
@@ -46,28 +46,51 @@ export function StorySection() {
           <div className="p-6 sm:p-10 lg:p-12 grid md:grid-cols-12 gap-8 items-start">
             <div className="md:col-span-8 space-y-5 text-base sm:text-[17px] leading-relaxed text-[#0B192C]">
               <p className="font-display font-bold text-xl sm:text-2xl text-[#0047AB]">
-                Oi, vizinho! Senta aí que a chapa já tá quente.
+                Oi, vizinho! Puxa um banquinho aí que essa história é nossa.
               </p>
 
+              {/* Pilar 1: A origem do cheeseburger */}
               <p>
-                Aqui é o Henrique falando direto com você. A gente sempre
-                acreditou que hambúrguer bom não precisa de discurso engessado
-                nem de nome difícil no cardápio. Aqui o papo é{" "}
-                <strong className="text-[#0047AB]">CPF, não CNPJ</strong>: por
-                trás de cada portinha listrada tem gente apaixonada, testando
-                ponto de chapa, ajustando a maciez do pão e vibrando quando você
-                dá aquela primeira mordida e faz cara de &ldquo;caramba, isso
-                aqui tá bom demais&rdquo;.
+                Você sabia que especialistas consideram o{" "}
+                <strong className="text-[#0047AB]">cheeseburger</strong> a
+                comida que mais moldou a sociedade moderna? Não é à toa que são
+                mais de <strong>20 bilhões de burgers vendidos por ano</strong>{" "}
+                no mundo inteiro. Lá atrás, o padrão original do &ldquo;hambúrguer
+                perfeito&rdquo; tinha uma regra de ouro: pão, carne e queijo em
+                fatias proporcionais, pensadas para você sentir todos os
+                ingredientes juntos, em equilíbrio perfeito a cada mordida.
               </p>
 
+              {/* Pilar 2: Resgate da essência raiz */}
               <p>
-                Quando trouxemos o <strong>ultra-smashed</strong> pra valer pro
-                Brasil, a ideia era resgatar a alma das antigas lanchonetes:
-                bolinha de carne fresca prensada com vontade na chapa quente até
-                caramelizar e criar aquela rendinha crocante irresistível nas
-                bordas. Tudo simples, rápido, honesto e feito com cuidado
-                artesanal de ponta a ponta.
+                Com a industrialização das grandes redes, muita coisa foi ficando
+                padronizada demais e sem alma. O Patties nasceu justamente para
+                não deixar morrer o <strong>burger raiz</strong> — aquele
+                clássico de verdade que você abre o papel e já tem queijo
+                grudado nele. Aqui a gente costuma dizer:{" "}
+                <strong className="text-[#0047AB]">
+                  &ldquo;quanto mais amassadinho e feio, mais bonito&rdquo;
+                </strong>
+                . É a carne prensada bem fininha na chapa pelando até virar
+                crosta rendada, abraçada pelo pão macio e pelo queijo derretendo.
               </p>
+
+              {/* Pilar 3: O jeito de consumir (Sem garçom e sem Wi-Fi) */}
+              <div className="bg-[#F8F7F3] border-2 border-[#0047AB] rounded-xl p-5 shadow-[4px_4px_0px_#0047AB] space-y-2">
+                <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#D92B2B]">
+                  Sem Garçom • Sem Wi-Fi • Sem Frescura
+                </p>
+                <p className="text-sm sm:text-base text-[#0B192C] font-medium leading-relaxed">
+                  A nossa proposta também resgata a simplicidade de antigamente:
+                  chegar na portinha, pegar sua bag no balcão e comer na praça,
+                  no carro ou sentado na calçada trocando ideia com quem você
+                  gosta. Sem glamour forçado e sem Wi-Fi —{" "}
+                  <strong className="text-[#0047AB]">
+                    DEMOCRÁTICO, SIMPLES E FRESCO
+                  </strong>
+                  . Aqui o papo sempre foi de <strong>CPF, não CNPJ</strong>.
+                </p>
+              </div>
 
               {/* Foto real dos bastidores / equipe */}
               <div className="group bg-[#F8F7F3] border-2 border-[#0047AB] rounded-2xl p-3 shadow-[4px_4px_0px_#0047AB]">
@@ -86,17 +109,18 @@ export function StorySection() {
                       Nos Bastidores da Chapa
                     </span>
                     <h3 className="font-display font-black text-xl text-[#0047AB] leading-snug">
-                      Gente cuidando do seu saquinho como se fosse pra um amigo.
+                      Gente cuidando da sua bag como se fosse pra um amigo.
                     </h3>
                     <p className="text-sm text-[#0B192C]/85 font-medium leading-relaxed">
                       Do boné de lanchonete à gravatinha borboleta, cada turno na
-                      chapa tem energia boa, música alta e respeito por quem tá
-                      do outro lado do balcão.
+                      chapa tem energia boa e respeito por quem tá do outro lado
+                      do balcão.
                     </p>
                   </div>
                 </div>
               </div>
 
+              {/* Compromisso Ovos Livres de Gaiolas */}
               <div className="bg-[#F8F7F3] border-2 border-[#0047AB] rounded-xl p-5 shadow-[4px_4px_0px_#0047AB] flex items-start gap-4">
                 <div className="shrink-0 w-11 h-11 rounded-xl bg-[#F5B800] border-2 border-[#0047AB] flex items-center justify-center text-[#0047AB]">
                   <Egg className="w-6 h-6" strokeWidth={2.3} />
@@ -106,10 +130,14 @@ export function StorySection() {
                     Compromisso de Verdade: Ovos 100% Livres de Gaiolas
                   </h3>
                   <p className="text-sm sm:text-base text-[#0B192C]/90 leading-relaxed">
-                    Cuidar de cada detalhe também é olhar pra quem tá antes da
-                    chapa. Por isso, todas as nossas maioneses e receitas usam{" "}
-                    <strong>apenas ovos de galinhas livres de gaiolas</strong>.
-                    É um combinado inegociável da família Patties.
+                    Cuidar de cada detalhe também é olhar pra toda a nossa
+                    cadeia de suprimentos. Por isso, assumimos o compromisso
+                    inegociável de{" "}
+                    <strong>
+                      não utilizar ovos (in natura ou processados) de galinhas
+                      confinadas em gaiolas
+                    </strong>
+                    .
                   </p>
                 </div>
               </div>
@@ -122,7 +150,6 @@ export function StorySection() {
 
             {/* Coluna Lateral: Logo Oficial como Selo + Carimbo Jeito Patties */}
             <div className="md:col-span-4 flex flex-col items-center gap-6 bg-[#F8F7F3] border-2 border-dashed border-[#0047AB] rounded-2xl p-6 text-center">
-              {/* Selo com Logo Oficial */}
               <div className="flex flex-col items-center gap-2">
                 <Image
                   src="/logo.png"
@@ -156,8 +183,8 @@ export function StorySection() {
               </div>
 
               <p className="text-xs font-semibold text-[#0B192C]/75 leading-relaxed">
-                De São Paulo para o mundo, sem perder o jeito caseiro de fazer
-                chapa quente.
+                De São Paulo para a praça, para o carro e para a calçada — sem
+                perder a alma raiz.
               </p>
             </div>
           </div>

@@ -1,3 +1,4 @@
+import { BackToTopButton } from "@/components/BackToTopButton";
 import { Footer } from "@/components/Footer";
 import { GalleryStripSection } from "@/components/GalleryStripSection";
 import { HeroSection } from "@/components/HeroSection";
@@ -18,6 +19,7 @@ export default function Home() {
         <PortinhasSection />
       </main>
       <Footer />
+      <BackToTopButton />
     </div>
   );
 }
