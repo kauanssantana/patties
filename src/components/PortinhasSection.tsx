@@ -1,26 +1,30 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUpRight, Clock, MapPin } from "lucide-react";
+import Image from "next/image";
 import {
-  DELIVERY_CHANNELS,
-  PORTINHAS_DATA,
-  type PortinhaUnit,
-} from "@/data/patties";
+  Clock,
+  ExternalLink,
+  Heart,
+  MapPin,
+  ShoppingBag,
+  Store,
+} from "lucide-react";
+import { PORTINHAS_DATA, type PortinhaUnit } from "@/data/patties";
 
 type FilterOption = "all" | PortinhaUnit["category"];
 
 const FILTERS: { id: FilterOption; label: string }[] = [
-  { id: "all", label: "Todas" },
+  { id: "all", label: "Todas as Unidades" },
   { id: "portinha", label: "Portinhas de Rua" },
   { id: "shopping", label: "Shoppings & Aero" },
-  { id: "delivery", label: "Delivery" },
+  { id: "delivery", label: "Delivery Hubs" },
 ];
 
 const CATEGORY_LABEL: Record<PortinhaUnit["category"], string> = {
-  portinha: "Portinha",
-  shopping: "Shopping & Aero",
-  delivery: "Delivery Hub",
+  portinha: "Portinha Clássica",
+  shopping: "Shopping / Aero",
+  delivery: "Delivery Only",
 };
 
 export function PortinhasSection() {
@@ -34,134 +38,119 @@ export function PortinhasSection() {
   return (
     <section
       id="portinhas"
-      className="scroll-mt-24 py-20 sm:py-28 bg-white border-t border-[#0047AB]/15 px-5 sm:px-8"
+      className="scroll-mt-24 py-16 sm:py-24 bg-white border-t-2 border-[#0047AB]"
     >
-      <div className="max-w-6xl mx-auto space-y-20">
-        {/* Bloco 1: Entregas com Amor */}
-        <div
-          id="entregas"
-          className="scroll-mt-28 pb-16 border-b border-[#0047AB]/15 grid lg:grid-cols-12 gap-10 items-start"
-        >
-          <div className="lg:col-span-5 space-y-4">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0047AB]">
-              Entregas com Amor
-            </p>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#0047AB] leading-tight">
-              Do balcão da portinha direto pra sua casa.
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
+        {/* Cabeçalho */}
+        <div className="grid lg:grid-cols-12 gap-8 items-end">
+          <div className="lg:col-span-8 space-y-3">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0047AB] text-white text-xs font-extrabold uppercase tracking-wider border-2 border-[#0047AB] whitespace-nowrap">
+              <Store className="w-3.5 h-3.5 text-[#F5B800]" />
+              Nossas Portinhas &amp; Delivery
+            </span>
+            <h2 className="font-display font-black text-3xl sm:text-5xl text-[#0047AB] leading-tight">
+              Chegou na portinha, pediu no balcão, saiu feliz.
             </h2>
-            <p className="text-sm sm:text-base font-light text-[#1E293B] leading-relaxed">
-              Cada burger sai da chapa embalado com cuidado para manter a borda
-              crocante e o queijo derretendo até chegar na sua porta.
+            <p className="text-base sm:text-lg text-[#0B192C]/85 font-medium max-w-2xl">
+              As nossas famosas <strong>Portinhas</strong> são lojas compactas,
+              diretas ao ponto e cheias de personalidade em São Paulo: toldo
+              listrado azul e branco, chapa tinindo e o seu saquinho quentinho na
+              mão em minutos.
             </p>
           </div>
 
-          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-6">
-            {DELIVERY_CHANNELS.map((channel) => {
-              const isExternal = channel.href.startsWith("http");
-              return (
-                <a
-                  key={channel.name}
-                  href={channel.href}
-                  target={isExternal ? "_blank" : undefined}
-                  rel={isExternal ? "noopener noreferrer" : undefined}
-                  className="group flex flex-col justify-between p-6 border border-[#0047AB]/20 rounded-xl hover:border-[#0047AB] transition-colors bg-white"
-                >
-                  <div className="space-y-2 mb-6">
-                    <h3 className="font-display font-bold text-xl text-[#0047AB]">
-                      {channel.name}
-                    </h3>
-                    <p className="text-sm font-light text-[#1E293B] leading-relaxed">
-                      {channel.description}
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0047AB] group-hover:underline underline-offset-4">
-                    <span>{channel.cta}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </span>
-                </a>
-              );
-            })}
+          <div className="lg:col-span-4 flex lg:justify-end">
+            <a
+              href="https://www.ifood.com.br/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-retro inline-flex items-center gap-2.5 bg-[#D92B2B] text-white font-extrabold text-sm sm:text-base px-6 py-4 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#0047AB] whitespace-nowrap"
+            >
+              <ShoppingBag className="w-5 h-5" />
+              <span>Pedir Agora no Delivery</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
           </div>
         </div>
 
-        {/* Bloco 2: Lista de Portinhas & Unidades */}
-        <div>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div className="space-y-3 max-w-2xl">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0047AB]">
-                Onde Encontrar
-              </p>
-              <h2 className="font-display font-bold text-3xl sm:text-5xl text-[#0047AB] leading-tight">
-                Nossas Portinhas
-              </h2>
-              <p className="text-base font-light text-[#1E293B] leading-relaxed">
-                Escolha a unidade mais perto de você para pedir no balcão ou
-                acionar o delivery da região.
-              </p>
-            </div>
-
-            {/* Filtros Minimalistas */}
-            <div
-              role="tablist"
-              aria-label="Filtrar unidades da Patties"
-              className="flex flex-wrap gap-2"
-            >
-              {FILTERS.map((filter) => {
-                const isActive = activeFilter === filter.id;
-                return (
-                  <button
-                    key={filter.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveFilter(filter.id)}
-                    className={`px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-[0.1em] border transition-colors cursor-pointer ${
-                      isActive
-                        ? "bg-[#0047AB] text-white border-[#0047AB]"
-                        : "bg-white text-[#0047AB] border-[#0047AB]/25 hover:border-[#0047AB]"
-                    }`}
-                  >
-                    {filter.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Lista / Grid Limpo */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredUnits.map((unit) => (
-              <article
-                key={unit.id}
-                className="border border-[#0047AB]/20 rounded-xl p-6 sm:p-7 flex flex-col justify-between bg-white hover:border-[#0047AB]/60 transition-colors"
+        {/* Filtros por Região / Formato */}
+        <div
+          role="tablist"
+          aria-label="Filtrar unidades da Patties"
+          className="flex flex-wrap gap-2.5"
+        >
+          {FILTERS.map((filter) => {
+            const isActive = activeFilter === filter.id;
+            return (
+              <button
+                key={filter.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveFilter(filter.id)}
+                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-[#0047AB] transition-all cursor-pointer active:translate-x-[2px] active:translate-y-[2px] active:shadow-none ${
+                  isActive
+                    ? "bg-[#0047AB] text-white shadow-[3px_3px_0px_#F5B800]"
+                    : "bg-[#F8F7F3] text-[#0047AB] hover:bg-[#F5B800]/30 shadow-[2px_2px_0px_#0047AB]"
+                }`}
               >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#0047AB]/10">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0047AB]">
+                {filter.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Grid de Unidades — Topo Listrado + Foto Real na Portinha Brooklin */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredUnits.map((unit) => (
+            <article
+              key={unit.id}
+              className="group bg-[#F8F7F3] border-2 border-[#0047AB] rounded-2xl overflow-hidden shadow-[4px_4px_0px_#0047AB] hover:-translate-y-1 transition-transform flex flex-col justify-between h-full"
+            >
+              <div>
+                {/* Mini Toldo Listrado no Topo de Cada Portinha */}
+                <div
+                  aria-hidden="true"
+                  className="h-3.5 w-full bg-patties-awning border-b-2 border-[#0047AB]"
+                />
+
+                {/* Foto Real quando disponível (Portinha Brooklin) */}
+                {unit.imageSrc && (
+                  <div className="relative h-56 w-full border-b-2 border-[#0047AB] overflow-hidden bg-white">
+                    <Image
+                      src={unit.imageSrc}
+                      alt={unit.imageAlt ?? unit.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 380px"
+                      className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#0047AB] text-white text-[10px] font-extrabold uppercase tracking-wider border border-white">
+                      Foto Real da Portinha
+                    </span>
+                  </div>
+                )}
+
+                <div className="p-5 sm:p-6 space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#F5B800] text-[#0B192C] border border-[#0047AB] whitespace-nowrap">
                       {CATEGORY_LABEL[unit.category]}
                     </span>
-                    <span className="text-xs font-medium text-[#475569]">
+                    <span className="text-xs font-bold text-[#0047AB] text-right">
                       {unit.neighborhood}
                     </span>
                   </div>
 
-                  <h3 className="font-display font-bold text-2xl text-[#0047AB] leading-snug">
+                  <h3 className="font-display font-black text-2xl text-[#0047AB] leading-snug">
                     {unit.name}
                   </h3>
 
-                  <div className="space-y-2.5 text-sm font-light text-[#1E293B]">
-                    <p className="flex items-start gap-2.5">
-                      <MapPin
-                        className="w-4 h-4 text-[#0047AB] shrink-0 mt-0.5"
-                        strokeWidth={1.75}
-                      />
+                  <div className="space-y-2.5 text-sm text-[#0B192C]/90">
+                    <p className="flex items-start gap-2 font-semibold">
+                      <MapPin className="w-4 h-4 text-[#D92B2B] shrink-0 mt-0.5" />
                       <span>{unit.address}</span>
                     </p>
-                    <div className="flex items-start gap-2.5 text-[#475569]">
-                      <Clock
-                        className="w-4 h-4 text-[#0047AB] shrink-0 mt-0.5"
-                        strokeWidth={1.75}
-                      />
+                    <div className="flex items-start gap-2 font-medium text-[#0B192C]/80">
+                      <Clock className="w-4 h-4 text-[#0047AB] shrink-0 mt-0.5" />
                       <div className="space-y-0.5">
                         {unit.hours.map((line) => (
                           <p key={line}>{line}</p>
@@ -171,25 +160,77 @@ export function PortinhasSection() {
                   </div>
 
                   {unit.note && (
-                    <p className="text-xs font-light text-[#475569] leading-relaxed pt-1">
+                    <p className="text-xs font-medium text-[#0B192C]/80 bg-white border border-[#0047AB]/35 rounded-lg p-3 leading-relaxed">
                       {unit.note}
                     </p>
                   )}
                 </div>
+              </div>
 
-                <div className="pt-6 mt-6 border-t border-[#0047AB]/10">
-                  <a
-                    href={unit.orderUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0047AB] hover:underline underline-offset-4"
-                  >
-                    <span>Pedir nesta região</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </article>
-            ))}
+              <div className="px-5 sm:px-6 pb-5 pt-2">
+                <a
+                  href={unit.orderUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-retro w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-[#F5B800] text-[#0047AB] font-extrabold text-xs sm:text-sm py-2.5 px-4 rounded-xl border-2 border-[#0047AB] shadow-[3px_3px_0px_#0047AB]"
+                >
+                  <span>Pedir nesta região</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Banner Horizontal para Hubs de Delivery / Entregas com Amor + Foto Lifestyle */}
+        <div
+          id="entregas"
+          className="scroll-mt-28 bg-[#0047AB] text-white border-2 border-[#0047AB] rounded-3xl shadow-[6px_6px_0px_#F5B800] overflow-hidden"
+        >
+          <div className="grid md:grid-cols-12 items-center">
+            <div className="md:col-span-5 relative h-64 sm:h-72 md:h-full min-h-[260px] border-b-2 md:border-b-0 md:border-r-2 border-white/30 overflow-hidden group">
+              <Image
+                src="/comendo-burger-na-praca-1.jpg"
+                alt="Cliente saboreando hambúrguer e bebida do Patties em banco de praça"
+                fill
+                sizes="(max-width: 768px) 100vw, 420px"
+                className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+              />
+              <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5B800] text-[#0B192C] border-2 border-[#0047AB] text-[10px] font-extrabold uppercase tracking-wider shadow-[2px_2px_0px_#0047AB]">
+                <Heart className="w-3 h-3 fill-[#D92B2B] text-[#D92B2B]" />
+                Experiência de Rua &amp; Delivery
+              </span>
+            </div>
+
+            <div className="md:col-span-7 p-6 sm:p-10 space-y-4">
+              <span className="inline-block px-3 py-1 rounded-full bg-white text-[#0047AB] text-xs font-extrabold uppercase tracking-wider border-2 border-[#F5B800]">
+                Entregas com Amor • Hubs SP
+              </span>
+              <h3 className="font-display font-black text-2xl sm:text-4xl leading-tight">
+                Do saquinho na praça direto pra sua casa.
+              </h3>
+              <p className="text-sm sm:text-base text-white/90 font-medium leading-relaxed">
+                Nossos Hubs Exclusivos de Delivery (Rebouças, Santana, Tatuapé,
+                Vila Mariana e Bandeirantes) funcionam a todo vapor para o seu
+                ultrasmash chegar pelando, com a borda rendada crocante e o
+                mesmo carinho do balcão.
+              </p>
+              <div className="pt-2 flex flex-wrap items-center gap-4">
+                <a
+                  href="https://www.ifood.com.br/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-retro inline-flex items-center gap-2 bg-[#F5B800] text-[#0B192C] font-extrabold text-sm px-6 py-3.5 rounded-xl border-2 border-white shadow-[4px_4px_0px_#0B192C]"
+                >
+                  <ShoppingBag className="w-4 h-4 text-[#0047AB]" />
+                  <span>Pedir no iFood Agora</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+                <span className="text-xs font-bold text-[#F5B800]">
+                  Todos os dias • 11h às 23h
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </div>

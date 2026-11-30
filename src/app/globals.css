@@ -2,11 +2,12 @@
 
 @theme inline {
   --color-patties-blue: #0047AB;
-  --color-patties-blue-deep: #003582;
-  --color-patties-blue-tint: #F3F7FC;
+  --color-patties-blue-dark: #003582;
+  --color-patties-paper: #F8F7F3;
   --color-patties-white: #FFFFFF;
-  --color-patties-ink: #1E293B;
-  --color-patties-muted: #475569;
+  --color-patties-mustard: #F5B800;
+  --color-patties-red: #D92B2B;
+  --color-patties-ink: #0B192C;
 
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
@@ -16,12 +17,12 @@
   html {
     scroll-behavior: smooth;
     background-color: #FFFFFF;
-    color: #1E293B;
+    color: #0B192C;
   }
 
   body {
     font-family: var(--font-sans);
-    color: #1E293B;
+    color: #0B192C;
     background-color: #FFFFFF;
     overflow-x: hidden;
   }
@@ -31,14 +32,105 @@
   }
 }
 
-/* Listrado editorial sutil para representar o toldo clássico Patties em slots fotográficos */
-.bg-patties-awning-clean {
+/* Padrão Listrado Vertical Azul e Branco — Toldo Clássico Patties */
+.bg-patties-awning {
   background-color: #FFFFFF;
   background-image: repeating-linear-gradient(
     90deg,
     #0047AB 0px,
-    #0047AB 18px,
-    #FFFFFF 18px,
-    #FFFFFF 36px
+    #0047AB 24px,
+    #FFFFFF 24px,
+    #FFFFFF 48px
   );
+}
+
+/* Borda inferior recortada para o toldo */
+.awning-scallop {
+  background-image: radial-gradient(
+    circle at 24px 0px,
+    #0047AB 22px,
+    transparent 23px
+  );
+  background-size: 48px 24px;
+  background-repeat: repeat-x;
+}
+
+/* Padrão Quadriculado Azul e Branco — Papel de Embalagem */
+.bg-patties-checker {
+  background-color: #FFFFFF;
+  background-image: conic-gradient(
+    #0047AB 90deg,
+    #FFFFFF 90deg 180deg,
+    #0047AB 180deg 270deg,
+    #FFFFFF 270deg
+  );
+  background-size: 28px 28px;
+}
+
+/* Padrão Quadriculado Sutil para Fundo Azul do Footer */
+.bg-patties-checker-blue {
+  background-color: #0047AB;
+  background-image: conic-gradient(
+    rgba(255, 255, 255, 0.08) 90deg,
+    transparent 90deg 180deg,
+    rgba(255, 255, 255, 0.08) 180deg 270deg,
+    transparent 270deg
+  );
+  background-size: 32px 32px;
+}
+
+/* Botões Táteis Retrô */
+.btn-retro {
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.btn-retro:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px #0047AB;
+}
+
+.btn-retro:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* Rotação lenta contínua para o selo circular */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+/* Barra Marquee Contínua no Topo */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-spin-slow {
+    animation: none;
+  }
 }

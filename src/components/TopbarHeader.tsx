@@ -2,101 +2,127 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Menu, X } from "lucide-react";
+import { Menu, ShoppingBag, X } from "lucide-react";
 
 const NAV_LINKS = [
-  { href: "#portinhas", label: "PORTINHAS" },
-  { href: "#entregas", label: "ENTREGAS COM AMOR" },
-  { href: "#quem-somos", label: "QUEM SOMOS NOZES" },
+  { href: "#galeria", label: "Old Times" },
+  { href: "#historia", label: "Quem Somos Nozes" },
+  { href: "#ultrasmash", label: "Ultra-Smashed" },
+  { href: "#portinhas", label: "Portinhas" },
+];
+
+const MARQUEE_ITEMS = [
+  "Making Burgers Like Old Times!",
+  "A 1ª Hamburgueria do Brasil especializada em ultra-smashed",
+  "CPF, não CNPJ",
+  "Ovos 100% Livres de Gaiolas",
+  "The Original Ultrasmash®",
 ];
 
 export function TopbarHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-sm border-b border-[#0047AB]/15">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-6">
-        {/* Logo Oficial Circular à Esquerda */}
-        <a
-          href="#topo"
-          className="inline-flex items-center shrink-0 transition-opacity hover:opacity-85"
-          aria-label="Patties – Famous Hamburgers"
-        >
-          <Image
-            src="/logo.png"
-            alt="Patties – Famous Hamburgers"
-            width={52}
-            height={52}
-            priority
-            className="h-12 w-12 sm:h-[52px] sm:w-[52px] rounded-full object-contain"
-          />
-        </a>
+    <header className="sticky top-0 z-50 w-full bg-white">
+      {/* Topbar Azul Animada (Marquee) */}
+      <div className="bg-[#0047AB] text-white border-b-2 border-[#0047AB] overflow-hidden py-2">
+        <div className="animate-marquee text-[11px] sm:text-xs font-extrabold tracking-wider uppercase whitespace-nowrap">
+          {[0, 1].map((dupIdx) => (
+            <div key={dupIdx} className="flex items-center">
+              {MARQUEE_ITEMS.map((item, itemIdx) => (
+                <span key={`${dupIdx}-${itemIdx}`} className="inline-flex items-center">
+                  <span className="px-4">{item}</span>
+                  <span className="text-[#F5B800]" aria-hidden="true">
+                    •
+                  </span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
 
-        {/* Navegação Desktop Minimalista */}
-        <div className="hidden md:flex items-center gap-8 lg:gap-10">
+      {/* Navbar Principal */}
+      <div className="border-b-2 border-[#0047AB] bg-white/95 backdrop-blur-sm">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-18 flex items-center justify-between gap-4">
+          {/* Logo Oficial */}
+          <a
+            href="#topo"
+            className="flex items-center gap-3 group shrink-0"
+            aria-label="Patties – Famous Hamburgers"
+          >
+            <Image
+              src="/logo.png"
+              alt="Patties – Famous Hamburgers"
+              width={48}
+              height={48}
+              priority
+              className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-contain border-2 border-[#0047AB] bg-white shadow-[2px_2px_0px_#F5B800] group-hover:-translate-y-0.5 transition-transform"
+            />
+            <span className="hidden sm:inline-block text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#0047AB] leading-tight">
+              Patties
+              <br />
+              <span className="text-[#0B192C]/75 font-bold">Famous Burgers</span>
+            </span>
+          </a>
+
+          {/* Navegação Desktop */}
           <nav
             aria-label="Navegação principal"
-            className="flex items-center gap-7 lg:gap-9"
+            className="hidden md:flex items-center gap-6"
           >
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0047AB] hover:text-[#003582] transition-colors relative py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1.5px] after:bg-[#0047AB] hover:after:w-full after:transition-all"
+                className="text-sm font-bold text-[#0B192C] hover:text-[#0047AB] transition-colors relative py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-0.5 after:bg-[#0047AB] hover:after:w-full after:transition-all whitespace-nowrap"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          {/* Botão Discreto para Delivery */}
-          <a
-            href="#entregas"
-            className="inline-flex items-center justify-center rounded-full border border-[#0047AB] px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0047AB] hover:bg-[#0047AB] hover:text-white transition-colors"
-          >
-            Delivery
-          </a>
-        </div>
-
-        {/* Ação + Botão Menu Mobile */}
-        <div className="flex md:hidden items-center gap-3">
-          <a
-            href="#entregas"
-            className="inline-flex items-center justify-center rounded-full border border-[#0047AB] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0047AB]"
-          >
-            Delivery
-          </a>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#0047AB]/30 text-[#0047AB] hover:bg-[#F3F7FC] transition-colors"
-            aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Menu Mobile */}
-      {mobileOpen && (
-        <nav
-          aria-label="Menu mobile"
-          className="md:hidden border-t border-[#0047AB]/15 bg-white px-5 py-5 flex flex-col gap-3"
-        >
-          {NAV_LINKS.map((link) => (
+          {/* CTA + Menu Mobile */}
+          <div className="flex items-center gap-3">
             <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className="py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#0047AB] border-b border-[#0047AB]/10 last:border-b-0"
+              href="#entregas"
+              className="btn-retro inline-flex items-center gap-2 bg-[#F5B800] text-[#0B192C] font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-lg border-2 border-[#0047AB] shadow-[4px_4px_0px_#0047AB] whitespace-nowrap"
             >
-              {link.label}
+              <ShoppingBag className="w-4 h-4 text-[#0047AB]" strokeWidth={2.5} />
+              <span>Entregas com Amor</span>
             </a>
-          ))}
-        </nav>
-      )}
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border-2 border-[#0047AB] text-[#0047AB] bg-[#F8F7F3] shadow-[2px_2px_0px_#0047AB] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+              aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
+              aria-expanded={mobileOpen}
+            >
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Drawer Mobile */}
+        {mobileOpen && (
+          <nav
+            aria-label="Menu mobile"
+            className="md:hidden border-t-2 border-[#0047AB] bg-[#F8F7F3] px-4 py-4 flex flex-col gap-2"
+          >
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className="px-3 py-2.5 rounded-lg font-bold text-[#0B192C] hover:bg-white border-2 border-transparent hover:border-[#0047AB] transition-colors"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        )}
+      </div>
     </header>
   );
 }
