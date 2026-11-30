@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-patties-blue: #0047AB;
+  --color-patties-blue-dark: #003582;
+  --color-patties-paper: #F8F7F3;
+  --color-patties-white: #FFFFFF;
+  --color-patties-mustard: #F5B800;
+  --color-patties-red: #D92B2B;
+  --color-patties-ink: #0B192C;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFFFFF;
+    color: #0B192C;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: #0B192C;
+    background-color: #FFFFFF;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Padrão Listrado Vertical Azul e Branco — Toldo Clássico Patties */
+.bg-patties-awning {
+  background-color: #FFFFFF;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #0047AB 0px,
+    #0047AB 24px,
+    #FFFFFF 24px,
+    #FFFFFF 48px
+  );
+}
+
+/* Borda inferior recortada para o toldo */
+.awning-scallop {
+  background-image: radial-gradient(
+    circle at 24px 0px,
+    #0047AB 22px,
+    transparent 23px
+  );
+  background-size: 48px 24px;
+  background-repeat: repeat-x;
+}
+
+/* Padrão Quadriculado Azul e Branco — Papel de Embalagem */
+.bg-patties-checker {
+  background-color: #FFFFFF;
+  background-image: conic-gradient(
+    #0047AB 90deg,
+    #FFFFFF 90deg 180deg,
+    #0047AB 180deg 270deg,
+    #FFFFFF 270deg
+  );
+  background-size: 28px 28px;
+}
+
+/* Padrão Quadriculado Sutil para Fundo Azul do Footer */
+.bg-patties-checker-blue {
+  background-color: #0047AB;
+  background-image: conic-gradient(
+    rgba(255, 255, 255, 0.08) 90deg,
+    transparent 90deg 180deg,
+    rgba(255, 255, 255, 0.08) 180deg 270deg,
+    transparent 270deg
+  );
+  background-size: 32px 32px;
+}
+
+/* Bordas e Sombras Retrô */
+.border-patties {
+  border: 2px solid #0047AB;
+}
+
+.shadow-retro {
+  box-shadow: 4px 4px 0px #0047AB;
+}
+
+.shadow-retro-sm {
+  box-shadow: 3px 3px 0px #0047AB;
+}
+
+.shadow-retro-lg {
+  box-shadow: 6px 6px 0px #0047AB;
+}
+
+.shadow-retro-mustard {
+  box-shadow: 4px 4px 0px #F5B800;
+}
+
+.shadow-retro-white {
+  box-shadow: 4px 4px 0px #FFFFFF;
+}
+
+.btn-retro {
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.btn-retro:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px #0047AB;
+}
+
+.btn-retro:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px #0047AB;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
