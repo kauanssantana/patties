@@ -1,21 +1,18 @@
-export interface BurgerItem {
+export interface HeroPhotoSlot {
   id: string;
-  name: string;
-  tag: string;
-  tagColor: "mustard" | "red" | "blue";
-  description: string;
-  highlights: string[];
+  index: string;
+  title: string;
+  caption: string;
+  aspectHint: string;
+  /** Preencher com o caminho em /public quando a foto real for adicionada (ex.: "/photos/fachada.jpg") */
+  imageSrc?: string;
+  imageAlt: string;
 }
 
-export interface CollabItem {
-  id: string;
-  edition: string;
-  year: string;
+export interface CraftPillar {
+  number: string;
   title: string;
-  subtitle: string;
   description: string;
-  badgeColor: "mustard" | "red" | "blue";
-  collectibles: string[];
 }
 
 export interface PortinhaUnit {
@@ -29,78 +26,67 @@ export interface PortinhaUnit {
   orderUrl: string;
 }
 
-export const CLASSIC_ITEMS: BurgerItem[] = [
+export const HERO_PHOTO_SLOTS: HeroPhotoSlot[] = [
   {
-    id: "original-cheese",
-    name: "Original Cheese",
-    tag: "O Pai de Todos",
-    tagColor: "blue",
-    description:
-      "Carne prensada na chapa pelando até virar renda crocante, queijo americano derretendo nos cantinhos, picles, cebola e aquele pão fofinho que abraça tudo.",
-    highlights: ["Ultra-Smashed 45g", "Crosta Rendada", "Pão Chapeado"],
+    id: "fachada-toldo",
+    index: "01",
+    title: "A Fachada",
+    caption: "Toldo listrado azul e branco na porta de rua",
+    aspectHint: "Foto Vertical • Fachada",
+    imageAlt: "Fachada de uma Portinha do Patties com toldo listrado azul e branco",
   },
   {
-    id: "double-ultrasmash",
-    name: "Double Ultrasmash",
-    tag: "Mais Pedido",
-    tagColor: "mustard",
-    description:
-      "Duas carnes ultra-smashed empilhadas com dobro de queijo derretido e nosso molho especial da casa com maionese feita com ovos 100% livres de gaiolas.",
-    highlights: ["2x Carne na Chapa", "2x Queijo Americano", "Molho Patties"],
+    id: "balcao-chapa",
+    index: "02",
+    title: "Balcão & Chapa",
+    caption: "Carne prensada na hora no aço pelando",
+    aspectHint: "Foto Vertical • Chapa",
+    imageAlt: "Chapa quente e balcão de atendimento do Patties",
   },
   {
-    id: "chicken-crispy",
-    name: "Patties Chicken",
-    tag: "Crocância Máxima",
-    tagColor: "red",
-    description:
-      "Sobrecoxa empanada na hora, super crocante por fora e suculenta por dentro, alface fresquinha e maionese da casa. Zero frescura, 100% vício.",
-    highlights: ["Empanado na Hora", "Maionese Cage-Free", "Pão Macio"],
+    id: "maquina-refri",
+    index: "03",
+    title: "Máquina Retrô",
+    caption: "Clima clássico das antigas lanchonetes",
+    aspectHint: "Foto Vertical • Máquina Retrô",
+    imageAlt: "Máquina retrô de refrigerante no salão do Patties",
   },
   {
-    id: "crinkle-fries",
-    name: "Batatas Onduladas",
-    tag: "Clássico de Diner",
-    tagColor: "mustard",
-    description:
-      "As famosas crinkle fries sequinhas, com tempero especial da casa e ranhuras perfeitas para segurar o molho até a última mordida.",
-    highlights: ["Corte Crinkle", "Tempero Secreto", "Sempre Quentinha"],
+    id: "burger-batatas",
+    index: "04",
+    title: "Burger & Batatas",
+    caption: "Ultra-smashed rendado com crinkle fries",
+    aspectHint: "Foto Vertical • Burger & Fritas",
+    imageAlt: "Hambúrguer ultra-smashed do Patties acompanhado de batatas onduladas",
+  },
+  {
+    id: "clima-de-rua",
+    index: "05",
+    title: "Clima de Rua",
+    caption: "Pediu na portinha, pegou o saquinho e foi",
+    aspectHint: "Foto Vertical • Calçada",
+    imageAlt: "Pessoas na calçada em frente à portinha do Patties em São Paulo",
   },
 ];
 
-export const COLLABS_DATA: CollabItem[] = [
+export const CRAFT_PILLARS: CraftPillar[] = [
   {
-    id: "bob-esponja",
-    edition: "Collab Histórica",
-    year: "2021",
-    title: "Bikini Combo • Bob Esponja",
-    subtitle: "Fenda do Biquíni em SP",
+    number: "01",
+    title: "Ultra-Smashed 45g",
     description:
-      "Uma das collabs mais lembradas do Brasil: sanduíche temático, batatas hash brown quadradinhas, copos do Balde de Lixo do Plankton e boné + meias do Siri Cascudo.",
-    badgeColor: "mustard",
-    collectibles: ["Hash Brown Quadrada", "Copo Chum Bucket", "Boné Siri Cascudo"],
+      "Bolinha de carne fresca prensada com força na chapa quente até formar aquela borda fina, caramelizada e crocante.",
   },
   {
-    id: "lendas-paulistanas",
-    edition: "Edição Especial SP",
-    year: "Sazonal",
-    title: "Lendas Paulistanas",
-    subtitle: "Homenagem à nossa cidade",
+    number: "02",
+    title: "Pão, Queijo & Zero Frescura",
     description:
-      "Uma declaração de amor a São Paulo celebrando ícones clássicos da gastronomia de rua e botecos tradicionais paulistanos, reinterpretados no jeito ultra-smashed.",
-    badgeColor: "red",
-    collectibles: ["Receitas Icônicas de SP", "Embalagem Colecionável", "Tiragem Limitada"],
+      "Pão fofinho chapeado, queijo americano derretendo nos cantinhos, picles e nossa maionese clássica sem inventar moda.",
   },
   {
-    id: "patties-legends",
-    edition: "Série Internacional",
-    year: "Sazonal",
-    title: "Patties Legends",
-    subtitle: "Tributo aos Diners Clássicos",
+    number: "03",
+    title: "Feito por Pessoas (CPF, não CNPJ)",
     description:
-      "Mergulho profundo nas lanchonetes lendárias dos Estados Unidos para trazer técnicas históricas de chapa, cebola caramelizada na pressão e pães clássicos.",
-    badgeColor: "blue",
-    collectibles: ["Chapa Old School", "Selos Exclusivos", "Alma Retrô"],
+      "Da primeira portinha em São Paulo aos hubs de delivery, cada pedido sai com cuidado artesanal e conversa olho no olho.",
   },
 ];
 
@@ -111,11 +97,8 @@ export const PORTINHAS_DATA: PortinhaUnit[] = [
     category: "portinha",
     neighborhood: "Pinheiros • SP",
     address: "Rua dos Pinheiros, 476 — Pinheiros, São Paulo - SP",
-    hours: [
-      "Seg a Qui: 12h às 22h",
-      "Sex a Dom: 12h às 23h",
-    ],
-    note: "A nossa primeira portinha de rua: pediu no balcão, pegou o saquinho e foi ser feliz.",
+    hours: ["Seg a Qui: 12h às 22h", "Sex a Dom: 12h às 23h"],
+    note: "Nossa primeira portinha de rua: pediu no balcão, pegou o saquinho e foi ser feliz.",
     orderUrl: "https://www.ifood.com.br/",
   },
   {
@@ -124,11 +107,8 @@ export const PORTINHAS_DATA: PortinhaUnit[] = [
     category: "portinha",
     neighborhood: "Brooklin • SP",
     address: "Rua Flórida, 1420 — Cidade Monções, São Paulo - SP",
-    hours: [
-      "Seg a Qui: 11h30 às 22h",
-      "Sex a Dom: 11h30 às 23h",
-    ],
-    note: "Toldo azul listrado clássico no coração do Brooklin para almoço rápido ou larica noturna.",
+    hours: ["Seg a Qui: 11h30 às 22h", "Sex a Dom: 11h30 às 23h"],
+    note: "Toldo listrado azul e branco no coração do Brooklin.",
     orderUrl: "https://www.ifood.com.br/",
   },
   {
@@ -137,11 +117,8 @@ export const PORTINHAS_DATA: PortinhaUnit[] = [
     category: "shopping",
     neighborhood: "Pinheiros • SP",
     address: "Av. Rebouças, 3970 — 3º Piso (Praça de Alimentação)",
-    hours: [
-      "Seg a Sáb: 10h às 22h",
-      "Dom e Feriados: 12h às 22h",
-    ],
-    note: "Chapa quente no meio do rolê com retirada rápida no balcão.",
+    hours: ["Seg a Sáb: 10h às 22h", "Dom e Feriados: 12h às 22h"],
+    note: "Chapa quente com retirada rápida no balcão.",
     orderUrl: "https://www.ifood.com.br/",
   },
   {
@@ -149,11 +126,8 @@ export const PORTINHAS_DATA: PortinhaUnit[] = [
     name: "Shopping SP Market",
     category: "shopping",
     neighborhood: "Zona Sul • SP",
-    address: "Av. das Nações Unidas, 22.540 — Térreo (em frente ao Parque da Mônica)",
-    hours: [
-      "Seg a Sáb: 10h às 22h",
-      "Dom e Feriados: 12h às 22h",
-    ],
+    address: "Av. das Nações Unidas, 22.540 — Térreo",
+    hours: ["Seg a Sáb: 10h às 22h", "Dom e Feriados: 12h às 22h"],
     orderUrl: "https://www.ifood.com.br/",
   },
   {
@@ -161,11 +135,9 @@ export const PORTINHAS_DATA: PortinhaUnit[] = [
     name: "Taboão & Tamboré",
     category: "shopping",
     neighborhood: "Grande São Paulo",
-    address: "Shopping Taboão (Av. Taboão da Serra, 2643) & Shopping Tamboré (Av. Piracema, 669)",
-    hours: [
-      "Seg a Sáb: 10h às 22h",
-      "Dom e Feriados: 12h às 22h",
-    ],
+    address:
+      "Shopping Taboão (Av. Taboão da Serra, 2643) & Shopping Tamboré (Av. Piracema, 669)",
+    hours: ["Seg a Sáb: 10h às 22h", "Dom e Feriados: 12h às 22h"],
     orderUrl: "https://www.ifood.com.br/",
   },
   {
@@ -182,10 +154,25 @@ export const PORTINHAS_DATA: PortinhaUnit[] = [
     id: "delivery-hubs",
     name: "Hubs Exclusivos de Delivery",
     category: "delivery",
-    neighborhood: "Vários bairros de SP",
+    neighborhood: "Entregas com Amor • SP",
     address: "Rebouças • Santana • Tatuapé • Vila Mariana • Bandeirantes",
-    hours: ["Todos os dias: 11h às 23h (horário estendido nos fins de semana)"],
-    note: "Cozinhas focadas 100% em entrega rápida pelo iFood para o burger chegar crocante na sua porta.",
+    hours: ["Todos os dias: 11h às 23h (estendido nos fins de semana)"],
+    note: "Cozinhas dedicadas para o seu pedido chegar quentinho e com a borda crocante em casa.",
     orderUrl: "https://www.ifood.com.br/",
+  },
+];
+
+export const DELIVERY_CHANNELS = [
+  {
+    name: "iFood Oficial Patties",
+    description: "Peça direto da Portinha ou Hub de Delivery mais perto de você.",
+    href: "https://www.ifood.com.br/",
+    cta: "Pedir no iFood",
+  },
+  {
+    name: "Retirada na Portinha",
+    description: "Chegou na calçada, pediu no balcão e saiu com o saquinho na mão.",
+    href: "#portinhas",
+    cta: "Ver endereços",
   },
 ];

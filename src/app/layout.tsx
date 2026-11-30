@@ -4,7 +4,6 @@ import "./globals.css";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["700", "800", "900"],
   style: ["normal", "italic"],
   variable: "--font-fraunces",
   display: "swap",
@@ -12,13 +11,12 @@ const fraunces = Fraunces({
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-plus-jakarta",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Patties – Famous Hamburgers | The Original Ultrasmash®",
+  title: "Patties – Famous Hamburgers | Making Burgers Like Old Times!",
   description:
     "A 1ª hamburgueria do Brasil especializada em ultra-smashed. Carne prensada bem fininha, borda crocante, ovos 100% livres de gaiolas e nossas Portinhas em São Paulo.",
   keywords: [
@@ -38,7 +36,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className={`${fraunces.variable} ${plusJakarta.variable}`}>
-      <body className="min-h-screen bg-white text-[#0B192C] antialiased selection:bg-[#F5B800] selection:text-[#0B192C]">
+      <body className="min-h-screen bg-white text-[#1E293B] antialiased selection:bg-[#0047AB] selection:text-white">
         {children}
       </body>
     </html>
