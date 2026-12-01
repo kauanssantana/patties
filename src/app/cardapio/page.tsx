@@ -5,6 +5,7 @@ import { ArrowLeft, ExternalLink, MapPin, ShoppingBag } from "lucide-react";
 import { BackToTopButton } from "@/components/BackToTopButton";
 import { Footer } from "@/components/Footer";
 import { MenuCatalog } from "@/components/MenuCatalog";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { TopbarHeader } from "@/components/TopbarHeader";
 
 export const metadata: Metadata = {
@@ -36,25 +37,33 @@ export default function CardapioPage() {
             />
 
             <div className="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 py-12 sm:py-16 space-y-4">
-              <Link
-                href="/"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#0047AB] border-2 border-[#0047AB] shadow-[2px_2px_0px_#F5B800] text-xs font-extrabold uppercase tracking-wider hover:-translate-y-0.5 transition-transform"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Voltar para a Home</span>
-              </Link>
+              <ScrollReveal direction="up" delay={0}>
+                <Link
+                  href="/"
+                  className="btn-retro btn-retro-mustard inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#0047AB] border-2 border-[#0047AB] shadow-[2px_2px_0px_#F5B800] text-xs font-extrabold uppercase tracking-wider"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>Voltar para a Home</span>
+                </Link>
+              </ScrollReveal>
 
               <div className="max-w-xl space-y-3">
-                <span className="inline-block px-3 py-1 rounded-full bg-[#F5B800] text-[#0B192C] border-2 border-[#0047AB] text-xs font-extrabold uppercase tracking-wider">
-                  Cardápio Oficial • The Original Ultrasmash®
-                </span>
-                <h1 className="font-display font-black text-4xl sm:text-6xl text-white leading-[1.05] drop-shadow-[0_2px_10px_rgba(11,25,44,0.65)]">
-                  O Que Tem Pra Comer
-                </h1>
-                <p className="text-base sm:text-lg text-white font-medium leading-relaxed italic drop-shadow-[0_1px_6px_rgba(11,25,44,0.75)]">
-                  &ldquo;Abra e seja feliz! Escolha seu ultra-smashed, monte o
-                  combo e garanta o cascão.&rdquo;
-                </p>
+                <ScrollReveal direction="up" delay={80}>
+                  <span className="inline-block px-3 py-1 rounded-full bg-[#F5B800] text-[#0B192C] border-2 border-[#0047AB] text-xs font-extrabold uppercase tracking-wider">
+                    Cardápio Oficial • The Original Ultrasmash®
+                  </span>
+                </ScrollReveal>
+                <ScrollReveal direction="up" delay={160}>
+                  <h1 className="font-display font-black text-4xl sm:text-6xl text-white leading-[1.05] drop-shadow-[0_2px_10px_rgba(11,25,44,0.65)]">
+                    O Que Tem Pra Comer
+                  </h1>
+                </ScrollReveal>
+                <ScrollReveal direction="up" delay={240}>
+                  <p className="text-base sm:text-lg text-white font-medium leading-relaxed italic drop-shadow-[0_1px_6px_rgba(11,25,44,0.75)]">
+                    &ldquo;Abra e seja feliz! Escolha seu ultra-smashed, monte o
+                    combo e garanta o cascão.&rdquo;
+                  </p>
+                </ScrollReveal>
               </div>
             </div>
           </div>
@@ -72,41 +81,43 @@ export default function CardapioPage() {
         {/* CTA Final: Delivery ou Portinha mais próxima */}
         <section className="py-14 sm:py-20 bg-white border-t-2 border-[#0047AB]">
           <div className="max-w-5xl mx-auto px-4 sm:px-6">
-            <div className="bg-[#0047AB] text-white border-2 border-[#0047AB] rounded-3xl p-8 sm:p-12 shadow-[6px_6px_0px_#F5B800] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-              <div className="space-y-3 max-w-xl">
-                <span className="inline-block px-3 py-1 rounded-full bg-[#F5B800] text-[#0B192C] border-2 border-white text-xs font-extrabold uppercase tracking-wider">
-                  Bateu a Fome?
-                </span>
-                <h2 className="font-display font-black text-3xl sm:text-4xl leading-tight">
-                  Peça no delivery ou passe na Portinha mais próxima.
-                </h2>
-                <p className="text-sm sm:text-base text-white/90 font-medium leading-relaxed">
-                  Chapa pelando todos os dias pra você pegar sua bag quentinha no
-                  balcão ou receber em casa com o mesmo carinho de sempre.
-                </p>
-              </div>
+            <ScrollReveal direction="up" delay={0}>
+              <div className="bg-[#0047AB] text-white border-2 border-[#0047AB] rounded-3xl p-8 sm:p-12 shadow-[6px_6px_0px_#F5B800] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+                <div className="space-y-3 max-w-xl">
+                  <span className="inline-block px-3 py-1 rounded-full bg-[#F5B800] text-[#0B192C] border-2 border-white text-xs font-extrabold uppercase tracking-wider">
+                    Bateu a Fome?
+                  </span>
+                  <h2 className="font-display font-black text-3xl sm:text-4xl leading-tight">
+                    Peça no delivery ou passe na Portinha mais próxima.
+                  </h2>
+                  <p className="text-sm sm:text-base text-white/90 font-medium leading-relaxed">
+                    Chapa pelando todos os dias pra você pegar sua bag quentinha no
+                    balcão ou receber em casa com o mesmo carinho de sempre.
+                  </p>
+                </div>
 
-              <div className="flex flex-wrap items-center gap-4">
-                <a
-                  href="https://www.ifood.com.br/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-retro inline-flex items-center gap-2.5 bg-[#F5B800] text-[#0B192C] font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl border-2 border-white shadow-[4px_4px_0px_#0B192C] whitespace-nowrap"
-                >
-                  <ShoppingBag className="w-4 h-4 text-[#0047AB]" />
-                  <span>Pedir no Delivery</span>
-                  <ExternalLink className="w-4 h-4" />
-                </a>
+                <div className="flex flex-wrap items-center gap-4">
+                  <a
+                    href="https://www.ifood.com.br/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-retro btn-retro-ink inline-flex items-center gap-2.5 bg-[#F5B800] text-[#0B192C] font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl border-2 border-white shadow-[4px_4px_0px_#0B192C] whitespace-nowrap"
+                  >
+                    <ShoppingBag className="w-4 h-4 text-[#0047AB]" />
+                    <span>Pedir no Delivery</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
 
-                <Link
-                  href="/#portinhas"
-                  className="btn-retro inline-flex items-center gap-2 bg-white text-[#0047AB] font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl border-2 border-white shadow-[4px_4px_0px_#0B192C] whitespace-nowrap"
-                >
-                  <MapPin className="w-4 h-4 text-[#D92B2B]" />
-                  <span>Ver Portinhas</span>
-                </Link>
+                  <Link
+                    href="/#portinhas"
+                    className="btn-retro btn-retro-ink inline-flex items-center gap-2 bg-white text-[#0047AB] font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl border-2 border-white shadow-[4px_4px_0px_#0B192C] whitespace-nowrap"
+                  >
+                    <MapPin className="w-4 h-4 text-[#D92B2B]" />
+                    <span>Ver Portinhas</span>
+                  </Link>
+                </div>
               </div>
-            </div>
+            </ScrollReveal>
 
             <p className="mt-8 text-center text-xs sm:text-sm font-semibold text-[#0B192C]/75">
               Ficou com alguma dúvida sobre pedidos, horários ou unidades?{" "}

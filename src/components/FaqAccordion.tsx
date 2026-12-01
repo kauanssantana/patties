@@ -10,6 +10,7 @@ import {
   MapPin,
   UtensilsCrossed,
 } from "lucide-react";
+import { ScrollReveal } from "./ScrollReveal";
 
 interface FaqEntry {
   id: string;
@@ -270,55 +271,55 @@ export function FaqAccordion() {
       {FAQ_ENTRIES.map((item, idx) => {
         const isOpen = openId === item.id;
         return (
-          <div
-            key={item.id}
-            className="bg-white border-2 border-[#0047AB] rounded-2xl shadow-[4px_4px_0px_#0047AB] overflow-hidden transition-colors"
-          >
-            <button
-              type="button"
-              onClick={() => toggleItem(item.id)}
-              aria-expanded={isOpen}
-              aria-controls={`faq-panel-${item.id}`}
-              id={`faq-trigger-${item.id}`}
-              className="w-full px-5 sm:px-7 py-5 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-[#F8F7F3]/70 transition-colors"
-            >
-              <div className="flex items-center gap-3.5">
-                <span className="shrink-0 w-8 h-8 rounded-lg bg-[#F5B800] text-[#0B192C] border-2 border-[#0047AB] font-display font-black text-sm flex items-center justify-center">
-                  {idx + 1}
-                </span>
-                <span className="font-display font-black text-lg sm:text-xl text-[#0047AB] leading-snug">
-                  {item.question}
-                </span>
-              </div>
+          <ScrollReveal key={item.id} direction="up" delay={idx * 90}>
+            <div className="bg-white border-2 border-[#0047AB] rounded-2xl shadow-[4px_4px_0px_#0047AB] overflow-hidden transition-shadow duration-200 hover:shadow-[6px_6px_0px_#0047AB]">
+              <button
+                type="button"
+                onClick={() => toggleItem(item.id)}
+                aria-expanded={isOpen}
+                aria-controls={`faq-panel-${item.id}`}
+                id={`faq-trigger-${item.id}`}
+                className="w-full px-5 sm:px-7 py-5 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-[#F8F7F3]/70 transition-colors"
+              >
+                <div className="flex items-center gap-3.5">
+                  <span className="shrink-0 w-8 h-8 rounded-lg bg-[#F5B800] text-[#0B192C] border-2 border-[#0047AB] font-display font-black text-sm flex items-center justify-center">
+                    {idx + 1}
+                  </span>
+                  <span className="font-display font-black text-lg sm:text-xl text-[#0047AB] leading-snug">
+                    {item.question}
+                  </span>
+                </div>
 
-              <span
-                className={`shrink-0 w-9 h-9 rounded-xl border-2 border-[#0047AB] flex items-center justify-center transition-all duration-300 ${
+                <span
+                  className={`shrink-0 w-9 h-9 rounded-xl border-2 border-[#0047AB] flex items-center justify-center transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isOpen
+                      ? "bg-[#0047AB] text-white rotate-180"
+                      : "bg-[#F8F7F3] text-[#0047AB] rotate-0"
+                  }`}
+                >
+                  <ChevronDown className="w-5 h-5" strokeWidth={2.5} />
+                </span>
+              </button>
+
+              <div
+                id={`faq-panel-${item.id}`}
+                role="region"
+                aria-labelledby={`faq-trigger-${item.id}`}
+                aria-hidden={!isOpen}
+                className={`grid transition-[grid-template-rows,opacity,visibility] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   isOpen
-                    ? "bg-[#0047AB] text-white rotate-180"
-                    : "bg-[#F8F7F3] text-[#0047AB]"
+                    ? "grid-rows-[1fr] opacity-100 visible"
+                    : "grid-rows-[0fr] opacity-0 invisible"
                 }`}
               >
-                <ChevronDown className="w-5 h-5" strokeWidth={2.5} />
-              </span>
-            </button>
-
-            <div
-              id={`faq-panel-${item.id}`}
-              role="region"
-              aria-labelledby={`faq-trigger-${item.id}`}
-              className={`grid transition-all duration-300 ease-in-out ${
-                isOpen
-                  ? "grid-rows-[1fr] opacity-100"
-                  : "grid-rows-[0fr] opacity-0"
-              }`}
-            >
-              <div className="overflow-hidden">
-                <div className="px-5 sm:px-7 pb-6 pt-4 border-t-2 border-dashed border-[#0047AB]/25 text-sm sm:text-base text-[#0B192C]/90 font-medium leading-relaxed">
-                  {item.content}
+                <div className="overflow-hidden">
+                  <div className="px-5 sm:px-7 pb-6 pt-4 border-t-2 border-dashed border-[#0047AB]/25 text-sm sm:text-base text-[#0B192C]/90 font-medium leading-relaxed">
+                    {item.content}
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         );
       })}
     </div>

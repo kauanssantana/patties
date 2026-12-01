@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { ArrowRight, Flame, MapPin, Sparkles } from "lucide-react";
+import { ScrollReveal } from "./ScrollReveal";
 import { StampBadge } from "./StampBadge";
 
 export function HeroSection() {
@@ -16,78 +17,92 @@ export function HeroSection() {
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Coluna Esquerda: Impacto Tipográfico & Manifesto Direto */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8F7F3] border-2 border-[#0047AB] shadow-[3px_3px_0px_#0047AB]">
-              <Flame className="w-4 h-4 text-[#D92B2B]" strokeWidth={2.5} />
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#0047AB]">
-                Chapa Pelando Desde o Dia 1 • SP
-              </span>
-            </div>
+            <ScrollReveal direction="up" delay={0}>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8F7F3] border-2 border-[#0047AB] shadow-[3px_3px_0px_#0047AB]">
+                <Flame className="w-4 h-4 text-[#D92B2B]" strokeWidth={2.5} />
+                <span className="text-xs font-extrabold uppercase tracking-wider text-[#0047AB]">
+                  Chapa Pelando Desde o Dia 1 • SP
+                </span>
+              </div>
+            </ScrollReveal>
 
-            <h1 className="font-display font-black text-4xl sm:text-6xl lg:text-[4.1rem] leading-[1.02] tracking-tight text-[#0047AB]">
-              The Original{" "}
-              <span className="relative inline-block text-[#0B192C]">
-                <span className="relative z-10">Ultrasmash®</span>
-                <span
-                  aria-hidden="true"
-                  className="absolute left-0 bottom-1 sm:bottom-2 w-full h-3 sm:h-4 bg-[#F5B800] -z-0 rounded-sm"
-                />
-              </span>
-            </h1>
+            <ScrollReveal direction="up" delay={90}>
+              <h1 className="font-display font-black text-4xl sm:text-6xl lg:text-[4.1rem] leading-[1.02] tracking-tight text-[#0047AB]">
+                The Original{" "}
+                <span className="relative inline-block text-[#0B192C]">
+                  <span className="relative z-10">Ultrasmash®</span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 bottom-1 sm:bottom-2 w-full h-3 sm:h-4 bg-[#F5B800] -z-0 rounded-sm"
+                  />
+                </span>
+              </h1>
+            </ScrollReveal>
 
-            <p className="text-base sm:text-lg text-[#0B192C]/90 leading-relaxed max-w-xl font-medium">
-              A gente nasceu com uma missão simples e teimosa: trazer de volta a
-              era de ouro dos hambúrgueres de verdade. Carne prensada bem
-              fininha na chapa quente até formar aquela{" "}
-              <strong className="text-[#0047AB] font-bold">
-                borda rendada super crocante
-              </strong>
-              , queijo derretendo e zero frescura.
-            </p>
+            <ScrollReveal direction="up" delay={180}>
+              <p className="text-base sm:text-lg text-[#0B192C]/90 leading-relaxed max-w-xl font-medium">
+                A gente nasceu com uma missão simples e teimosa: trazer de volta a
+                era de ouro dos hambúrgueres de verdade. Carne prensada bem
+                fininha na chapa quente até formar aquela{" "}
+                <strong className="text-[#0047AB] font-bold">
+                  borda rendada super crocante
+                </strong>
+                , queijo derretendo e zero frescura.
+              </p>
+            </ScrollReveal>
 
             {/* Botões de Ação com efeito tátil */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <a
-                href="#portinhas"
-                className="btn-retro inline-flex items-center gap-2.5 bg-[#0047AB] text-white font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#F5B800]"
-              >
-                <MapPin className="w-5 h-5 text-[#F5B800]" />
-                <span>Conhecer as Portinhas</span>
-              </a>
+            <ScrollReveal direction="up" delay={270}>
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <a
+                  href="#portinhas"
+                  className="btn-retro btn-retro-mustard inline-flex items-center gap-2.5 bg-[#0047AB] text-white font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#F5B800]"
+                >
+                  <MapPin className="w-5 h-5 text-[#F5B800]" />
+                  <span>Conhecer as Portinhas</span>
+                </a>
 
-              <a
-                href="#entregas"
-                className="btn-retro inline-flex items-center gap-2 bg-[#F8F7F3] text-[#0047AB] font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#0047AB]"
-              >
-                <span>Entregas com Amor</span>
-                <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
-              </a>
-            </div>
+                <a
+                  href="#entregas"
+                  className="btn-retro inline-flex items-center gap-2 bg-[#F8F7F3] text-[#0047AB] font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#0047AB]"
+                >
+                  <span>Entregas com Amor</span>
+                  <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
+                </a>
+              </div>
+            </ScrollReveal>
 
             {/* Pilares rápidos */}
-            <div className="pt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm font-bold text-[#0B192C]/80">
-              <span className="inline-flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-[#0047AB]" />
-                Pioneira no Ultra-Smashed no Brasil
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#D92B2B] inline-block" />
-                Ovos 100% Livres de Gaiolas
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#F5B800] inline-block border border-[#0047AB]" />
-                CPF, não CNPJ
-              </span>
-            </div>
+            <ScrollReveal direction="up" delay={360}>
+              <div className="pt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm font-bold text-[#0B192C]/80">
+                <span className="inline-flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4 text-[#0047AB]" />
+                  Pioneira no Ultra-Smashed no Brasil
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#D92B2B] inline-block" />
+                  Ovos 100% Livres de Gaiolas
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#F5B800] inline-block border border-[#0047AB]" />
+                  CPF, não CNPJ
+                </span>
+              </div>
+            </ScrollReveal>
           </div>
 
           {/* Coluna Direita: Moldura Fotográfica Retrô com Fotos Reais + Selo Animado */}
-          <div className="lg:col-span-5 relative flex justify-center">
+          <ScrollReveal
+            direction="scale"
+            delay={160}
+            className="lg:col-span-5 relative flex justify-center"
+          >
             <div className="relative w-full max-w-md bg-[#F8F7F3] border-2 border-[#0047AB] rounded-2xl shadow-[6px_6px_0px_#0047AB] p-4 sm:p-5">
               {/* Faixa Quadriculada Decorativa no Topo */}
               <div className="h-5 w-full bg-patties-checker border-2 border-[#0047AB] rounded-lg mb-4" />
 
               {/* Polaroid Principal: Burger + Batatas + Copo Patties */}
-              <div className="group bg-white border-2 border-[#0047AB] rounded-xl p-3 shadow-[3px_3px_0px_#0047AB]">
+              <div className="group card-retro bg-white border-2 border-[#0047AB] rounded-xl p-3 shadow-[3px_3px_0px_#0047AB]">
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg border-2 border-[#0047AB]">
                   <Image
                     src="/burguer-front.jpg"
@@ -119,14 +134,14 @@ export function HeroSection() {
               </div>
 
               {/* Mini Polaroid Secundária (Fachada Brooklin) no canto inferior esquerdo */}
-              <div className="hidden sm:block absolute -bottom-6 -left-6 w-28 bg-white p-1.5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#0047AB] -rotate-6 hover:rotate-0 transition-transform duration-300">
+              <div className="group card-retro hidden sm:block absolute -bottom-6 -left-6 w-28 bg-white p-1.5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#0047AB] -rotate-6 hover:rotate-0">
                 <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg border border-[#0047AB]">
                   <Image
                     src="/patties-burguer-frente-loja-brooklin.jpg"
                     alt="Fachada da Portinha Patties Brooklin"
                     fill
                     sizes="120px"
-                    className="object-cover"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
                 <p className="text-[9px] font-extrabold uppercase tracking-wider text-center text-[#0047AB] mt-1">
@@ -135,18 +150,20 @@ export function HeroSection() {
               </div>
 
               {/* Selo Circular Flutuante com Rotação Lenta */}
-              <div className="absolute -top-6 -right-4 sm:-top-8 sm:-right-7 rotate-6 z-10">
-                <StampBadge
-                  ringText="MAKING BURGERS LIKE OLD TIMES! • PATTIES • "
-                  centerTop="100%"
-                  centerBottom="SMASH"
-                  variant="mustard"
-                  size="md"
-                  spin
-                />
+              <div className="animate-float absolute -top-6 -right-4 sm:-top-8 sm:-right-7 z-10">
+                <div className="rotate-6">
+                  <StampBadge
+                    ringText="MAKING BURGERS LIKE OLD TIMES! • PATTIES • "
+                    centerTop="100%"
+                    centerBottom="SMASH"
+                    variant="mustard"
+                    size="md"
+                    spin
+                  />
+                </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

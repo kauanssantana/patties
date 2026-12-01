@@ -12,6 +12,7 @@ import {
   type MenuCategoryId,
   type MenuItem,
 } from "@/data/menu";
+import { ScrollReveal } from "./ScrollReveal";
 
 type FilterValue = "todos" | MenuCategoryId;
 
@@ -30,7 +31,7 @@ function MenuCard({ item }: { item: MenuItem }) {
   const tagColor = item.tagColor ?? "blue";
 
   return (
-    <article className="group bg-white border-2 border-[#0047AB] rounded-xl sm:rounded-2xl p-2.5 sm:p-5 shadow-[3px_3px_0px_#0047AB] sm:shadow-[4px_4px_0px_#0047AB] hover:-translate-y-1 transition-transform flex flex-col justify-between h-full">
+    <article className="group card-retro bg-white border-2 border-[#0047AB] rounded-xl sm:rounded-2xl p-2.5 sm:p-5 shadow-[3px_3px_0px_#0047AB] sm:shadow-[4px_4px_0px_#0047AB] flex flex-col justify-between h-full">
       <div>
         {/* Foto Oficial do Item com Badge & Preço Sobrepostos com Contraste */}
         <div className="relative aspect-square w-full overflow-hidden rounded-lg sm:rounded-xl border-2 border-[#0047AB] bg-[#F8F7F3] mb-2.5 sm:mb-4">
@@ -139,9 +140,9 @@ export function MenuCatalog() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(tab.id)}
-                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-[#0047AB] transition-all cursor-pointer active:translate-x-[2px] active:translate-y-[2px] active:shadow-none ${
+                  className={`btn-retro px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-[#0047AB] cursor-pointer ${
                     isActive
-                      ? "bg-[#0047AB] text-white shadow-[3px_3px_0px_#F5B800]"
+                      ? "btn-retro-mustard bg-[#0047AB] text-white shadow-[3px_3px_0px_#F5B800]"
                       : "bg-[#F8F7F3] text-[#0047AB] hover:bg-[#F5B800]/30 shadow-[2px_2px_0px_#0047AB]"
                   }`}
                 >
@@ -166,70 +167,83 @@ export function MenuCatalog() {
             );
 
             return (
-              <div key={category.id} className="space-y-6">
+              <div key={`${activeCategory}-${category.id}`} className="space-y-6">
                 {/* Cabeçalho da Categoria */}
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-4 border-b-2 border-dashed border-[#0047AB]/35">
-                  <div className="space-y-1.5">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] text-[11px] font-extrabold uppercase tracking-wider text-[#0047AB]">
-                      <Flame className="w-3.5 h-3.5 text-[#D92B2B]" />
-                      {category.label}
-                    </span>
-                    <h2 className="font-display font-black text-2xl sm:text-4xl text-[#0047AB] leading-tight">
-                      {category.title}
-                    </h2>
+                <ScrollReveal direction="up" delay={0}>
+                  <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-4 border-b-2 border-dashed border-[#0047AB]/35">
+                    <div className="space-y-1.5">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] text-[11px] font-extrabold uppercase tracking-wider text-[#0047AB]">
+                        <Flame className="w-3.5 h-3.5 text-[#D92B2B]" />
+                        {category.label}
+                      </span>
+                      <h2 className="font-display font-black text-2xl sm:text-4xl text-[#0047AB] leading-tight">
+                        {category.title}
+                      </h2>
+                    </div>
+                    <p className="text-sm font-semibold text-[#0B192C]/80 max-w-md">
+                      {category.subtitle}
+                    </p>
                   </div>
-                  <p className="text-sm font-semibold text-[#0B192C]/80 max-w-md">
-                    {category.subtitle}
-                  </p>
-                </div>
+                </ScrollReveal>
 
                 {/* Banner Informativo de Upgrade nos Combos */}
                 {category.id === "combos" && (
-                  <div className="bg-white border-2 border-[#0047AB] rounded-2xl p-4 sm:p-5 shadow-[4px_4px_0px_#0047AB] flex items-start sm:items-center gap-3.5">
-                    <span className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#F5B800] text-[#0B192C] border-2 border-[#0047AB]">
-                      <Info className="w-5 h-5" strokeWidth={2.5} />
-                    </span>
-                    <div className="text-sm font-bold text-[#0B192C]">
-                      <span className="text-[#0047AB] uppercase tracking-wide text-xs block font-extrabold">
-                        Adicionais &amp; Upgrades do Combo
+                  <ScrollReveal direction="up" delay={80}>
+                    <div className="bg-white border-2 border-[#0047AB] rounded-2xl p-4 sm:p-5 shadow-[4px_4px_0px_#0047AB] flex items-start sm:items-center gap-3.5">
+                      <span className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#F5B800] text-[#0B192C] border-2 border-[#0047AB]">
+                        <Info className="w-5 h-5" strokeWidth={2.5} />
                       </span>
-                      {COMBO_UPGRADE_NOTE}
+                      <div className="text-sm font-bold text-[#0B192C]">
+                        <span className="text-[#0047AB] uppercase tracking-wide text-xs block font-extrabold">
+                          Adicionais &amp; Upgrades do Combo
+                        </span>
+                        {COMBO_UPGRADE_NOTE}
+                      </div>
                     </div>
-                  </div>
+                  </ScrollReveal>
                 )}
 
                 {/* Grid de Cards — 2 colunas no mobile, 3 no tablet, 4 no desktop */}
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-6">
-                  {items.map((item) => (
-                    <MenuCard key={item.id} item={item} />
+                  {items.map((item, index) => (
+                    <ScrollReveal
+                      key={`${activeCategory}-${item.id}`}
+                      direction="up"
+                      delay={(index % 4) * 90}
+                      className="h-full"
+                    >
+                      <MenuCard item={item} />
+                    </ScrollReveal>
                   ))}
                 </div>
 
                 {/* Aviso Oficial de Refil na Seção de Bebidas */}
                 {category.id === "bebidas" && (
-                  <div className="bg-[#F5B800] border-2 border-[#0047AB] rounded-2xl p-5 sm:p-6 shadow-[4px_4px_0px_#0047AB] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                    <div className="flex items-start sm:items-center gap-3.5">
-                      <span className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#D92B2B] text-white border-2 border-[#0047AB]">
-                        <AlertCircle className="w-5 h-5" strokeWidth={2.5} />
-                      </span>
-                      <div>
-                        <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#0047AB]">
-                          Aviso Oficial do Balcão
-                        </p>
-                        <p className="font-display font-black text-lg sm:text-xl text-[#0B192C]">
-                          &ldquo;{REFILL_OFFICIAL_NOTICE}&rdquo;
-                        </p>
+                  <ScrollReveal direction="up" delay={100}>
+                    <div className="bg-[#F5B800] border-2 border-[#0047AB] rounded-2xl p-5 sm:p-6 shadow-[4px_4px_0px_#0047AB] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                      <div className="flex items-start sm:items-center gap-3.5">
+                        <span className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#D92B2B] text-white border-2 border-[#0047AB]">
+                          <AlertCircle className="w-5 h-5" strokeWidth={2.5} />
+                        </span>
+                        <div>
+                          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#0047AB]">
+                            Aviso Oficial do Balcão
+                          </p>
+                          <p className="font-display font-black text-lg sm:text-xl text-[#0B192C]">
+                            &ldquo;{REFILL_OFFICIAL_NOTICE}&rdquo;
+                          </p>
+                        </div>
                       </div>
-                    </div>
 
-                    <button
-                      type="button"
-                      onClick={handleGoToCombos}
-                      className="btn-retro shrink-0 bg-white text-[#0047AB] font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl border-2 border-[#0047AB] shadow-[3px_3px_0px_#0047AB] cursor-pointer"
-                    >
-                      Ver Combos com Refil →
-                    </button>
-                  </div>
+                      <button
+                        type="button"
+                        onClick={handleGoToCombos}
+                        className="btn-retro shrink-0 bg-white text-[#0047AB] font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl border-2 border-[#0047AB] shadow-[3px_3px_0px_#0047AB] cursor-pointer"
+                      >
+                        Ver Combos com Refil →
+                      </button>
+                    </div>
+                  </ScrollReveal>
                 )}
               </div>
             );

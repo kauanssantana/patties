@@ -79,19 +79,63 @@
   background-size: 32px 32px;
 }
 
-/* Botões Táteis Retrô */
+/* Botões e Cards Táteis Retrô-Diner */
 .btn-retro {
-  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  --retro-shadow-color: #0047AB;
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease;
+}
+
+.btn-retro-mustard {
+  --retro-shadow-color: #F5B800;
+}
+
+.btn-retro-ink {
+  --retro-shadow-color: #0B192C;
 }
 
 .btn-retro:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0px #0047AB;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--retro-shadow-color);
 }
 
 .btn-retro:active {
   transform: translate(2px, 2px);
-  box-shadow: none;
+  box-shadow: 1px 1px 0px var(--retro-shadow-color);
+}
+
+.card-retro {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    translate 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    rotate 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-retro:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #0047AB;
+}
+
+.card-retro:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #0047AB;
+}
+
+/* Flutuação sutil para selos circulares */
+@keyframes float-subtle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-float {
+  animation: float-subtle 5s ease-in-out infinite;
 }
 
 /* Rotação lenta contínua para o selo circular */
@@ -129,8 +173,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .animate-marquee,
-  .animate-spin-slow {
+  .animate-spin-slow,
+  .animate-float {
     animation: none;
+  }
+
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }

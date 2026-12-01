@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, ShoppingBag, X } from "lucide-react";
 
 const NAV_LINKS = [
@@ -23,6 +24,38 @@ const MARQUEE_ITEMS = [
 
 export function TopbarHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    let rafId = 0;
+
+    const updateProgress = () => {
+      rafId = 0;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const ratio =
+        docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+      setScrollProgress(ratio);
+    };
+
+    const handleScroll = () => {
+      if (rafId !== 0) return;
+      rafId = window.requestAnimationFrame(updateProgress);
+    };
+
+    updateProgress();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
+
+    return () => {
+      if (rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+      }
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white">
@@ -124,6 +157,17 @@ export function TopbarHeader() {
             ))}
           </nav>
         )}
+      </div>
+
+      {/* Barra Fina de Progresso de Leitura */}
+      <div
+        aria-hidden="true"
+        className="w-full h-[3px] bg-[#0047AB]/15 overflow-hidden"
+      >
+        <div
+          className="h-[3px] w-full bg-[#F5B800] origin-left transition-transform duration-150 ease-out"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+        />
       </div>
     </header>
   );
