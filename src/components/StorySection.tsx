@@ -43,7 +43,7 @@ export function StorySection() {
           </div>
 
           {/* Corpo da Carta */}
-          <div className="p-6 sm:p-10 lg:p-12 grid md:grid-cols-12 gap-8 items-center">
+          <div className="p-6 sm:p-10 lg:p-12 grid md:grid-cols-12 gap-8 items-start">
             <div className="md:col-span-8 space-y-5 text-base sm:text-[17px] leading-relaxed text-[#0B192C]">
               <p className="font-display font-bold text-xl sm:text-2xl text-[#0047AB]">
                 Oi, vizinho! Puxa um banquinho aí que essa história é nossa.
@@ -99,7 +99,7 @@ export function StorySection() {
             </div>
 
             {/* Coluna Lateral: Logo Oficial como Selo + Origem */}
-            <div className="md:col-span-4 flex flex-col items-center justify-center gap-6 bg-[#F8F7F3] border-2 border-dashed border-[#0047AB] rounded-2xl px-6 py-8 text-center">
+            <div className="md:col-span-4 self-start flex flex-col items-center justify-center gap-6 bg-[#F8F7F3] border-2 border-dashed border-[#0047AB] rounded-2xl px-6 py-8 text-center">
               <div className="flex flex-col items-center gap-2.5">
                 <Image
                   src="/logo.png"

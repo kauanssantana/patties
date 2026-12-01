@@ -87,7 +87,7 @@ export function TopbarHeader() {
           {/* CTA + Menu Mobile */}
           <div className="flex items-center gap-3">
             <Link
-              href="/#entregas"
+              href="/delivery"
               className="btn-retro inline-flex items-center gap-2 bg-[#F5B800] text-[#0B192C] font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-lg border-2 border-[#0047AB] shadow-[4px_4px_0px_#0047AB] whitespace-nowrap"
             >
               <ShoppingBag className="w-4 h-4 text-[#0047AB]" strokeWidth={2.5} />

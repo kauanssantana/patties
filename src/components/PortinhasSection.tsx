@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   Clock,
   ExternalLink,
@@ -228,9 +229,9 @@ export function PortinhasSection() {
                 ultrasmash chegar pelando, com a borda rendada crocante e o
                 mesmo carinho do balcão.
               </p>
-              <div className="pt-2 flex flex-wrap items-center gap-4">
+              <div className="pt-2 flex flex-wrap items-center gap-3.5">
                 <a
-                  href="https://www.ifood.com.br/"
+                  href="https://ifoodbr.onelink.me/F4X4/Patties"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-retro inline-flex items-center gap-2 bg-[#F5B800] text-[#0B192C] font-extrabold text-sm px-6 py-3.5 rounded-xl border-2 border-white shadow-[4px_4px_0px_#0B192C]"
@@ -239,10 +240,16 @@ export function PortinhasSection() {
                   <span>Pedir no iFood Agora</span>
                   <ExternalLink className="w-4 h-4" />
                 </a>
-                <span className="text-xs font-bold text-[#F5B800]">
-                  Todos os dias • 11h às 23h
-                </span>
+                <Link
+                  href="/delivery"
+                  className="btn-retro inline-flex items-center gap-2 bg-white text-[#0047AB] font-extrabold text-sm px-5 py-3.5 rounded-xl border-2 border-white shadow-[4px_4px_0px_#0B192C] whitespace-nowrap"
+                >
+                  <span>Ver Todos os Hubs e Horários →</span>
+                </Link>
               </div>
+              <p className="text-xs font-bold text-[#F5B800]">
+                Todos os dias • 11h às 23h
+              </p>
             </div>
           </div>
         </div>

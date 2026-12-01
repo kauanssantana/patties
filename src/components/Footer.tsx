@@ -116,6 +116,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/delivery" className="hover:underline">
+                  Delivery
+                </Link>
+              </li>
+              <li>
                 <Link href="/#galeria" className="hover:underline">
                   Old Times
                 </Link>
