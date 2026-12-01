@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { AlertCircle, Flame, Info, Sparkles } from "lucide-react";
 import {
   COMBO_UPGRADE_NOTE,
@@ -29,26 +30,32 @@ function MenuCard({ item }: { item: MenuItem }) {
   const tagColor = item.tagColor ?? "blue";
 
   return (
-    <article className="group bg-white border-2 border-[#0047AB] rounded-2xl p-5 shadow-[4px_4px_0px_#0047AB] hover:-translate-y-1 transition-transform flex flex-col justify-between h-full">
+    <article className="group bg-white border-2 border-[#0047AB] rounded-2xl p-4 sm:p-5 shadow-[4px_4px_0px_#0047AB] hover:-translate-y-1 transition-transform flex flex-col justify-between h-full">
       <div>
-        {/* Linha superior: Tag + Preço principal */}
-        <div className="flex items-start justify-between gap-3 mb-3.5">
-          <div className="min-h-[26px] flex items-center">
-            {item.tag && (
-              <span
-                className={`inline-block px-3 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider border-2 border-[#0047AB] whitespace-nowrap ${TAG_COLORS[tagColor]}`}
-              >
-                {item.tag}
-              </span>
-            )}
-          </div>
+        {/* Foto Oficial do Item com Badge & Preço Sobrepostos com Contraste */}
+        <div className="relative aspect-square w-full overflow-hidden rounded-xl border-2 border-[#0047AB] bg-[#F8F7F3] mb-4">
+          <Image
+            src={item.imageSrc}
+            alt={item.name}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 340px"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+          />
 
-          <span className="shrink-0 font-display font-black text-lg text-[#0B192C] bg-[#F5B800] px-3 py-1 rounded-xl border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] whitespace-nowrap">
+          {item.tag && (
+            <span
+              className={`absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] whitespace-nowrap ${TAG_COLORS[tagColor]}`}
+            >
+              {item.tag}
+            </span>
+          )}
+
+          <span className="absolute bottom-2.5 right-2.5 font-display font-black text-base sm:text-lg text-[#0B192C] bg-[#F5B800] px-3 py-1 rounded-xl border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] whitespace-nowrap">
             {formatBRL(item.price)}
           </span>
         </div>
 
-        <h3 className="font-display font-black text-xl sm:text-2xl text-[#0047AB] leading-snug mb-2">
+        <h3 className="font-display font-black text-xl sm:text-2xl text-[#0047AB] leading-snug mb-1.5">
           {item.name}
         </h3>
 

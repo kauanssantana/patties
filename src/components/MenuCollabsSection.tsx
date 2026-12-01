@@ -79,17 +79,17 @@ export function MenuCollabsSection() {
           </div>
         </div>
 
-        {/* Grid dos Clássicos — Apenas os 4 destaques com preço, badges e altura uniforme */}
+        {/* Grid dos Clássicos — Apenas os 4 destaques com foto, preço, badges e altura uniforme */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {FEATURED_MENU_ITEMS.map((item) => {
             const tagColor = item.tagColor ?? "blue";
             return (
               <article
                 key={item.id}
-                className="group bg-white border-2 border-[#0047AB] rounded-2xl p-5 shadow-[4px_4px_0px_#0047AB] hover:-translate-y-1 transition-transform flex flex-col justify-between h-full"
+                className="group bg-white border-2 border-[#0047AB] rounded-2xl p-4 sm:p-5 shadow-[4px_4px_0px_#0047AB] hover:-translate-y-1 transition-transform flex flex-col justify-between h-full"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="flex items-center justify-between gap-2 mb-3">
                     {item.tag ? (
                       <span
                         className={`inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider border-2 border-[#0047AB] whitespace-nowrap ${TAG_COLORS[tagColor]}`}
@@ -105,11 +105,22 @@ export function MenuCollabsSection() {
                     />
                   </div>
 
-                  <div className="flex items-baseline justify-between gap-2 mb-2.5">
-                    <h3 className="font-display font-black text-2xl text-[#0047AB] leading-tight">
+                  {/* Foto Oficial do Item */}
+                  <div className="relative aspect-square w-full overflow-hidden rounded-xl border-2 border-[#0047AB] bg-[#F8F7F3] mb-4">
+                    <Image
+                      src={item.imageSrc}
+                      alt={item.name}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 260px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+
+                  <div className="flex items-baseline justify-between gap-2 mb-2">
+                    <h3 className="font-display font-black text-xl sm:text-2xl text-[#0047AB] leading-tight">
                       {item.name}
                     </h3>
-                    <span className="shrink-0 font-display font-black text-lg text-[#0B192C] bg-[#F5B800] px-2.5 py-0.5 rounded-lg border-2 border-[#0047AB] whitespace-nowrap">
+                    <span className="shrink-0 font-display font-black text-base sm:text-lg text-[#0B192C] bg-[#F5B800] px-2.5 py-0.5 rounded-lg border-2 border-[#0047AB] whitespace-nowrap">
                       {formatBRL(item.price)}
                     </span>
                   </div>
@@ -120,13 +131,13 @@ export function MenuCollabsSection() {
                     </p>
                   )}
 
-                  <p className="text-sm text-[#0B192C]/85 leading-relaxed font-medium mb-5">
+                  <p className="text-sm text-[#0B192C]/85 leading-relaxed font-medium mb-4">
                     {item.description}
                   </p>
                 </div>
 
                 {item.highlights && item.highlights.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 pt-4 border-t-2 border-dashed border-[#0047AB]/25">
+                  <div className="flex flex-wrap gap-1.5 pt-3.5 border-t-2 border-dashed border-[#0047AB]/25">
                     {item.highlights.map((hl) => (
                       <span
                         key={hl}
