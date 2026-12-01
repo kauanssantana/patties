@@ -30,36 +30,36 @@ function MenuCard({ item }: { item: MenuItem }) {
   const tagColor = item.tagColor ?? "blue";
 
   return (
-    <article className="group bg-white border-2 border-[#0047AB] rounded-2xl p-4 sm:p-5 shadow-[4px_4px_0px_#0047AB] hover:-translate-y-1 transition-transform flex flex-col justify-between h-full">
+    <article className="group bg-white border-2 border-[#0047AB] rounded-xl sm:rounded-2xl p-2.5 sm:p-5 shadow-[3px_3px_0px_#0047AB] sm:shadow-[4px_4px_0px_#0047AB] hover:-translate-y-1 transition-transform flex flex-col justify-between h-full">
       <div>
         {/* Foto Oficial do Item com Badge & Preço Sobrepostos com Contraste */}
-        <div className="relative aspect-square w-full overflow-hidden rounded-xl border-2 border-[#0047AB] bg-[#F8F7F3] mb-4">
+        <div className="relative aspect-square w-full overflow-hidden rounded-lg sm:rounded-xl border-2 border-[#0047AB] bg-[#F8F7F3] mb-2.5 sm:mb-4">
           <Image
             src={item.imageSrc}
             alt={item.name}
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 340px"
+            sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 280px"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
 
           {item.tag && (
             <span
-              className={`absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] whitespace-nowrap ${TAG_COLORS[tagColor]}`}
+              className={`absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 px-2 sm:px-2.5 py-0.5 rounded-full text-[9px] sm:text-xs font-extrabold uppercase tracking-wider border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] whitespace-nowrap max-w-[85%] truncate ${TAG_COLORS[tagColor]}`}
             >
               {item.tag}
             </span>
           )}
 
-          <span className="absolute bottom-2.5 right-2.5 font-display font-black text-base sm:text-lg text-[#0B192C] bg-[#F5B800] px-3 py-1 rounded-xl border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] whitespace-nowrap">
+          <span className="absolute bottom-1.5 right-1.5 sm:bottom-2.5 sm:right-2.5 font-display font-black text-xs sm:text-sm text-[#0B192C] bg-[#F5B800] px-2 py-0.5 rounded-lg sm:rounded-xl border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] whitespace-nowrap">
             {formatBRL(item.price)}
           </span>
         </div>
 
-        <h3 className="font-display font-black text-xl sm:text-2xl text-[#0047AB] leading-snug mb-1.5">
+        <h3 className="font-display font-black text-sm sm:text-lg leading-snug text-[#0047AB] mb-1 sm:mb-1.5">
           {item.name}
         </h3>
 
-        <p className="text-sm text-[#0B192C]/85 leading-relaxed font-medium">
+        <p className="text-[11px] sm:text-sm text-[#0B192C]/85 leading-snug sm:leading-relaxed font-medium">
           {item.description}
         </p>
       </div>
@@ -68,27 +68,27 @@ function MenuCard({ item }: { item: MenuItem }) {
       {(item.comboPrice !== undefined ||
         item.secondaryPriceLabel ||
         item.note) && (
-        <div className="mt-4 pt-3.5 border-t-2 border-dashed border-[#0047AB]/25 space-y-2">
+        <div className="mt-2.5 sm:mt-4 pt-2.5 sm:pt-3.5 border-t-2 border-dashed border-[#0047AB]/25 space-y-1.5 sm:space-y-2">
           {item.comboPrice !== undefined && (
-            <div className="flex items-center justify-between gap-2 bg-[#F8F7F3] border border-[#0047AB] rounded-lg px-3 py-1.5">
-              <span className="text-xs font-extrabold uppercase tracking-wide text-[#0047AB]">
-                No Combo (Fritas + Refri)
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 bg-[#F8F7F3] border border-[#0047AB] rounded-lg px-2 sm:px-3 py-1 sm:py-1.5">
+              <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-wide text-[#0047AB]">
+                No Combo
               </span>
-              <span className="font-display font-black text-sm text-[#0047AB] whitespace-nowrap">
+              <span className="font-display font-black text-xs sm:text-sm text-[#0047AB] whitespace-nowrap">
                 {formatBRL(item.comboPrice)}
               </span>
             </div>
           )}
 
           {item.secondaryPriceLabel && (
-            <div className="inline-flex items-center gap-1.5 bg-[#F8F7F3] border border-[#0047AB] rounded-lg px-3 py-1 text-xs font-extrabold text-[#0047AB]">
-              <Sparkles className="w-3.5 h-3.5 text-[#D92B2B]" />
+            <div className="inline-flex items-center gap-1 sm:gap-1.5 bg-[#F8F7F3] border border-[#0047AB] rounded-lg px-2 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-xs font-extrabold text-[#0047AB]">
+              <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#D92B2B] shrink-0" />
               <span>{item.secondaryPriceLabel}</span>
             </div>
           )}
 
           {item.note && (
-            <p className="text-[11px] font-bold text-[#0B192C]/75 leading-snug">
+            <p className="text-[10px] sm:text-[11px] font-bold text-[#0B192C]/75 leading-snug">
               {item.note}
             </p>
           )}
@@ -198,8 +198,8 @@ export function MenuCatalog() {
                   </div>
                 )}
 
-                {/* Grid de Cards */}
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {/* Grid de Cards — 2 colunas no mobile, 3 no tablet, 4 no desktop */}
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-6">
                   {items.map((item) => (
                     <MenuCard key={item.id} item={item} />
                   ))}
