@@ -21,10 +21,10 @@ export default function CardapioPage() {
       <main className="flex-1">
         {/* Banner Editorial de Topo com Foto Oficial + Overlay Azul Escuro */}
         <section className="relative overflow-hidden border-b-2 border-[#0047AB]">
-          <div className="relative min-h-[300px] sm:min-h-[360px] flex items-center">
+          <div className="relative min-h-[320px] sm:min-h-[380px] flex items-center">
             <Image
-              src="/banner-cardapio.jpg"
-              alt="Burgers ultra-smashed, batatas fritas e embalagens clássicas da Patties"
+              src="/patties-banner.jpg"
+              alt="Burger ultra-smashed, batatas fritas e saquinho clássico da Patties"
               fill
               priority
               sizes="100vw"
@@ -32,7 +32,7 @@ export default function CardapioPage() {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r from-[#0B192C]/90 via-[#0047AB]/80 to-[#0B192C]/75"
+              className="absolute inset-0 bg-gradient-to-r from-[#0B192C]/90 via-[#0047AB]/70 to-[#0B192C]/35"
             />
 
             <div className="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 py-12 sm:py-16 space-y-4">
@@ -44,14 +44,14 @@ export default function CardapioPage() {
                 <span>Voltar para a Home</span>
               </Link>
 
-              <div className="max-w-2xl space-y-3">
+              <div className="max-w-xl space-y-3">
                 <span className="inline-block px-3 py-1 rounded-full bg-[#F5B800] text-[#0B192C] border-2 border-[#0047AB] text-xs font-extrabold uppercase tracking-wider">
                   Cardápio Oficial • The Original Ultrasmash®
                 </span>
-                <h1 className="font-display font-black text-4xl sm:text-6xl text-white leading-[1.05]">
+                <h1 className="font-display font-black text-4xl sm:text-6xl text-white leading-[1.05] drop-shadow-[0_2px_10px_rgba(11,25,44,0.65)]">
                   O Que Tem Pra Comer
                 </h1>
-                <p className="text-base sm:text-lg text-white/95 font-medium leading-relaxed italic">
+                <p className="text-base sm:text-lg text-white font-medium leading-relaxed italic drop-shadow-[0_1px_6px_rgba(11,25,44,0.75)]">
                   &ldquo;Abra e seja feliz! Escolha seu ultra-smashed, monte o
                   combo e garanta o cascão.&rdquo;
                 </p>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { AlertCircle, Flame, Info, Sparkles } from "lucide-react";
 import {
@@ -100,14 +100,28 @@ function MenuCard({ item }: { item: MenuItem }) {
 
 export function MenuCatalog() {
   const [activeCategory, setActiveCategory] = useState<FilterValue>("todos");
+  const catalogTopRef = useRef<HTMLElement>(null);
 
   const visibleCategories =
     activeCategory === "todos"
       ? MENU_CATEGORIES
       : MENU_CATEGORIES.filter((cat) => cat.id === activeCategory);
 
+  const handleGoToCombos = () => {
+    setActiveCategory("combos");
+    requestAnimationFrame(() => {
+      catalogTopRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+  };
+
   return (
-    <section className="py-12 sm:py-16 bg-[#F8F7F3]">
+    <section
+      ref={catalogTopRef}
+      className="scroll-mt-24 py-12 sm:py-16 bg-[#F8F7F3]"
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
         {/* Abas de Filtro Interativo por Categoria */}
         <div className="bg-white border-2 border-[#0047AB] rounded-2xl p-4 sm:p-5 shadow-[4px_4px_0px_#0047AB] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -210,7 +224,7 @@ export function MenuCatalog() {
 
                     <button
                       type="button"
-                      onClick={() => setActiveCategory("combos")}
+                      onClick={handleGoToCombos}
                       className="btn-retro shrink-0 bg-white text-[#0047AB] font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl border-2 border-[#0047AB] shadow-[3px_3px_0px_#0047AB] cursor-pointer"
                     >
                       Ver Combos com Refil →

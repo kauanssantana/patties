@@ -36,8 +36,8 @@ export function HeroSection() {
 
             <p className="text-base sm:text-lg text-[#0B192C]/90 leading-relaxed max-w-xl font-medium">
               A gente nasceu com uma missão simples e teimosa: trazer de volta a
-              era de ouro dos hambúrgueres de verdade. Carne prensada bem fininha
-              na chapa quente até formar aquela{" "}
+              era de ouro dos hambúrgueres de verdade. Carne prensada bem
+              fininha na chapa quente até formar aquela{" "}
               <strong className="text-[#0047AB] font-bold">
                 borda rendada super crocante
               </strong>
@@ -90,7 +90,7 @@ export function HeroSection() {
               <div className="group bg-white border-2 border-[#0047AB] rounded-xl p-3 shadow-[3px_3px_0px_#0047AB]">
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg border-2 border-[#0047AB]">
                   <Image
-                    src="/atties-burguer-bebida-lanche-batata.jpg"
+                    src="/burguer-front.jpg"
                     alt="Hambúrguer ultra-smashed do Patties acompanhado de batatas fritas e copo oficial"
                     fill
                     priority

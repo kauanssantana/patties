@@ -215,6 +215,6 @@ export const PORTINHAS_DATA: PortinhaUnit[] = [
     address: "Rebouças • Santana • Tatuapé • Vila Mariana • Bandeirantes",
     hours: ["Todos os dias: 11h às 23h (horário estendido nos fins de semana)"],
     note: "Cozinhas focadas 100% em entrega rápida pelo iFood para o burger chegar crocante na sua porta.",
-    orderUrl: "https://www.ifood.com.br/",
+    orderUrl: "https://ifoodbr.onelink.me/F4X4/Patties",
   },
 ];

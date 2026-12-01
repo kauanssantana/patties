@@ -1,7 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import { Egg, HeartHandshake, Sparkles } from "lucide-react";
-import { StampBadge } from "./StampBadge";
+import { HeartHandshake, Sparkles } from "lucide-react";
 
 export function StorySection() {
   return (
@@ -44,7 +43,7 @@ export function StorySection() {
           </div>
 
           {/* Corpo da Carta */}
-          <div className="p-6 sm:p-10 lg:p-12 grid md:grid-cols-12 gap-8 items-start">
+          <div className="p-6 sm:p-10 lg:p-12 grid md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-8 space-y-5 text-base sm:text-[17px] leading-relaxed text-[#0B192C]">
               <p className="font-display font-bold text-xl sm:text-2xl text-[#0047AB]">
                 Oi, vizinho! Puxa um banquinho aí que essa história é nossa.
@@ -93,65 +92,15 @@ export function StorySection() {
                 </p>
               </div>
 
-              {/* Foto real dos bastidores / equipe */}
-              <div className="group bg-[#F8F7F3] border-2 border-[#0047AB] rounded-2xl p-3 shadow-[4px_4px_0px_#0047AB]">
-                <div className="grid sm:grid-cols-12 gap-4 items-center">
-                  <div className="sm:col-span-5 relative aspect-[345/400] w-full overflow-hidden rounded-xl border-2 border-[#0047AB]">
-                    <Image
-                      src="/patties-burguer-hamburguers.jpg"
-                      alt="Equipe Patties preparando e embalando burgers no balcão"
-                      fill
-                      sizes="(max-width: 640px) 100vw, 240px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="sm:col-span-7 space-y-2 p-1 sm:p-2">
-                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#D92B2B] text-white text-[10px] font-extrabold uppercase tracking-wider border border-[#0047AB]">
-                      Nos Bastidores da Chapa
-                    </span>
-                    <h3 className="font-display font-black text-xl text-[#0047AB] leading-snug">
-                      Gente cuidando da sua bag como se fosse pra um amigo.
-                    </h3>
-                    <p className="text-sm text-[#0B192C]/85 font-medium leading-relaxed">
-                      Do boné de lanchonete à gravatinha borboleta, cada turno na
-                      chapa tem energia boa e respeito por quem tá do outro lado
-                      do balcão.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Compromisso Ovos Livres de Gaiolas */}
-              <div className="bg-[#F8F7F3] border-2 border-[#0047AB] rounded-xl p-5 shadow-[4px_4px_0px_#0047AB] flex items-start gap-4">
-                <div className="shrink-0 w-11 h-11 rounded-xl bg-[#F5B800] border-2 border-[#0047AB] flex items-center justify-center text-[#0047AB]">
-                  <Egg className="w-6 h-6" strokeWidth={2.3} />
-                </div>
-                <div>
-                  <h3 className="font-display font-black text-lg text-[#0047AB] mb-1">
-                    Compromisso de Verdade: Ovos 100% Livres de Gaiolas
-                  </h3>
-                  <p className="text-sm sm:text-base text-[#0B192C]/90 leading-relaxed">
-                    Cuidar de cada detalhe também é olhar pra toda a nossa
-                    cadeia de suprimentos. Por isso, assumimos o compromisso
-                    inegociável de{" "}
-                    <strong>
-                      não utilizar ovos (in natura ou processados) de galinhas
-                      confinadas em gaiolas
-                    </strong>
-                    .
-                  </p>
-                </div>
-              </div>
-
               <p className="text-sm sm:text-base font-bold text-[#0047AB] pt-1">
                 — Henrique &amp; Família Patties • Feito por pessoas reais, para
                 pessoas que amam um baita hambúrguer.
               </p>
             </div>
 
-            {/* Coluna Lateral: Logo Oficial como Selo + Carimbo Jeito Patties */}
-            <div className="md:col-span-4 flex flex-col items-center gap-6 bg-[#F8F7F3] border-2 border-dashed border-[#0047AB] rounded-2xl p-6 text-center">
-              <div className="flex flex-col items-center gap-2">
+            {/* Coluna Lateral: Logo Oficial como Selo + Origem */}
+            <div className="md:col-span-4 flex flex-col items-center justify-center gap-6 bg-[#F8F7F3] border-2 border-dashed border-[#0047AB] rounded-2xl px-6 py-8 text-center">
+              <div className="flex flex-col items-center gap-2.5">
                 <Image
                   src="/logo.png"
                   alt="Selo Oficial Patties – Famous Hamburgers"
@@ -164,16 +113,7 @@ export function StorySection() {
                 </span>
               </div>
 
-              <StampBadge
-                ringText="CPF, NÃO CNPJ • GENTE QUE AMA BURGER • "
-                centerTop="JEITO"
-                centerBottom="PATTIES"
-                variant="blue"
-                size="lg"
-                spin
-              />
-
-              <div className="space-y-2.5 w-full">
+              <div className="space-y-3 w-full">
                 <div className="px-3.5 py-2 rounded-lg bg-white border-2 border-[#0047AB] shadow-[3px_3px_0px_#0047AB] text-xs font-extrabold uppercase tracking-wide text-[#0047AB] flex items-center justify-center gap-2">
                   <Sparkles className="w-4 h-4 text-[#D92B2B]" />
                   <span>Born in Brazil</span>
@@ -183,7 +123,7 @@ export function StorySection() {
                 </div>
               </div>
 
-              <p className="text-xs font-semibold text-[#0B192C]/75 leading-relaxed">
+              <p className="text-xs font-semibold text-[#0B192C]/75 leading-relaxed max-w-[220px]">
                 De São Paulo para a praça, para o carro e para a calçada — sem
                 perder a alma raiz.
               </p>
