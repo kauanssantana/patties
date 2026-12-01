@@ -31,7 +31,7 @@ export default function DeliveryPage() {
         <section className="relative overflow-hidden border-b-2 border-[#0047AB]">
           <div className="relative min-h-[290px] sm:min-h-[340px] flex items-center">
             <Image
-              src="/patties-burguer-frente-loja-brooklin.jpg"
+              src="/patties-banner.jpg"
               alt="Fachada com toldo listrado azul e branco da Patties"
               fill
               priority
@@ -217,6 +217,16 @@ export default function DeliveryPage() {
                 </Link>
               </div>
             </div>
+
+            <p className="text-center text-xs sm:text-sm font-semibold text-[#0B192C]/75">
+              Ficou com alguma dúvida sobre pedidos, horários ou unidades?{" "}
+              <Link
+                href="/duvidas"
+                className="font-extrabold text-[#0047AB] underline decoration-[#F5B800] decoration-2 underline-offset-4 hover:text-[#003582]"
+              >
+                Acesse nossas Dúvidas Frequentes →
+              </Link>
+            </p>
           </div>
         </section>
       </main>

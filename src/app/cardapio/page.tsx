@@ -107,6 +107,16 @@ export default function CardapioPage() {
                 </Link>
               </div>
             </div>
+
+            <p className="mt-8 text-center text-xs sm:text-sm font-semibold text-[#0B192C]/75">
+              Ficou com alguma dúvida sobre pedidos, horários ou unidades?{" "}
+              <Link
+                href="/duvidas"
+                className="font-extrabold text-[#0047AB] underline decoration-[#F5B800] decoration-2 underline-offset-4 hover:text-[#003582]"
+              >
+                Acesse nossas Dúvidas Frequentes →
+              </Link>
+            </p>
           </div>
         </section>
       </main>

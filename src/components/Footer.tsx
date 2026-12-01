@@ -135,6 +135,11 @@ export function Footer() {
                   Portinhas
                 </Link>
               </li>
+              <li>
+                <Link href="/duvidas" className="hover:underline">
+                  Dúvidas Frequentes
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
