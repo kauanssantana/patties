@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Instagram, MapPin, ShoppingBag } from "lucide-react";
 
 export function Footer() {
@@ -85,24 +86,29 @@ export function Footer() {
             </p>
             <ul className="pt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-bold text-[#F5B800]">
               <li>
-                <a href="#topo" className="hover:underline">
+                <Link href="/" className="hover:underline">
                   Início
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#galeria" className="hover:underline">
+                <Link href="/cardapio" className="hover:underline">
+                  Cardápio
+                </Link>
+              </li>
+              <li>
+                <Link href="/#galeria" className="hover:underline">
                   Old Times
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#historia" className="hover:underline">
+                <Link href="/#sobre" className="hover:underline">
                   Quem Somos
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#portinhas" className="hover:underline">
+                <Link href="/#portinhas" className="hover:underline">
                   Portinhas
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

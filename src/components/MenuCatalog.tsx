@@ -1,0 +1,220 @@
+"use client";
+
+import React, { useState } from "react";
+import { AlertCircle, Flame, Info, Sparkles } from "lucide-react";
+import {
+  COMBO_UPGRADE_NOTE,
+  MENU_CATEGORIES,
+  MENU_ITEMS,
+  REFILL_OFFICIAL_NOTICE,
+  formatBRL,
+  type MenuCategoryId,
+  type MenuItem,
+} from "@/data/menu";
+
+type FilterValue = "todos" | MenuCategoryId;
+
+const FILTER_TABS: { id: FilterValue; label: string }[] = [
+  { id: "todos", label: "Todos" },
+  ...MENU_CATEGORIES.map((cat) => ({ id: cat.id, label: cat.label })),
+];
+
+const TAG_COLORS = {
+  mustard: "bg-[#F5B800] text-[#0B192C]",
+  red: "bg-[#D92B2B] text-white",
+  blue: "bg-[#0047AB] text-white",
+};
+
+function MenuCard({ item }: { item: MenuItem }) {
+  const tagColor = item.tagColor ?? "blue";
+
+  return (
+    <article className="group bg-white border-2 border-[#0047AB] rounded-2xl p-5 shadow-[4px_4px_0px_#0047AB] hover:-translate-y-1 transition-transform flex flex-col justify-between h-full">
+      <div>
+        {/* Linha superior: Tag + Preço principal */}
+        <div className="flex items-start justify-between gap-3 mb-3.5">
+          <div className="min-h-[26px] flex items-center">
+            {item.tag && (
+              <span
+                className={`inline-block px-3 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider border-2 border-[#0047AB] whitespace-nowrap ${TAG_COLORS[tagColor]}`}
+              >
+                {item.tag}
+              </span>
+            )}
+          </div>
+
+          <span className="shrink-0 font-display font-black text-lg text-[#0B192C] bg-[#F5B800] px-3 py-1 rounded-xl border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] whitespace-nowrap">
+            {formatBRL(item.price)}
+          </span>
+        </div>
+
+        <h3 className="font-display font-black text-xl sm:text-2xl text-[#0047AB] leading-snug mb-2">
+          {item.name}
+        </h3>
+
+        <p className="text-sm text-[#0B192C]/85 leading-relaxed font-medium">
+          {item.description}
+        </p>
+      </div>
+
+      {/* Rodapé do Card: Combo, 2 bolas ou observação de adicional */}
+      {(item.comboPrice !== undefined ||
+        item.secondaryPriceLabel ||
+        item.note) && (
+        <div className="mt-4 pt-3.5 border-t-2 border-dashed border-[#0047AB]/25 space-y-2">
+          {item.comboPrice !== undefined && (
+            <div className="flex items-center justify-between gap-2 bg-[#F8F7F3] border border-[#0047AB] rounded-lg px-3 py-1.5">
+              <span className="text-xs font-extrabold uppercase tracking-wide text-[#0047AB]">
+                No Combo (Fritas + Refri)
+              </span>
+              <span className="font-display font-black text-sm text-[#0047AB] whitespace-nowrap">
+                {formatBRL(item.comboPrice)}
+              </span>
+            </div>
+          )}
+
+          {item.secondaryPriceLabel && (
+            <div className="inline-flex items-center gap-1.5 bg-[#F8F7F3] border border-[#0047AB] rounded-lg px-3 py-1 text-xs font-extrabold text-[#0047AB]">
+              <Sparkles className="w-3.5 h-3.5 text-[#D92B2B]" />
+              <span>{item.secondaryPriceLabel}</span>
+            </div>
+          )}
+
+          {item.note && (
+            <p className="text-[11px] font-bold text-[#0B192C]/75 leading-snug">
+              {item.note}
+            </p>
+          )}
+        </div>
+      )}
+    </article>
+  );
+}
+
+export function MenuCatalog() {
+  const [activeCategory, setActiveCategory] = useState<FilterValue>("todos");
+
+  const visibleCategories =
+    activeCategory === "todos"
+      ? MENU_CATEGORIES
+      : MENU_CATEGORIES.filter((cat) => cat.id === activeCategory);
+
+  return (
+    <section className="py-12 sm:py-16 bg-[#F8F7F3]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
+        {/* Abas de Filtro Interativo por Categoria */}
+        <div className="bg-white border-2 border-[#0047AB] rounded-2xl p-4 sm:p-5 shadow-[4px_4px_0px_#0047AB] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div
+            role="tablist"
+            aria-label="Filtrar cardápio por categoria"
+            className="flex flex-wrap gap-2.5"
+          >
+            {FILTER_TABS.map((tab) => {
+              const isActive = activeCategory === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveCategory(tab.id)}
+                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-[#0047AB] transition-all cursor-pointer active:translate-x-[2px] active:translate-y-[2px] active:shadow-none ${
+                    isActive
+                      ? "bg-[#0047AB] text-white shadow-[3px_3px_0px_#F5B800]"
+                      : "bg-[#F8F7F3] text-[#0047AB] hover:bg-[#F5B800]/30 shadow-[2px_2px_0px_#0047AB]"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <span className="text-xs font-extrabold uppercase tracking-wider text-[#0047AB] whitespace-nowrap">
+            {activeCategory === "todos"
+              ? `${MENU_ITEMS.length} itens no cardápio`
+              : `${MENU_ITEMS.filter((i) => i.category === activeCategory).length} itens nesta categoria`}
+          </span>
+        </div>
+
+        {/* Listagem por Categorias */}
+        <div className="space-y-14">
+          {visibleCategories.map((category) => {
+            const items = MENU_ITEMS.filter(
+              (item) => item.category === category.id
+            );
+
+            return (
+              <div key={category.id} className="space-y-6">
+                {/* Cabeçalho da Categoria */}
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-4 border-b-2 border-dashed border-[#0047AB]/35">
+                  <div className="space-y-1.5">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] text-[11px] font-extrabold uppercase tracking-wider text-[#0047AB]">
+                      <Flame className="w-3.5 h-3.5 text-[#D92B2B]" />
+                      {category.label}
+                    </span>
+                    <h2 className="font-display font-black text-2xl sm:text-4xl text-[#0047AB] leading-tight">
+                      {category.title}
+                    </h2>
+                  </div>
+                  <p className="text-sm font-semibold text-[#0B192C]/80 max-w-md">
+                    {category.subtitle}
+                  </p>
+                </div>
+
+                {/* Banner Informativo de Upgrade nos Combos */}
+                {category.id === "combos" && (
+                  <div className="bg-white border-2 border-[#0047AB] rounded-2xl p-4 sm:p-5 shadow-[4px_4px_0px_#0047AB] flex items-start sm:items-center gap-3.5">
+                    <span className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#F5B800] text-[#0B192C] border-2 border-[#0047AB]">
+                      <Info className="w-5 h-5" strokeWidth={2.5} />
+                    </span>
+                    <div className="text-sm font-bold text-[#0B192C]">
+                      <span className="text-[#0047AB] uppercase tracking-wide text-xs block font-extrabold">
+                        Adicionais &amp; Upgrades do Combo
+                      </span>
+                      {COMBO_UPGRADE_NOTE}
+                    </div>
+                  </div>
+                )}
+
+                {/* Grid de Cards */}
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {items.map((item) => (
+                    <MenuCard key={item.id} item={item} />
+                  ))}
+                </div>
+
+                {/* Aviso Oficial de Refil na Seção de Bebidas */}
+                {category.id === "bebidas" && (
+                  <div className="bg-[#F5B800] border-2 border-[#0047AB] rounded-2xl p-5 sm:p-6 shadow-[4px_4px_0px_#0047AB] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div className="flex items-start sm:items-center gap-3.5">
+                      <span className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#D92B2B] text-white border-2 border-[#0047AB]">
+                        <AlertCircle className="w-5 h-5" strokeWidth={2.5} />
+                      </span>
+                      <div>
+                        <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#0047AB]">
+                          Aviso Oficial do Balcão
+                        </p>
+                        <p className="font-display font-black text-lg sm:text-xl text-[#0B192C]">
+                          &ldquo;{REFILL_OFFICIAL_NOTICE}&rdquo;
+                        </p>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setActiveCategory("combos")}
+                      className="btn-retro shrink-0 bg-white text-[#0047AB] font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl border-2 border-[#0047AB] shadow-[3px_3px_0px_#0047AB] cursor-pointer"
+                    >
+                      Ver Combos com Refil →
+                    </button>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

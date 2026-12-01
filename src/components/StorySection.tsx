@@ -9,6 +9,7 @@ export function StorySection() {
       id="historia"
       className="scroll-mt-24 py-16 sm:py-24 bg-white relative overflow-hidden"
     >
+      <span id="sobre" className="block scroll-mt-24" aria-hidden="true" />
       {/* Faixa vertical quadriculada nas laterais em telas grandes */}
       <div
         aria-hidden="true"

@@ -1,7 +1,8 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Flame, Star } from "lucide-react";
-import { CLASSIC_ITEMS } from "@/data/patties";
+import { FEATURED_MENU_ITEMS, formatBRL } from "@/data/menu";
 
 const TAG_COLORS = {
   mustard: "bg-[#F5B800] text-[#0B192C]",
@@ -78,49 +79,77 @@ export function MenuCollabsSection() {
           </div>
         </div>
 
-        {/* Grid dos Clássicos — Badges alinhados em uma linha e altura uniforme */}
+        {/* Grid dos Clássicos — Apenas os 4 destaques com preço, badges e altura uniforme */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {CLASSIC_ITEMS.map((item) => (
-            <article
-              key={item.id}
-              className="group bg-white border-2 border-[#0047AB] rounded-2xl p-5 shadow-[4px_4px_0px_#0047AB] hover:-translate-y-1 transition-transform flex flex-col justify-between h-full"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <span
-                    className={`inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider border-2 border-[#0047AB] whitespace-nowrap ${
-                      TAG_COLORS[item.tagColor]
-                    }`}
-                  >
-                    {item.tag}
-                  </span>
-                  <Star
-                    className="w-4 h-4 text-[#0047AB] fill-[#F5B800] shrink-0"
-                    strokeWidth={2}
-                  />
+          {FEATURED_MENU_ITEMS.map((item) => {
+            const tagColor = item.tagColor ?? "blue";
+            return (
+              <article
+                key={item.id}
+                className="group bg-white border-2 border-[#0047AB] rounded-2xl p-5 shadow-[4px_4px_0px_#0047AB] hover:-translate-y-1 transition-transform flex flex-col justify-between h-full"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    {item.tag ? (
+                      <span
+                        className={`inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider border-2 border-[#0047AB] whitespace-nowrap ${TAG_COLORS[tagColor]}`}
+                      >
+                        {item.tag}
+                      </span>
+                    ) : (
+                      <span />
+                    )}
+                    <Star
+                      className="w-4 h-4 text-[#0047AB] fill-[#F5B800] shrink-0"
+                      strokeWidth={2}
+                    />
+                  </div>
+
+                  <div className="flex items-baseline justify-between gap-2 mb-2.5">
+                    <h3 className="font-display font-black text-2xl text-[#0047AB] leading-tight">
+                      {item.name}
+                    </h3>
+                    <span className="shrink-0 font-display font-black text-lg text-[#0B192C] bg-[#F5B800] px-2.5 py-0.5 rounded-lg border-2 border-[#0047AB] whitespace-nowrap">
+                      {formatBRL(item.price)}
+                    </span>
+                  </div>
+
+                  {item.comboPrice !== undefined && (
+                    <p className="text-xs font-extrabold text-[#0047AB] mb-2">
+                      Combo completo: {formatBRL(item.comboPrice)}
+                    </p>
+                  )}
+
+                  <p className="text-sm text-[#0B192C]/85 leading-relaxed font-medium mb-5">
+                    {item.description}
+                  </p>
                 </div>
 
-                <h3 className="font-display font-black text-2xl text-[#0047AB] mb-2.5">
-                  {item.name}
-                </h3>
+                {item.highlights && item.highlights.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-4 border-t-2 border-dashed border-[#0047AB]/25">
+                    {item.highlights.map((hl) => (
+                      <span
+                        key={hl}
+                        className="px-2.5 py-1 rounded-md bg-[#F8F7F3] border border-[#0047AB] text-[11px] font-bold text-[#0047AB] whitespace-nowrap"
+                      >
+                        {hl}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
 
-                <p className="text-sm text-[#0B192C]/85 leading-relaxed font-medium mb-5">
-                  {item.description}
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-1.5 pt-4 border-t-2 border-dashed border-[#0047AB]/25">
-                {item.highlights.map((hl) => (
-                  <span
-                    key={hl}
-                    className="px-2.5 py-1 rounded-md bg-[#F8F7F3] border border-[#0047AB] text-[11px] font-bold text-[#0047AB] whitespace-nowrap"
-                  >
-                    {hl}
-                  </span>
-                ))}
-              </div>
-            </article>
-          ))}
+        {/* CTA Centralizado para o Cardápio Completo */}
+        <div className="mt-10 flex justify-center">
+          <Link
+            href="/cardapio"
+            className="btn-retro inline-flex items-center gap-2 border-2 border-[#0047AB] bg-[#F5B800] text-[#0B192C] font-display font-black text-base sm:text-lg px-7 py-3.5 rounded-xl shadow-[4px_4px_0px_#0047AB]"
+          >
+            <span>Ver Cardápio Completo →</span>
+          </Link>
         </div>
       </div>
     </section>
