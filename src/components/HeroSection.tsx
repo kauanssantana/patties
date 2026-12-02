@@ -5,15 +5,16 @@ import {
   HeroBurgerParallax,
   HeroParallaxRoot,
   HeroStampParallax,
-  RetroMotionAnchor,
+  MagneticAnchor,
   RetroMotionCard,
+  TiltCard3D,
 } from "./MotionPrimitives";
 import { ScrollReveal } from "./ScrollReveal";
 import { StampBadge } from "./StampBadge";
 
 export function HeroSection() {
   return (
-    <HeroParallaxRoot id="topo" className="relative bg-white overflow-hidden">
+    <HeroParallaxRoot id="topo" className="relative bg-white overflow-x-clip">
       {/* Toldo Listrado Azul e Branco logo abaixo do Header */}
       <div aria-hidden="true" className="w-full">
         <div className="h-7 sm:h-9 w-full bg-patties-awning border-b-2 border-[#0047AB]" />
@@ -33,7 +34,7 @@ export function HeroSection() {
               </div>
             </ScrollReveal>
 
-            <ScrollReveal direction="up" delay={90}>
+            <ScrollReveal direction="up" delay={80}>
               <h1 className="font-display font-black text-4xl sm:text-6xl lg:text-[4.1rem] leading-[1.02] tracking-tight text-[#0047AB]">
                 The Original{" "}
                 <span className="relative inline-block text-[#0B192C]">
@@ -46,7 +47,7 @@ export function HeroSection() {
               </h1>
             </ScrollReveal>
 
-            <ScrollReveal direction="up" delay={180}>
+            <ScrollReveal direction="up" delay={160}>
               <p className="text-base sm:text-lg text-[#0B192C]/90 leading-relaxed max-w-xl font-medium">
                 A gente nasceu com uma missão simples e teimosa: trazer de volta a
                 era de ouro dos hambúrgueres de verdade. Carne prensada bem
@@ -58,29 +59,29 @@ export function HeroSection() {
               </p>
             </ScrollReveal>
 
-            {/* Botões de Ação com micro-interação tátil retrô-diner */}
-            <ScrollReveal direction="up" delay={270}>
+            {/* Botões Magnéticos de Ação */}
+            <ScrollReveal direction="up" delay={240}>
               <div className="flex flex-wrap items-center gap-4 pt-2">
-                <RetroMotionAnchor
+                <MagneticAnchor
                   href="#portinhas"
                   className="btn-retro-mustard inline-flex items-center gap-2.5 bg-[#0047AB] text-white font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#F5B800]"
                 >
                   <MapPin className="w-5 h-5 text-[#F5B800]" />
                   <span>Conhecer as Portinhas</span>
-                </RetroMotionAnchor>
+                </MagneticAnchor>
 
-                <RetroMotionAnchor
+                <MagneticAnchor
                   href="#entregas"
                   className="inline-flex items-center gap-2 bg-[#F8F7F3] text-[#0047AB] font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#0047AB]"
                 >
                   <span>Entregas com Amor</span>
                   <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
-                </RetroMotionAnchor>
+                </MagneticAnchor>
               </div>
             </ScrollReveal>
 
             {/* Pilares rápidos */}
-            <ScrollReveal direction="up" delay={360}>
+            <ScrollReveal direction="up" delay={320}>
               <div className="pt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm font-bold text-[#0B192C]/80">
                 <span className="inline-flex items-center gap-1.5">
                   <Sparkles className="w-4 h-4 text-[#0047AB]" />
@@ -98,73 +99,75 @@ export function HeroSection() {
             </ScrollReveal>
           </div>
 
-          {/* Coluna Direita: Moldura Fotográfica Retrô com Fotos Reais + Selo com Paralaxe */}
+          {/* Coluna Direita: Tilt 3D + Paralaxe Intenso + Selo Carimbo Interativo */}
           <ScrollReveal
             direction="scale"
-            delay={160}
+            delay={140}
             className="lg:col-span-5 relative flex justify-center"
           >
             <div className="relative w-full max-w-md">
               <HeroBurgerParallax>
-                <div className="relative w-full bg-[#F8F7F3] border-2 border-[#0047AB] rounded-2xl shadow-[6px_6px_0px_#0047AB] p-4 sm:p-5">
-                  {/* Faixa Quadriculada Decorativa no Topo */}
-                  <div className="h-5 w-full bg-patties-checker border-2 border-[#0047AB] rounded-lg mb-4" />
+                <TiltCard3D>
+                  <div className="relative w-full bg-[#F8F7F3] border-2 border-[#0047AB] rounded-2xl shadow-[6px_6px_0px_#0047AB] p-4 sm:p-5">
+                    {/* Faixa Quadriculada Decorativa no Topo */}
+                    <div className="h-5 w-full bg-patties-checker border-2 border-[#0047AB] rounded-lg mb-4" />
 
-                  {/* Polaroid Principal: Burger + Batatas + Copo Patties */}
-                  <RetroMotionCard
-                    as="div"
-                    className="group bg-white border-2 border-[#0047AB] rounded-xl p-3 shadow-[3px_3px_0px_#0047AB]"
-                  >
-                    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg border-2 border-[#0047AB]">
-                      <Image
-                        src="/burguer-front.jpg"
-                        alt="Hambúrguer ultra-smashed do Patties acompanhado de batatas fritas e copo oficial"
-                        fill
-                        priority
-                        sizes="(max-width: 1024px) 100vw, 420px"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                      <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#D92B2B] text-white text-[10px] font-extrabold uppercase tracking-widest border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] whitespace-nowrap">
-                        Chapa Quente • Sem Frescura
-                      </span>
-                    </div>
-
-                    {/* Legenda estilo Diner */}
-                    <div className="mt-3 pt-3 border-t-2 border-dashed border-[#0047AB]/30 flex items-center justify-between gap-3">
-                      <div>
-                        <p className="font-display font-black text-lg text-[#0047AB] leading-tight">
-                          Original Ultrasmash &amp; Fritas
-                        </p>
-                        <p className="text-xs font-semibold text-[#0B192C]/75">
-                          Crosta rendada • Queijo derretido • Saquinho na mão
-                        </p>
+                    {/* Polaroid Principal: Burger + Batatas + Copo Patties */}
+                    <RetroMotionCard
+                      as="div"
+                      className="group bg-white border-2 border-[#0047AB] rounded-xl p-3 shadow-[3px_3px_0px_#0047AB]"
+                    >
+                      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg border-2 border-[#0047AB]">
+                        <Image
+                          src="/burguer-front.jpg"
+                          alt="Hambúrguer ultra-smashed do Patties acompanhado de batatas fritas e copo oficial"
+                          fill
+                          priority
+                          sizes="(max-width: 1024px) 100vw, 420px"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#D92B2B] text-white text-[10px] font-extrabold uppercase tracking-widest border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] whitespace-nowrap">
+                          Chapa Quente • Sem Frescura
+                        </span>
                       </div>
-                      <span className="shrink-0 px-2.5 py-1 rounded-lg bg-[#F5B800] text-[#0B192C] border-2 border-[#0047AB] font-extrabold text-xs whitespace-nowrap">
-                        Desde SP
-                      </span>
-                    </div>
-                  </RetroMotionCard>
 
-                  {/* Mini Polaroid Secundária (Fachada Brooklin) no canto inferior esquerdo */}
-                  <div className="group card-retro hidden sm:block absolute -bottom-6 -left-6 w-28 bg-white p-1.5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#0047AB] -rotate-6 hover:rotate-0">
-                    <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg border border-[#0047AB]">
-                      <Image
-                        src="/patties-burguer-frente-loja-brooklin.jpg"
-                        alt="Fachada da Portinha Patties Brooklin"
-                        fill
-                        sizes="120px"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
+                      {/* Legenda estilo Diner */}
+                      <div className="mt-3 pt-3 border-t-2 border-dashed border-[#0047AB]/30 flex items-center justify-between gap-3">
+                        <div>
+                          <p className="font-display font-black text-lg text-[#0047AB] leading-tight">
+                            Original Ultrasmash &amp; Fritas
+                          </p>
+                          <p className="text-xs font-semibold text-[#0B192C]/75">
+                            Crosta rendada • Queijo derretido • Saquinho na mão
+                          </p>
+                        </div>
+                        <span className="shrink-0 px-2.5 py-1 rounded-lg bg-[#F5B800] text-[#0B192C] border-2 border-[#0047AB] font-extrabold text-xs whitespace-nowrap">
+                          Desde SP
+                        </span>
+                      </div>
+                    </RetroMotionCard>
+
+                    {/* Mini Polaroid Secundária (Fachada Brooklin) no canto inferior esquerdo */}
+                    <div className="group card-retro hidden sm:block absolute -bottom-6 -left-6 w-28 bg-white p-1.5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#0047AB] -rotate-6 hover:rotate-0">
+                      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg border border-[#0047AB]">
+                        <Image
+                          src="/patties-burguer-frente-loja-brooklin.jpg"
+                          alt="Fachada da Portinha Patties Brooklin"
+                          fill
+                          sizes="120px"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+                      <p className="text-[9px] font-extrabold uppercase tracking-wider text-center text-[#0047AB] mt-1">
+                        Brooklin • 1420B
+                      </p>
                     </div>
-                    <p className="text-[9px] font-extrabold uppercase tracking-wider text-center text-[#0047AB] mt-1">
-                      Brooklin • 1420B
-                    </p>
                   </div>
-                </div>
+                </TiltCard3D>
               </HeroBurgerParallax>
 
-              {/* Selo Circular Conectado ao Scroll (rotate -12deg -> 24deg, y negativo) */}
-              <HeroStampParallax className="absolute -top-6 -right-4 sm:-top-8 sm:-right-7 z-10">
+              {/* Selo Circular Conectado ao Scroll (-25deg -> 180deg, y 40 -> -110) + Easter Egg no Clique */}
+              <HeroStampParallax className="absolute -top-6 -right-4 sm:-top-8 sm:-right-7 z-20">
                 <StampBadge
                   ringText="MAKING BURGERS LIKE OLD TIMES! • PATTIES • "
                   centerTop="100%"

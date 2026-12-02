@@ -13,12 +13,12 @@ export function GalleryStripSection() {
   return (
     <section
       id="galeria"
-      className="scroll-mt-24 py-12 sm:py-20 bg-[#F8F7F3] border-y-2 border-[#0047AB] relative overflow-x-clip"
+      className="scroll-mt-24 py-14 sm:py-24 bg-[#F8F7F3] border-b-2 border-[#0047AB] relative overflow-x-clip"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Cabeçalho da Faixa */}
         <ScrollReveal direction="up" delay={0}>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-12">
             <div className="space-y-2.5 max-w-2xl">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5B800] text-[#0B192C] border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] text-[11px] sm:text-xs font-extrabold uppercase tracking-wider">
                 <Camera className="w-3.5 h-3.5 text-[#0047AB] shrink-0" />
@@ -36,8 +36,8 @@ export function GalleryStripSection() {
           </div>
         </ScrollReveal>
 
-        {/* Galeria das 5 Fotos Reais com Paralaxe Alternado no Desktop (lg:) e Hover Tátil */}
-        <GalleryParallaxGrid className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-5 py-1 lg:py-4">
+        {/* Galeria das 5 Fotos Reais com Paralaxe Intenso (-55/55 + Rotação Cruzada) e Hover Jump */}
+        <GalleryParallaxGrid className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-5 py-2 lg:py-12">
           {GALLERY_PHOTOS.map((photo, index) => {
             const isLast = index === GALLERY_PHOTOS.length - 1;
             return (
@@ -52,12 +52,12 @@ export function GalleryStripSection() {
               >
                 <ScrollReveal
                   direction="left"
-                  delay={index * 100}
+                  delay={index * 90}
                   className="h-full"
                 >
                   <GalleryPhotoCard
                     index={index}
-                    className="group card-retro-tactile bg-white border-2 border-[#0047AB] rounded-xl sm:rounded-2xl p-2 sm:p-3 shadow-[3px_3px_0px_#0047AB] sm:shadow-[4px_4px_0px_#0047AB] flex flex-col justify-between h-full cursor-pointer"
+                    className="group bg-white border-2 border-[#0047AB] rounded-xl sm:rounded-2xl p-2 sm:p-3 shadow-[3px_3px_0px_#0047AB] sm:shadow-[4px_4px_0px_#0047AB] flex flex-col justify-between h-full cursor-pointer"
                   >
                     <div>
                       <div className="relative aspect-[345/460] w-full overflow-hidden rounded-lg sm:rounded-xl border-2 border-[#0047AB] bg-[#F8F7F3]">

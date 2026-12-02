@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { MotionReveal, type MotionRevealDirection } from "./MotionPrimitives";
+import { PopInReveal, type MotionRevealDirection } from "./MotionPrimitives";
 
 export type ScrollRevealDirection = MotionRevealDirection;
 
@@ -21,13 +21,13 @@ export function ScrollReveal({
   once = true,
 }: ScrollRevealProps) {
   return (
-    <MotionReveal
+    <PopInReveal
       delay={delay}
       direction={direction}
       className={className}
       once={once}
     >
       {children}
-    </MotionReveal>
+    </PopInReveal>
   );
 }

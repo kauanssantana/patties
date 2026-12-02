@@ -3,6 +3,7 @@ import Image from "next/image";
 import { HeartHandshake, Sparkles } from "lucide-react";
 import {
   RetroMotionCard,
+  StoryLogoScrollReaction,
   StoryParallaxTracker,
   StoryReadingProgressBar,
 } from "./MotionPrimitives";
@@ -110,21 +111,23 @@ export function StorySection() {
               </p>
             </ScrollReveal>
 
-            {/* Coluna Lateral Sticky no Desktop: Logo Oficial como Selo + Progresso de Leitura */}
+            {/* Coluna Lateral Sticky no Desktop: Logo Reativo ao Scroll + Barra de Progresso */}
             <div className="md:col-span-4 self-start lg:sticky lg:top-28">
-              <ScrollReveal direction="scale" delay={180}>
+              <ScrollReveal direction="scale" delay={160}>
                 <RetroMotionCard
                   as="div"
                   className="flex flex-col items-center justify-center gap-6 bg-[#F8F7F3] border-2 border-dashed border-[#0047AB] rounded-2xl px-6 py-8 text-center"
                 >
                   <div className="flex flex-col items-center gap-2.5">
-                    <Image
-                      src="/logo.png"
-                      alt="Selo Oficial Patties – Famous Hamburgers"
-                      width={120}
-                      height={120}
-                      className="w-28 h-28 rounded-full object-contain bg-white border-2 border-[#0047AB] shadow-[4px_4px_0px_#F5B800] p-1"
-                    />
+                    <StoryLogoScrollReaction>
+                      <Image
+                        src="/logo.png"
+                        alt="Selo Oficial Patties – Famous Hamburgers"
+                        width={120}
+                        height={120}
+                        className="w-28 h-28 rounded-full object-contain bg-white border-2 border-[#0047AB] shadow-[4px_4px_0px_#F5B800] p-1"
+                      />
+                    </StoryLogoScrollReaction>
                     <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#0047AB]">
                       Selo Oficial • Desde SP
                     </span>

@@ -58,7 +58,7 @@ export function StampBadge({
 
   return (
     <div
-      className={`inline-flex items-center justify-center rounded-full select-none transition-transform duration-300 hover:rotate-12 hover:scale-105 ${className}`}
+      className={`inline-flex items-center justify-center rounded-full select-none ${className}`}
       style={{
         width: px,
         height: px,

@@ -7,7 +7,8 @@ import { Footer } from "@/components/Footer";
 import { MenuCatalog } from "@/components/MenuCatalog";
 import {
   BannerParallaxImage,
-  RetroMotionAnchor,
+  MagneticAnchor,
+  MagneticLink,
   RetroMotionLink,
 } from "@/components/MotionPrimitives";
 import { ScrollReveal } from "@/components/ScrollReveal";
@@ -104,7 +105,7 @@ export default function CardapioPage() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-4">
-                  <RetroMotionAnchor
+                  <MagneticAnchor
                     href="https://www.ifood.com.br/"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -113,15 +114,15 @@ export default function CardapioPage() {
                     <ShoppingBag className="w-4 h-4 text-[#0047AB]" />
                     <span>Pedir no Delivery</span>
                     <ExternalLink className="w-4 h-4" />
-                  </RetroMotionAnchor>
+                  </MagneticAnchor>
 
-                  <RetroMotionLink
+                  <MagneticLink
                     href="/#portinhas"
                     className="btn-retro-ink inline-flex items-center gap-2 bg-white text-[#0047AB] font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl border-2 border-white shadow-[4px_4px_0px_#0B192C] whitespace-nowrap"
                   >
                     <MapPin className="w-4 h-4 text-[#D92B2B]" />
                     <span>Ver Portinhas</span>
-                  </RetroMotionLink>
+                  </MagneticLink>
                 </div>
               </div>
             </ScrollReveal>

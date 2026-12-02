@@ -14,9 +14,11 @@ import {
   type MenuItem,
 } from "@/data/menu";
 import {
-  RetroMotionButton,
+  MagneticButton,
+  POPIN_SPRING,
   RetroMotionCard,
   TACTILE_SPRING,
+  TiltCard3D,
 } from "./MotionPrimitives";
 
 type FilterValue = "todos" | MenuCategoryId;
@@ -36,71 +38,73 @@ function MenuCard({ item }: { item: MenuItem }) {
   const tagColor = item.tagColor ?? "blue";
 
   return (
-    <RetroMotionCard className="group bg-white border-2 border-[#0047AB] rounded-xl sm:rounded-2xl p-2.5 sm:p-5 shadow-[3px_3px_0px_#0047AB] sm:shadow-[4px_4px_0px_#0047AB] flex flex-col justify-between h-full">
-      <div>
-        {/* Foto Oficial do Item com Badge & Preço Sobrepostos com Contraste */}
-        <div className="relative aspect-square w-full overflow-hidden rounded-lg sm:rounded-xl border-2 border-[#0047AB] bg-[#F8F7F3] mb-2.5 sm:mb-4">
-          <Image
-            src={item.imageSrc}
-            alt={item.name}
-            fill
-            sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 280px"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-          />
+    <TiltCard3D className="h-full">
+      <RetroMotionCard className="group bg-white border-2 border-[#0047AB] rounded-xl sm:rounded-2xl p-2.5 sm:p-5 shadow-[3px_3px_0px_#0047AB] sm:shadow-[4px_4px_0px_#0047AB] flex flex-col justify-between h-full">
+        <div>
+          {/* Foto Oficial do Item com Badge & Preço Sobrepostos com Contraste */}
+          <div className="relative aspect-square w-full overflow-hidden rounded-lg sm:rounded-xl border-2 border-[#0047AB] bg-[#F8F7F3] mb-2.5 sm:mb-4">
+            <Image
+              src={item.imageSrc}
+              alt={item.name}
+              fill
+              sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 280px"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+            />
 
-          {item.tag && (
-            <span
-              className={`absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 px-2 sm:px-2.5 py-0.5 rounded-full text-[9px] sm:text-xs font-extrabold uppercase tracking-wider border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] whitespace-nowrap max-w-[85%] truncate ${TAG_COLORS[tagColor]}`}
-            >
-              {item.tag}
+            {item.tag && (
+              <span
+                className={`absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 px-2 sm:px-2.5 py-0.5 rounded-full text-[9px] sm:text-xs font-extrabold uppercase tracking-wider border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] whitespace-nowrap max-w-[85%] truncate ${TAG_COLORS[tagColor]}`}
+              >
+                {item.tag}
+              </span>
+            )}
+
+            <span className="absolute bottom-1.5 right-1.5 sm:bottom-2.5 sm:right-2.5 font-display font-black text-xs sm:text-sm text-[#0B192C] bg-[#F5B800] px-2 py-0.5 rounded-lg sm:rounded-xl border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] whitespace-nowrap">
+              {formatBRL(item.price)}
             </span>
-          )}
+          </div>
 
-          <span className="absolute bottom-1.5 right-1.5 sm:bottom-2.5 sm:right-2.5 font-display font-black text-xs sm:text-sm text-[#0B192C] bg-[#F5B800] px-2 py-0.5 rounded-lg sm:rounded-xl border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] whitespace-nowrap">
-            {formatBRL(item.price)}
-          </span>
+          <h3 className="font-display font-black text-sm sm:text-lg leading-snug text-[#0047AB] mb-1 sm:mb-1.5">
+            {item.name}
+          </h3>
+
+          <p className="text-[11px] sm:text-sm text-[#0B192C]/85 leading-snug sm:leading-relaxed font-medium">
+            {item.description}
+          </p>
         </div>
 
-        <h3 className="font-display font-black text-sm sm:text-lg leading-snug text-[#0047AB] mb-1 sm:mb-1.5">
-          {item.name}
-        </h3>
+        {/* Rodapé do Card: Combo, 2 bolas ou observação de adicional */}
+        {(item.comboPrice !== undefined ||
+          item.secondaryPriceLabel ||
+          item.note) && (
+          <div className="mt-2.5 sm:mt-4 pt-2.5 sm:pt-3.5 border-t-2 border-dashed border-[#0047AB]/25 space-y-1.5 sm:space-y-2">
+            {item.comboPrice !== undefined && (
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 bg-[#F8F7F3] border border-[#0047AB] rounded-lg px-2 sm:px-3 py-1 sm:py-1.5">
+                <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-wide text-[#0047AB]">
+                  No Combo
+                </span>
+                <span className="font-display font-black text-xs sm:text-sm text-[#0047AB] whitespace-nowrap">
+                  {formatBRL(item.comboPrice)}
+                </span>
+              </div>
+            )}
 
-        <p className="text-[11px] sm:text-sm text-[#0B192C]/85 leading-snug sm:leading-relaxed font-medium">
-          {item.description}
-        </p>
-      </div>
+            {item.secondaryPriceLabel && (
+              <div className="inline-flex items-center gap-1 sm:gap-1.5 bg-[#F8F7F3] border border-[#0047AB] rounded-lg px-2 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-xs font-extrabold text-[#0047AB]">
+                <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#D92B2B] shrink-0" />
+                <span>{item.secondaryPriceLabel}</span>
+              </div>
+            )}
 
-      {/* Rodapé do Card: Combo, 2 bolas ou observação de adicional */}
-      {(item.comboPrice !== undefined ||
-        item.secondaryPriceLabel ||
-        item.note) && (
-        <div className="mt-2.5 sm:mt-4 pt-2.5 sm:pt-3.5 border-t-2 border-dashed border-[#0047AB]/25 space-y-1.5 sm:space-y-2">
-          {item.comboPrice !== undefined && (
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 bg-[#F8F7F3] border border-[#0047AB] rounded-lg px-2 sm:px-3 py-1 sm:py-1.5">
-              <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-wide text-[#0047AB]">
-                No Combo
-              </span>
-              <span className="font-display font-black text-xs sm:text-sm text-[#0047AB] whitespace-nowrap">
-                {formatBRL(item.comboPrice)}
-              </span>
-            </div>
-          )}
-
-          {item.secondaryPriceLabel && (
-            <div className="inline-flex items-center gap-1 sm:gap-1.5 bg-[#F8F7F3] border border-[#0047AB] rounded-lg px-2 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-xs font-extrabold text-[#0047AB]">
-              <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#D92B2B] shrink-0" />
-              <span>{item.secondaryPriceLabel}</span>
-            </div>
-          )}
-
-          {item.note && (
-            <p className="text-[10px] sm:text-[11px] font-bold text-[#0B192C]/75 leading-snug">
-              {item.note}
-            </p>
-          )}
-        </div>
-      )}
-    </RetroMotionCard>
+            {item.note && (
+              <p className="text-[10px] sm:text-[11px] font-bold text-[#0B192C]/75 leading-snug">
+                {item.note}
+              </p>
+            )}
+          </div>
+        )}
+      </RetroMotionCard>
+    </TiltCard3D>
   );
 }
 
@@ -143,7 +147,7 @@ export function MenuCatalog() {
       className="scroll-mt-28 py-12 sm:py-16 bg-[#F8F7F3]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
-        {/* Abas de Filtro Interativo com Pílula Deslizante (Sticky abaixo do Header) */}
+        {/* Abas de Filtro Interativo com Pílula Elástica (Sticky abaixo do Header) */}
         <div className="sticky top-[104px] sm:top-[112px] z-30 bg-white/95 backdrop-blur-md border-2 border-[#0047AB] rounded-2xl p-3 sm:p-4 shadow-[4px_4px_0px_#0047AB] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 transition-shadow duration-300 ease-out">
           <div
             role="tablist"
@@ -160,7 +164,7 @@ export function MenuCatalog() {
                   aria-selected={isActive}
                   onClick={() => handleSelectCategory(tab.id)}
                   whileHover={prefersReduced ? undefined : { x: -2, y: -2 }}
-                  whileTap={prefersReduced ? undefined : { x: 2, y: 2 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.95, x: 2, y: 2 }}
                   transition={TACTILE_SPRING}
                   className={`btn-retro-tactile relative overflow-hidden shrink-0 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-[#0047AB] cursor-pointer whitespace-nowrap ${
                     isActive
@@ -174,7 +178,7 @@ export function MenuCatalog() {
                       transition={
                         prefersReduced
                           ? { duration: 0 }
-                          : { type: "spring", stiffness: 400, damping: 30 }
+                          : { type: "spring", stiffness: 380, damping: 26 }
                       }
                       aria-hidden="true"
                       className="absolute inset-0 bg-[#0047AB] rounded-[9px]"
@@ -193,7 +197,7 @@ export function MenuCatalog() {
           </span>
         </div>
 
-        {/* Listagem por Categorias com AnimatePresence e reorganização fluida */}
+        {/* Listagem por Categorias com AnimatePresence + Pop-In Elástico */}
         <div className="space-y-14">
           <AnimatePresence mode="popLayout">
             {visibleCategories.map((category) => {
@@ -205,13 +209,16 @@ export function MenuCatalog() {
                 <motion.div
                   key={category.id}
                   layout={!prefersReduced}
-                  initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
-                  transition={{
-                    duration: prefersReduced ? 0 : 0.3,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
+                  initial={
+                    prefersReduced ? false : { opacity: 0, y: 20, scale: 0.98 }
+                  }
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={
+                    prefersReduced
+                      ? { opacity: 0 }
+                      : { opacity: 0, scale: 0.96 }
+                  }
+                  transition={POPIN_SPRING}
                   className="space-y-6"
                 >
                   {/* Cabeçalho da Categoria */}
@@ -245,7 +252,7 @@ export function MenuCatalog() {
                     </div>
                   )}
 
-                  {/* Grid de Cards com layout fluido + AnimatePresence mode="popLayout" */}
+                  {/* Grid de Cards com Tilt 3D + Pop-In em Cascata */}
                   <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-6">
                     <AnimatePresence mode="popLayout">
                       {items.map((item, index) => (
@@ -255,19 +262,18 @@ export function MenuCatalog() {
                           initial={
                             prefersReduced
                               ? false
-                              : { opacity: 0, y: 16, scale: 0.96 }
+                              : { opacity: 0, y: 45, scale: 0.9, rotate: -1.5 }
                           }
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
                           exit={
                             prefersReduced
                               ? { opacity: 0 }
-                              : { opacity: 0, scale: 0.94 }
+                              : { opacity: 0, scale: 0.88 }
                           }
                           transition={{
-                            duration: prefersReduced ? 0 : 0.32,
-                            delay: prefersReduced ? 0 : (index % 4) * 0.04,
-                            ease: [0.22, 1, 0.36, 1],
-                            layout: { type: "spring", stiffness: 320, damping: 28 },
+                            ...POPIN_SPRING,
+                            delay: prefersReduced ? 0 : (index % 4) * 0.08,
+                            layout: { type: "spring", stiffness: 320, damping: 26 },
                           }}
                           className="h-full"
                         >
@@ -294,13 +300,13 @@ export function MenuCatalog() {
                         </div>
                       </div>
 
-                      <RetroMotionButton
+                      <MagneticButton
                         type="button"
                         onClick={handleGoToCombos}
                         className="shrink-0 bg-white text-[#0047AB] font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl border-2 border-[#0047AB] shadow-[3px_3px_0px_#0047AB] cursor-pointer"
                       >
                         Ver Combos com Refil →
-                      </RetroMotionButton>
+                      </MagneticButton>
                     </div>
                   )}
                 </motion.div>

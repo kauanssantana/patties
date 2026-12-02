@@ -11,7 +11,7 @@ import { BackToTopButton } from "@/components/BackToTopButton";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { Footer } from "@/components/Footer";
 import {
-  RetroMotionAnchor,
+  MagneticAnchor,
   RetroMotionCard,
   RetroMotionLink,
 } from "@/components/MotionPrimitives";
@@ -125,7 +125,7 @@ export default function DuvidasPage() {
                       </p>
                     </div>
 
-                    <RetroMotionAnchor
+                    <MagneticAnchor
                       href={WHATSAPP_URL}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -134,7 +134,7 @@ export default function DuvidasPage() {
                       <MessageCircle className="w-4 h-4 text-[#15803D]" />
                       <span>Chamar no WhatsApp</span>
                       <ExternalLink className="w-4 h-4 text-[#0047AB]" />
-                    </RetroMotionAnchor>
+                    </MagneticAnchor>
                   </RetroMotionCard>
                 </ScrollReveal>
 
@@ -162,13 +162,13 @@ export default function DuvidasPage() {
                       </p>
                     </div>
 
-                    <RetroMotionAnchor
+                    <MagneticAnchor
                       href="mailto:atendimento@eatopia.com.br"
                       className="btn-retro-mustard w-full inline-flex items-center justify-center gap-2 bg-[#0047AB] text-white font-extrabold text-sm py-3 px-5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#F5B800]"
                     >
                       <Mail className="w-4 h-4 text-[#F5B800]" />
                       <span>Enviar E-mail</span>
-                    </RetroMotionAnchor>
+                    </MagneticAnchor>
                   </RetroMotionCard>
                 </ScrollReveal>
               </div>

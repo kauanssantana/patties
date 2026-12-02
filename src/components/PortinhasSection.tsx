@@ -13,9 +13,11 @@ import {
 } from "lucide-react";
 import { PORTINHAS_DATA, type PortinhaUnit } from "@/data/patties";
 import {
+  MagneticAnchor,
+  MagneticLink,
+  POPIN_SPRING,
   RetroMotionAnchor,
   RetroMotionCard,
-  RetroMotionLink,
   TACTILE_SPRING,
 } from "./MotionPrimitives";
 import { ScrollReveal } from "./ScrollReveal";
@@ -78,7 +80,7 @@ export function PortinhasSection() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12 sm:space-y-16">
         {/* Seção em Duas Colunas no Desktop: Painel Sticky à Esquerda + Lista de Unidades à Direita */}
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Coluna Esquerda Sticky no Desktop (título, introdução e filtros de região) */}
+          {/* Coluna Esquerda Sticky no Desktop (título, introdução, contador animado e filtros) */}
           <div className="lg:col-span-4 lg:sticky lg:top-28 self-start space-y-6">
             <ScrollReveal direction="up" delay={0}>
               <div className="space-y-3.5">
@@ -98,12 +100,31 @@ export function PortinhasSection() {
               </div>
             </ScrollReveal>
 
-            {/* Filtros por Região / Formato com Pílula Deslizante */}
+            {/* Filtros por Região / Formato com Pílula Deslizante e Contador Animado */}
             <ScrollReveal direction="up" delay={80}>
               <div className="space-y-2.5">
-                <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#0047AB]">
-                  Filtrar por formato ({filteredUnits.length})
-                </p>
+                <div className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#0047AB]">
+                  <span>Filtrar por formato</span>
+                  <span className="inline-flex items-center justify-center min-w-[26px] h-6 px-1.5 rounded-full bg-[#F5B800] text-[#0B192C] border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] overflow-hidden tabular-nums">
+                    <AnimatePresence mode="popLayout" initial={false}>
+                      <motion.span
+                        key={filteredUnits.length}
+                        initial={
+                          prefersReduced ? false : { y: -12, opacity: 0, scale: 0.7 }
+                        }
+                        animate={{ y: 0, opacity: 1, scale: 1 }}
+                        exit={
+                          prefersReduced
+                            ? { opacity: 0 }
+                            : { y: 12, opacity: 0, scale: 0.7 }
+                        }
+                        transition={{ type: "spring", stiffness: 420, damping: 22 }}
+                      >
+                        {filteredUnits.length}
+                      </motion.span>
+                    </AnimatePresence>
+                  </span>
+                </div>
                 <div
                   role="tablist"
                   aria-label="Filtrar unidades da Patties"
@@ -119,7 +140,7 @@ export function PortinhasSection() {
                         aria-selected={isActive}
                         onClick={() => setActiveFilter(filter.id)}
                         whileHover={prefersReduced ? undefined : { x: -2, y: -2 }}
-                        whileTap={prefersReduced ? undefined : { x: 2, y: 2 }}
+                        whileTap={prefersReduced ? undefined : { scale: 0.95, x: 2, y: 2 }}
                         transition={TACTILE_SPRING}
                         className={`btn-retro-tactile relative overflow-hidden px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 border-[#0047AB] cursor-pointer ${
                           isActive
@@ -133,7 +154,7 @@ export function PortinhasSection() {
                             transition={
                               prefersReduced
                                 ? { duration: 0 }
-                                : { type: "spring", stiffness: 400, damping: 30 }
+                                : { type: "spring", stiffness: 380, damping: 26 }
                             }
                             aria-hidden="true"
                             className="absolute inset-0 bg-[#0047AB] rounded-[9px]"
@@ -148,7 +169,7 @@ export function PortinhasSection() {
             </ScrollReveal>
 
             <ScrollReveal direction="up" delay={140}>
-              <RetroMotionAnchor
+              <MagneticAnchor
                 href="https://www.ifood.com.br/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -157,11 +178,11 @@ export function PortinhasSection() {
                 <ShoppingBag className="w-4 h-4" />
                 <span>Pedir Agora no Delivery</span>
                 <ExternalLink className="w-4 h-4" />
-              </RetroMotionAnchor>
+              </MagneticAnchor>
             </ScrollReveal>
           </div>
 
-          {/* Coluna Direita: Grid de Unidades com AnimatePresence + layout fluido */}
+          {/* Coluna Direita: Grid de Unidades com AnimatePresence + Pop-In Elástico */}
           <div className="lg:col-span-8">
             <div className="grid sm:grid-cols-2 gap-6">
               <AnimatePresence mode="popLayout">
@@ -172,19 +193,18 @@ export function PortinhasSection() {
                     initial={
                       prefersReduced
                         ? false
-                        : { opacity: 0, y: 14, scale: 0.96 }
+                        : { opacity: 0, y: 45, scale: 0.9, rotate: -1.5 }
                     }
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
                     exit={
                       prefersReduced
                         ? { opacity: 0 }
-                        : { opacity: 0, scale: 0.94 }
+                        : { opacity: 0, scale: 0.88 }
                     }
                     transition={{
-                      duration: prefersReduced ? 0 : 0.3,
-                      delay: prefersReduced ? 0 : (index % 2) * 0.04,
-                      ease: [0.22, 1, 0.36, 1],
-                      layout: { type: "spring", stiffness: 320, damping: 28 },
+                      ...POPIN_SPRING,
+                      delay: prefersReduced ? 0 : (index % 4) * 0.08,
+                      layout: { type: "spring", stiffness: 320, damping: 26 },
                     }}
                     className="h-full"
                   >
@@ -290,7 +310,7 @@ export function PortinhasSection() {
                   mesmo carinho do balcão.
                 </p>
                 <div className="pt-2 flex flex-wrap items-center gap-3.5">
-                  <RetroMotionAnchor
+                  <MagneticAnchor
                     href="https://ifoodbr.onelink.me/F4X4/Patties"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -299,13 +319,13 @@ export function PortinhasSection() {
                     <ShoppingBag className="w-4 h-4 text-[#0047AB]" />
                     <span>Pedir no iFood Agora</span>
                     <ExternalLink className="w-4 h-4" />
-                  </RetroMotionAnchor>
-                  <RetroMotionLink
+                  </MagneticAnchor>
+                  <MagneticLink
                     href="/delivery"
                     className="btn-retro-ink inline-flex items-center gap-2 bg-white text-[#0047AB] font-extrabold text-sm px-5 py-3.5 rounded-xl border-2 border-white shadow-[4px_4px_0px_#0B192C] whitespace-nowrap"
                   >
                     <span>Ver Todos os Hubs e Horários →</span>
-                  </RetroMotionLink>
+                  </MagneticLink>
                 </div>
                 <p className="text-xs font-bold text-[#F5B800]">
                   Todos os dias • 11h às 23h

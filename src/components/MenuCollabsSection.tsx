@@ -2,7 +2,13 @@ import React from "react";
 import Image from "next/image";
 import { Flame, Star } from "lucide-react";
 import { FEATURED_MENU_ITEMS, formatBRL } from "@/data/menu";
-import { RetroMotionCard, RetroMotionLink } from "./MotionPrimitives";
+import {
+  MagneticLink,
+  PopInGrid,
+  PopInGridItem,
+  RetroMotionCard,
+  TiltCard3D,
+} from "./MotionPrimitives";
 import { ScrollReveal } from "./ScrollReveal";
 
 const TAG_COLORS = {
@@ -84,92 +90,89 @@ export function MenuCollabsSection() {
           </ScrollReveal>
         </div>
 
-        {/* Grid dos Clássicos — 2 colunas no mobile e 4 no desktop */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-6">
-          {FEATURED_MENU_ITEMS.map((item, index) => {
+        {/* Grid dos Clássicos — Cascata Elástica + Tilt 3D */}
+        <PopInGrid className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-6">
+          {FEATURED_MENU_ITEMS.map((item) => {
             const tagColor = item.tagColor ?? "blue";
             return (
-              <ScrollReveal
-                key={item.id}
-                direction="up"
-                delay={index * 100}
-                className="h-full"
-              >
-                <RetroMotionCard className="group bg-white border-2 border-[#0047AB] rounded-xl sm:rounded-2xl p-2.5 sm:p-5 shadow-[3px_3px_0px_#0047AB] sm:shadow-[4px_4px_0px_#0047AB] flex flex-col justify-between h-full">
-                  <div>
-                    <div className="flex items-center justify-between gap-1.5 sm:gap-2 mb-2 sm:mb-3">
-                      {item.tag ? (
-                        <span
-                          className={`inline-block px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-xs font-extrabold uppercase tracking-wider border-2 border-[#0047AB] whitespace-nowrap truncate max-w-[82%] ${TAG_COLORS[tagColor]}`}
-                        >
-                          {item.tag}
+              <PopInGridItem key={item.id} className="h-full">
+                <TiltCard3D className="h-full">
+                  <RetroMotionCard className="group bg-white border-2 border-[#0047AB] rounded-xl sm:rounded-2xl p-2.5 sm:p-5 shadow-[3px_3px_0px_#0047AB] sm:shadow-[4px_4px_0px_#0047AB] flex flex-col justify-between h-full">
+                    <div>
+                      <div className="flex items-center justify-between gap-1.5 sm:gap-2 mb-2 sm:mb-3">
+                        {item.tag ? (
+                          <span
+                            className={`inline-block px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-xs font-extrabold uppercase tracking-wider border-2 border-[#0047AB] whitespace-nowrap truncate max-w-[82%] ${TAG_COLORS[tagColor]}`}
+                          >
+                            {item.tag}
+                          </span>
+                        ) : (
+                          <span />
+                        )}
+                        <Star
+                          className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0047AB] fill-[#F5B800] shrink-0"
+                          strokeWidth={2}
+                        />
+                      </div>
+
+                      {/* Foto Oficial do Item */}
+                      <div className="relative aspect-square w-full overflow-hidden rounded-lg sm:rounded-xl border-2 border-[#0047AB] bg-[#F8F7F3] mb-2.5 sm:mb-4">
+                        <Image
+                          src={item.imageSrc}
+                          alt={item.name}
+                          fill
+                          sizes="(max-width: 1024px) 50vw, 260px"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+
+                      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-2 mb-1.5 sm:mb-2">
+                        <h3 className="font-display font-black text-sm sm:text-lg lg:text-xl text-[#0047AB] leading-tight">
+                          {item.name}
+                        </h3>
+                        <span className="shrink-0 w-fit font-display font-black text-xs sm:text-sm px-2 py-0.5 rounded-md sm:rounded-lg text-[#0B192C] bg-[#F5B800] border-2 border-[#0047AB] whitespace-nowrap">
+                          {formatBRL(item.price)}
                         </span>
-                      ) : (
-                        <span />
+                      </div>
+
+                      {item.comboPrice !== undefined && (
+                        <p className="text-[10px] sm:text-xs font-extrabold text-[#0047AB] mb-1.5 sm:mb-2">
+                          Combo completo: {formatBRL(item.comboPrice)}
+                        </p>
                       )}
-                      <Star
-                        className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0047AB] fill-[#F5B800] shrink-0"
-                        strokeWidth={2}
-                      />
-                    </div>
 
-                    {/* Foto Oficial do Item */}
-                    <div className="relative aspect-square w-full overflow-hidden rounded-lg sm:rounded-xl border-2 border-[#0047AB] bg-[#F8F7F3] mb-2.5 sm:mb-4">
-                      <Image
-                        src={item.imageSrc}
-                        alt={item.name}
-                        fill
-                        sizes="(max-width: 1024px) 50vw, 260px"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-
-                    <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-2 mb-1.5 sm:mb-2">
-                      <h3 className="font-display font-black text-sm sm:text-lg lg:text-xl text-[#0047AB] leading-tight">
-                        {item.name}
-                      </h3>
-                      <span className="shrink-0 w-fit font-display font-black text-xs sm:text-sm px-2 py-0.5 rounded-md sm:rounded-lg text-[#0B192C] bg-[#F5B800] border-2 border-[#0047AB] whitespace-nowrap">
-                        {formatBRL(item.price)}
-                      </span>
-                    </div>
-
-                    {item.comboPrice !== undefined && (
-                      <p className="text-[10px] sm:text-xs font-extrabold text-[#0047AB] mb-1.5 sm:mb-2">
-                        Combo completo: {formatBRL(item.comboPrice)}
+                      <p className="text-[11px] sm:text-sm text-[#0B192C]/85 leading-snug sm:leading-relaxed font-medium mb-3 sm:mb-4">
+                        {item.description}
                       </p>
-                    )}
-
-                    <p className="text-[11px] sm:text-sm text-[#0B192C]/85 leading-snug sm:leading-relaxed font-medium mb-3 sm:mb-4">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  {item.highlights && item.highlights.length > 0 && (
-                    <div className="flex flex-wrap gap-1 sm:gap-1.5 pt-2.5 sm:pt-3.5 border-t-2 border-dashed border-[#0047AB]/25">
-                      {item.highlights.map((hl) => (
-                        <span
-                          key={hl}
-                          className="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md bg-[#F8F7F3] border border-[#0047AB] text-[9px] sm:text-[11px] font-bold text-[#0047AB] leading-tight"
-                        >
-                          {hl}
-                        </span>
-                      ))}
                     </div>
-                  )}
-                </RetroMotionCard>
-              </ScrollReveal>
+
+                    {item.highlights && item.highlights.length > 0 && (
+                      <div className="flex flex-wrap gap-1 sm:gap-1.5 pt-2.5 sm:pt-3.5 border-t-2 border-dashed border-[#0047AB]/25">
+                        {item.highlights.map((hl) => (
+                          <span
+                            key={hl}
+                            className="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md bg-[#F8F7F3] border border-[#0047AB] text-[9px] sm:text-[11px] font-bold text-[#0047AB] leading-tight"
+                          >
+                            {hl}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </RetroMotionCard>
+                </TiltCard3D>
+              </PopInGridItem>
             );
           })}
-        </div>
+        </PopInGrid>
 
-        {/* CTA Centralizado para o Cardápio Completo */}
+        {/* CTA Magnético Centralizado para o Cardápio Completo */}
         <ScrollReveal direction="up" delay={140} className="mt-10 flex justify-center">
-          <RetroMotionLink
+          <MagneticLink
             href="/cardapio"
             className="inline-flex items-center gap-2 border-2 border-[#0047AB] bg-[#F5B800] text-[#0B192C] font-display font-black text-base sm:text-lg px-7 py-3.5 rounded-xl shadow-[4px_4px_0px_#0047AB]"
           >
             <span>Ver Cardápio Completo →</span>
-          </RetroMotionLink>
+          </MagneticLink>
         </ScrollReveal>
       </div>
     </section>

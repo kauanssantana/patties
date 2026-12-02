@@ -14,6 +14,10 @@ import { BackToTopButton } from "@/components/BackToTopButton";
 import { Footer } from "@/components/Footer";
 import {
   BannerParallaxImage,
+  MagneticAnchor,
+  MagneticLink,
+  PopInGrid,
+  PopInGridItem,
   RetroMotionAnchor,
   RetroMotionCard,
   RetroMotionLink,
@@ -120,7 +124,7 @@ export default function DeliveryPage() {
                   </div>
                 </div>
 
-                <RetroMotionAnchor
+                <MagneticAnchor
                   href={IFOOD_APP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -128,7 +132,7 @@ export default function DeliveryPage() {
                 >
                   <span>Baixar App do iFood →</span>
                   <ExternalLink className="w-4 h-4 text-[#0047AB]" />
-                </RetroMotionAnchor>
+                </MagneticAnchor>
               </div>
             </ScrollReveal>
 
@@ -149,15 +153,10 @@ export default function DeliveryPage() {
               </div>
             </ScrollReveal>
 
-            {/* Grid dos 8 Hubs de Delivery */}
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {DELIVERY_HUBS.map((hub, index) => (
-                <ScrollReveal
-                  key={hub.id}
-                  direction="up"
-                  delay={(index % 4) * 95}
-                  className="h-full"
-                >
+            {/* Grid dos 8 Hubs de Delivery com Pop-In em Cascata */}
+            <PopInGrid className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {DELIVERY_HUBS.map((hub) => (
+                <PopInGridItem key={hub.id} className="h-full">
                   <RetroMotionCard className="group bg-white border-2 border-[#0047AB] rounded-2xl overflow-hidden shadow-[4px_4px_0px_#0047AB] flex flex-col justify-between h-full">
                     <div>
                       {/* Mini Toldo Listrado */}
@@ -209,9 +208,9 @@ export default function DeliveryPage() {
                       </RetroMotionAnchor>
                     </div>
                   </RetroMotionCard>
-                </ScrollReveal>
+                </PopInGridItem>
               ))}
-            </div>
+            </PopInGrid>
 
             {/* CTA Secundário para Ver Cardápio ou Portinhas */}
             <ScrollReveal direction="up" delay={100}>
@@ -227,20 +226,20 @@ export default function DeliveryPage() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3.5">
-                  <RetroMotionLink
+                  <MagneticLink
                     href="/cardapio"
                     className="btn-retro-ink inline-flex items-center gap-2 bg-[#F5B800] text-[#0B192C] font-extrabold text-sm px-5 py-3 rounded-xl border-2 border-white shadow-[4px_4px_0px_#0B192C] whitespace-nowrap"
                   >
                     <UtensilsCrossed className="w-4 h-4 text-[#0047AB]" />
                     <span>Ver Cardápio Completo</span>
-                  </RetroMotionLink>
-                  <RetroMotionLink
+                  </MagneticLink>
+                  <MagneticLink
                     href="/#portinhas"
                     className="btn-retro-ink inline-flex items-center gap-2 bg-white text-[#0047AB] font-extrabold text-sm px-5 py-3 rounded-xl border-2 border-white shadow-[4px_4px_0px_#0B192C] whitespace-nowrap"
                   >
                     <MapPin className="w-4 h-4 text-[#D92B2B]" />
                     <span>Ver Portinhas</span>
-                  </RetroMotionLink>
+                  </MagneticLink>
                 </div>
               </div>
             </ScrollReveal>
