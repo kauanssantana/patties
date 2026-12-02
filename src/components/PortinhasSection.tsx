@@ -75,7 +75,7 @@ export function PortinhasSection() {
   return (
     <section
       id="portinhas"
-      className="scroll-mt-24 py-16 sm:py-24 bg-white border-t-2 border-[#0047AB]"
+      className="scroll-mt-24 py-16 sm:py-24 bg-white border-t-2 border-[#0047AB] overflow-x-clip"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12 sm:space-y-16">
         {/* Seção em Duas Colunas no Desktop: Painel Sticky à Esquerda + Lista de Unidades à Direita */}
@@ -139,7 +139,6 @@ export function PortinhasSection() {
                         role="tab"
                         aria-selected={isActive}
                         onClick={() => setActiveFilter(filter.id)}
-                        whileHover={prefersReduced ? undefined : { x: -2, y: -2 }}
                         whileTap={prefersReduced ? undefined : { scale: 0.95, x: 2, y: 2 }}
                         transition={TACTILE_SPRING}
                         className={`btn-retro-tactile relative overflow-hidden px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 border-[#0047AB] cursor-pointer ${
@@ -184,26 +183,26 @@ export function PortinhasSection() {
 
           {/* Coluna Direita: Grid de Unidades com AnimatePresence + Pop-In Elástico */}
           <div className="lg:col-span-8">
-            <div className="grid sm:grid-cols-2 gap-6">
+            <div className="relative grid sm:grid-cols-2 gap-6">
               <AnimatePresence mode="popLayout">
                 {filteredUnits.map((unit, index) => (
                   <motion.div
                     key={unit.id}
-                    layout={!prefersReduced}
+                    layout={prefersReduced ? false : "position"}
                     initial={
                       prefersReduced
                         ? false
-                        : { opacity: 0, y: 45, scale: 0.9, rotate: -1.5 }
+                        : { opacity: 0, y: 36, scale: 0.92, rotate: -1.5 }
                     }
                     animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
                     exit={
                       prefersReduced
                         ? { opacity: 0 }
-                        : { opacity: 0, scale: 0.88 }
+                        : { opacity: 0, scale: 0.9, transition: { duration: 0.14 } }
                     }
                     transition={{
                       ...POPIN_SPRING,
-                      delay: prefersReduced ? 0 : (index % 4) * 0.08,
+                      delay: prefersReduced ? 0 : (index % 4) * 0.06,
                       layout: { type: "spring", stiffness: 320, damping: 26 },
                     }}
                     className="h-full"

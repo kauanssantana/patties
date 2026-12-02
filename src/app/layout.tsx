@@ -16,9 +16,14 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Patties – Famous Hamburgers | The Original Ultrasmash®",
+  title: "Patties • Famous Burgers | The Original Ultrasmash®",
   description:
     "A 1ª hamburgueria do Brasil especializada em ultra-smashed. Carne prensada bem fininha, borda crocante, ovos 100% livres de gaiolas e nossas Portinhas em São Paulo.",
+  icons: {
+    icon: [{ url: "/logo.png", type: "image/png" }],
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
   keywords: [
     "Patties",
     "Patties Burger",

@@ -117,8 +117,14 @@
   --retro-shadow-color: #0B192C;
 }
 
-.btn-retro-tactile:hover {
-  box-shadow: 6px 6px 0px var(--retro-shadow-color);
+@media (hover: hover) and (pointer: fine) {
+  .btn-retro-tactile:hover {
+    box-shadow: 6px 6px 0px var(--retro-shadow-color);
+  }
+
+  .card-retro-tactile:hover {
+    box-shadow: 6px 6px 0px #0047AB;
+  }
 }
 
 .btn-retro-tactile:active {
@@ -141,10 +147,6 @@
 
 .card-retro-tactile {
   transition: box-shadow 180ms ease-out, border-color 180ms ease-out;
-}
-
-.card-retro-tactile:hover {
-  box-shadow: 6px 6px 0px #0047AB;
 }
 
 .card-retro-tactile:active {

@@ -320,6 +320,13 @@ export function TiltCard3D({
 
   const enabled = isFinePointer && !prefersReduced;
 
+  useEffect(() => {
+    if (!enabled) {
+      mouseX.set(0);
+      mouseY.set(0);
+    }
+  }, [enabled, mouseX, mouseY]);
+
   const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
     if (!enabled || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
@@ -584,8 +591,17 @@ export function GalleryPhotoCard({
 }) {
   const prefersReduced = useReducedMotion();
   const isDesktop = useMediaQuery("(min-width: 1024px)");
+  const isFinePointer = useMediaQuery("(hover: hover) and (pointer: fine)");
   const progress = useGalleryProgress();
   const [hovered, setHovered] = useState(false);
+
+  const canHover = isFinePointer && !prefersReduced;
+
+  useEffect(() => {
+    if (!canHover) {
+      setHovered(false);
+    }
+  }, [canHover]);
 
   const isOddColumn = index % 2 === 0;
   const scrollRotate = useTransform(
@@ -598,10 +614,15 @@ export function GalleryPhotoCard({
 
   return (
     <motion.figure
-      onHoverStart={() => setHovered(true)}
+      onHoverStart={() => {
+        if (canHover) setHovered(true);
+      }}
       onHoverEnd={() => setHovered(false)}
+      onPointerDown={(e) => {
+        if (e.pointerType === "touch") setHovered(false);
+      }}
       style={activeScrollRotate ? { rotate: scrollRotate } : undefined}
-      animate={hovered ? { scale: 1.08, rotate: 0 } : { scale: 1 }}
+      animate={canHover && hovered ? { scale: 1.08, rotate: 0 } : { scale: 1 }}
       whileTap={prefersReduced ? undefined : { scale: 0.98 }}
       transition={GALLERY_CARD_SPRING}
       className={`relative transition-shadow duration-200 hover:z-20 hover:shadow-[8px_8px_0px_#0047AB] ${className}`}
@@ -748,6 +769,13 @@ function useMagneticOffset(enabled: boolean, maxPull = 8) {
   const x = useSpring(rawX, MAGNETIC_SPRING);
   const y = useSpring(rawY, MAGNETIC_SPRING);
 
+  useEffect(() => {
+    if (!enabled) {
+      rawX.set(0);
+      rawY.set(0);
+    }
+  }, [enabled, rawX, rawY]);
+
   const handleMouseMove = (event: React.MouseEvent<HTMLElement>) => {
     if (!enabled || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
@@ -882,10 +910,12 @@ export function RetroMotionAnchor({
     "children" | "className"
   >) {
   const prefersReduced = useReducedMotion();
+  const isFinePointer = useMediaQuery("(hover: hover) and (pointer: fine)");
+  const canHover = isFinePointer && !prefersReduced;
 
   return (
     <motion.a
-      whileHover={prefersReduced ? undefined : { x: -2, y: -2 }}
+      whileHover={canHover ? { x: -2, y: -2 } : undefined}
       whileTap={prefersReduced ? undefined : { scale: 0.96, x: 3, y: 3 }}
       transition={TACTILE_SPRING}
       className={`btn-retro-tactile ${className}`}
@@ -906,10 +936,12 @@ export function RetroMotionButton({
     "children" | "className"
   >) {
   const prefersReduced = useReducedMotion();
+  const isFinePointer = useMediaQuery("(hover: hover) and (pointer: fine)");
+  const canHover = isFinePointer && !prefersReduced;
 
   return (
     <motion.button
-      whileHover={prefersReduced ? undefined : { x: -2, y: -2 }}
+      whileHover={canHover ? { x: -2, y: -2 } : undefined}
       whileTap={prefersReduced ? undefined : { scale: 0.96, x: 3, y: 3 }}
       transition={TACTILE_SPRING}
       className={`btn-retro-tactile ${className}`}
@@ -930,10 +962,12 @@ export function RetroMotionLink({
     "children" | "className"
   >) {
   const prefersReduced = useReducedMotion();
+  const isFinePointer = useMediaQuery("(hover: hover) and (pointer: fine)");
+  const canHover = isFinePointer && !prefersReduced;
 
   return (
     <MotionNextLink
-      whileHover={prefersReduced ? undefined : { x: -2, y: -2 }}
+      whileHover={canHover ? { x: -2, y: -2 } : undefined}
       whileTap={prefersReduced ? undefined : { scale: 0.96, x: 3, y: 3 }}
       transition={TACTILE_SPRING}
       className={`btn-retro-tactile ${className}`}
@@ -950,11 +984,13 @@ export function RetroMotionCard({
   as = "article",
 }: RetroMotionBaseProps & { as?: "article" | "div" }) {
   const prefersReduced = useReducedMotion();
+  const isFinePointer = useMediaQuery("(hover: hover) and (pointer: fine)");
+  const canHover = isFinePointer && !prefersReduced;
   const Component = as === "div" ? motion.div : motion.article;
 
   return (
     <Component
-      whileHover={prefersReduced ? undefined : { x: -2, y: -2 }}
+      whileHover={canHover ? { x: -2, y: -2 } : undefined}
       whileTap={prefersReduced ? undefined : { x: 2, y: 2 }}
       transition={TACTILE_SPRING}
       className={`card-retro-tactile ${className}`}

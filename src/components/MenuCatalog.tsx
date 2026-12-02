@@ -144,7 +144,7 @@ export function MenuCatalog() {
   return (
     <section
       ref={catalogTopRef}
-      className="scroll-mt-28 py-12 sm:py-16 bg-[#F8F7F3]"
+      className="scroll-mt-28 py-12 sm:py-16 bg-[#F8F7F3] overflow-x-clip"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
         {/* Abas de Filtro Interativo com Pílula Elástica (Sticky abaixo do Header) */}
@@ -152,7 +152,7 @@ export function MenuCatalog() {
           <div
             role="tablist"
             aria-label="Filtrar cardápio por categoria"
-            className="flex flex-nowrap overflow-x-auto sm:flex-wrap gap-2 sm:gap-2.5 pb-1 sm:pb-0"
+            className="flex flex-nowrap overflow-x-auto sm:flex-wrap gap-2 sm:gap-2.5 py-1.5 px-1 -mx-1 sm:py-0 sm:px-0 sm:mx-0"
           >
             {FILTER_TABS.map((tab) => {
               const isActive = activeCategory === tab.id;
@@ -163,7 +163,6 @@ export function MenuCatalog() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => handleSelectCategory(tab.id)}
-                  whileHover={prefersReduced ? undefined : { x: -2, y: -2 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.95, x: 2, y: 2 }}
                   transition={TACTILE_SPRING}
                   className={`btn-retro-tactile relative overflow-hidden shrink-0 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-[#0047AB] cursor-pointer whitespace-nowrap ${
@@ -197,121 +196,111 @@ export function MenuCatalog() {
           </span>
         </div>
 
-        {/* Listagem por Categorias com AnimatePresence + Pop-In Elástico */}
+        {/* Listagem por Categorias com AnimatePresence sem sobreposição em trocas rápidas */}
         <div className="space-y-14">
-          <AnimatePresence mode="popLayout">
-            {visibleCategories.map((category) => {
-              const items = MENU_ITEMS.filter(
-                (item) => item.category === category.id
-              );
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeCategory}
+              initial={prefersReduced ? false : { opacity: 0, y: 16, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={
+                prefersReduced
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.98, transition: { duration: 0.14 } }
+              }
+              transition={POPIN_SPRING}
+              className="space-y-14"
+            >
+              {visibleCategories.map((category) => {
+                const items = MENU_ITEMS.filter(
+                  (item) => item.category === category.id
+                );
 
-              return (
-                <motion.div
-                  key={category.id}
-                  layout={!prefersReduced}
-                  initial={
-                    prefersReduced ? false : { opacity: 0, y: 20, scale: 0.98 }
-                  }
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={
-                    prefersReduced
-                      ? { opacity: 0 }
-                      : { opacity: 0, scale: 0.96 }
-                  }
-                  transition={POPIN_SPRING}
-                  className="space-y-6"
-                >
-                  {/* Cabeçalho da Categoria */}
-                  <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-4 border-b-2 border-dashed border-[#0047AB]/35">
-                    <div className="space-y-1.5">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] text-[11px] font-extrabold uppercase tracking-wider text-[#0047AB]">
-                        <Flame className="w-3.5 h-3.5 text-[#D92B2B]" />
-                        {category.label}
-                      </span>
-                      <h2 className="font-display font-black text-2xl sm:text-4xl text-[#0047AB] leading-tight">
-                        {category.title}
-                      </h2>
-                    </div>
-                    <p className="text-sm font-semibold text-[#0B192C]/80 max-w-md">
-                      {category.subtitle}
-                    </p>
-                  </div>
-
-                  {/* Banner Informativo de Upgrade nos Combos */}
-                  {category.id === "combos" && (
-                    <div className="bg-white border-2 border-[#0047AB] rounded-2xl p-4 sm:p-5 shadow-[4px_4px_0px_#0047AB] flex items-start sm:items-center gap-3.5">
-                      <span className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#F5B800] text-[#0B192C] border-2 border-[#0047AB]">
-                        <Info className="w-5 h-5" strokeWidth={2.5} />
-                      </span>
-                      <div className="text-sm font-bold text-[#0B192C]">
-                        <span className="text-[#0047AB] uppercase tracking-wide text-xs block font-extrabold">
-                          Adicionais &amp; Upgrades do Combo
+                return (
+                  <div key={category.id} className="space-y-6">
+                    {/* Cabeçalho da Categoria */}
+                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-4 border-b-2 border-dashed border-[#0047AB]/35">
+                      <div className="space-y-1.5">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] text-[11px] font-extrabold uppercase tracking-wider text-[#0047AB]">
+                          <Flame className="w-3.5 h-3.5 text-[#D92B2B]" />
+                          {category.label}
                         </span>
-                        {COMBO_UPGRADE_NOTE}
+                        <h2 className="font-display font-black text-2xl sm:text-4xl text-[#0047AB] leading-tight">
+                          {category.title}
+                        </h2>
                       </div>
+                      <p className="text-sm font-semibold text-[#0B192C]/80 max-w-md">
+                        {category.subtitle}
+                      </p>
                     </div>
-                  )}
 
-                  {/* Grid de Cards com Tilt 3D + Pop-In em Cascata */}
-                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-6">
-                    <AnimatePresence mode="popLayout">
+                    {/* Banner Informativo de Upgrade nos Combos */}
+                    {category.id === "combos" && (
+                      <div className="bg-white border-2 border-[#0047AB] rounded-2xl p-4 sm:p-5 shadow-[4px_4px_0px_#0047AB] flex items-start sm:items-center gap-3.5">
+                        <span className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#F5B800] text-[#0B192C] border-2 border-[#0047AB]">
+                          <Info className="w-5 h-5" strokeWidth={2.5} />
+                        </span>
+                        <div className="text-sm font-bold text-[#0B192C]">
+                          <span className="text-[#0047AB] uppercase tracking-wide text-xs block font-extrabold">
+                            Adicionais &amp; Upgrades do Combo
+                          </span>
+                          {COMBO_UPGRADE_NOTE}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Grid de Cards com Tilt 3D + Pop-In em Cascata */}
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-6">
                       {items.map((item, index) => (
                         <motion.div
                           key={item.id}
-                          layout={!prefersReduced}
                           initial={
                             prefersReduced
                               ? false
-                              : { opacity: 0, y: 45, scale: 0.9, rotate: -1.5 }
+                              : { opacity: 0, y: 28, scale: 0.92, rotate: -1 }
                           }
                           animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
-                          exit={
-                            prefersReduced
-                              ? { opacity: 0 }
-                              : { opacity: 0, scale: 0.88 }
-                          }
                           transition={{
                             ...POPIN_SPRING,
-                            delay: prefersReduced ? 0 : (index % 4) * 0.08,
-                            layout: { type: "spring", stiffness: 320, damping: 26 },
+                            delay: prefersReduced ? 0 : (index % 4) * 0.05,
                           }}
                           className="h-full"
                         >
                           <MenuCard item={item} />
                         </motion.div>
                       ))}
-                    </AnimatePresence>
-                  </div>
-
-                  {/* Aviso Oficial de Refil na Seção de Bebidas */}
-                  {category.id === "bebidas" && (
-                    <div className="bg-[#F5B800] border-2 border-[#0047AB] rounded-2xl p-5 sm:p-6 shadow-[4px_4px_0px_#0047AB] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                      <div className="flex items-start sm:items-center gap-3.5">
-                        <span className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#D92B2B] text-white border-2 border-[#0047AB]">
-                          <AlertCircle className="w-5 h-5" strokeWidth={2.5} />
-                        </span>
-                        <div>
-                          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#0047AB]">
-                            Aviso Oficial do Balcão
-                          </p>
-                          <p className="font-display font-black text-lg sm:text-xl text-[#0B192C]">
-                            &ldquo;{REFILL_OFFICIAL_NOTICE}&rdquo;
-                          </p>
-                        </div>
-                      </div>
-
-                      <MagneticButton
-                        type="button"
-                        onClick={handleGoToCombos}
-                        className="shrink-0 bg-white text-[#0047AB] font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl border-2 border-[#0047AB] shadow-[3px_3px_0px_#0047AB] cursor-pointer"
-                      >
-                        Ver Combos com Refil →
-                      </MagneticButton>
                     </div>
-                  )}
-                </motion.div>
-              );
-            })}
+
+                    {/* Aviso Oficial de Refil na Seção de Bebidas */}
+                    {category.id === "bebidas" && (
+                      <div className="bg-[#F5B800] border-2 border-[#0047AB] rounded-2xl p-5 sm:p-6 shadow-[4px_4px_0px_#0047AB] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div className="flex items-start sm:items-center gap-3.5">
+                          <span className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#D92B2B] text-white border-2 border-[#0047AB]">
+                            <AlertCircle className="w-5 h-5" strokeWidth={2.5} />
+                          </span>
+                          <div>
+                            <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#0047AB]">
+                              Aviso Oficial do Balcão
+                            </p>
+                            <p className="font-display font-black text-lg sm:text-xl text-[#0B192C]">
+                              &ldquo;{REFILL_OFFICIAL_NOTICE}&rdquo;
+                            </p>
+                          </div>
+                        </div>
+
+                        <MagneticButton
+                          type="button"
+                          onClick={handleGoToCombos}
+                          className="shrink-0 bg-white text-[#0047AB] font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl border-2 border-[#0047AB] shadow-[3px_3px_0px_#0047AB] cursor-pointer"
+                        >
+                          Ver Combos com Refil →
+                        </MagneticButton>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </motion.div>
           </AnimatePresence>
         </div>
       </div>

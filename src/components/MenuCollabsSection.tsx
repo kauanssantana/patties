@@ -21,7 +21,7 @@ export function MenuCollabsSection() {
   return (
     <section
       id="ultrasmash"
-      className="scroll-mt-24 py-16 sm:py-24 bg-[#F8F7F3] border-t-2 border-[#0047AB]"
+      className="scroll-mt-24 py-16 sm:py-24 bg-[#F8F7F3] border-t-2 border-[#0047AB] overflow-x-clip"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* O Clássico Ultra-Smashed com Fotos Reais */}
