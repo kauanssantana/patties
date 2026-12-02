@@ -1,13 +1,19 @@
 import React from "react";
 import Image from "next/image";
 import { ArrowRight, Flame, MapPin, Sparkles } from "lucide-react";
-import { ParallaxLayer } from "./ParallaxLayer";
+import {
+  HeroBurgerParallax,
+  HeroParallaxRoot,
+  HeroStampParallax,
+  RetroMotionAnchor,
+  RetroMotionCard,
+} from "./MotionPrimitives";
 import { ScrollReveal } from "./ScrollReveal";
 import { StampBadge } from "./StampBadge";
 
 export function HeroSection() {
   return (
-    <section id="topo" className="relative bg-white overflow-hidden">
+    <HeroParallaxRoot id="topo" className="relative bg-white overflow-hidden">
       {/* Toldo Listrado Azul e Branco logo abaixo do Header */}
       <div aria-hidden="true" className="w-full">
         <div className="h-7 sm:h-9 w-full bg-patties-awning border-b-2 border-[#0047AB]" />
@@ -52,24 +58,24 @@ export function HeroSection() {
               </p>
             </ScrollReveal>
 
-            {/* Botões de Ação com efeito tátil */}
+            {/* Botões de Ação com micro-interação tátil retrô-diner */}
             <ScrollReveal direction="up" delay={270}>
               <div className="flex flex-wrap items-center gap-4 pt-2">
-                <a
+                <RetroMotionAnchor
                   href="#portinhas"
-                  className="btn-retro btn-retro-mustard inline-flex items-center gap-2.5 bg-[#0047AB] text-white font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#F5B800]"
+                  className="btn-retro-mustard inline-flex items-center gap-2.5 bg-[#0047AB] text-white font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#F5B800]"
                 >
                   <MapPin className="w-5 h-5 text-[#F5B800]" />
                   <span>Conhecer as Portinhas</span>
-                </a>
+                </RetroMotionAnchor>
 
-                <a
+                <RetroMotionAnchor
                   href="#entregas"
-                  className="btn-retro inline-flex items-center gap-2 bg-[#F8F7F3] text-[#0047AB] font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#0047AB]"
+                  className="inline-flex items-center gap-2 bg-[#F8F7F3] text-[#0047AB] font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#0047AB]"
                 >
                   <span>Entregas com Amor</span>
                   <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
-                </a>
+                </RetroMotionAnchor>
               </div>
             </ScrollReveal>
 
@@ -92,20 +98,23 @@ export function HeroSection() {
             </ScrollReveal>
           </div>
 
-          {/* Coluna Direita: Moldura Fotográfica Retrô com Fotos Reais + Selo Animado */}
+          {/* Coluna Direita: Moldura Fotográfica Retrô com Fotos Reais + Selo com Paralaxe */}
           <ScrollReveal
             direction="scale"
             delay={160}
             className="lg:col-span-5 relative flex justify-center"
           >
             <div className="relative w-full max-w-md">
-              <ParallaxLayer speed={0.08}>
+              <HeroBurgerParallax>
                 <div className="relative w-full bg-[#F8F7F3] border-2 border-[#0047AB] rounded-2xl shadow-[6px_6px_0px_#0047AB] p-4 sm:p-5">
                   {/* Faixa Quadriculada Decorativa no Topo */}
                   <div className="h-5 w-full bg-patties-checker border-2 border-[#0047AB] rounded-lg mb-4" />
 
                   {/* Polaroid Principal: Burger + Batatas + Copo Patties */}
-                  <div className="group card-retro bg-white border-2 border-[#0047AB] rounded-xl p-3 shadow-[3px_3px_0px_#0047AB]">
+                  <RetroMotionCard
+                    as="div"
+                    className="group bg-white border-2 border-[#0047AB] rounded-xl p-3 shadow-[3px_3px_0px_#0047AB]"
+                  >
                     <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg border-2 border-[#0047AB]">
                       <Image
                         src="/burguer-front.jpg"
@@ -134,7 +143,7 @@ export function HeroSection() {
                         Desde SP
                       </span>
                     </div>
-                  </div>
+                  </RetroMotionCard>
 
                   {/* Mini Polaroid Secundária (Fachada Brooklin) no canto inferior esquerdo */}
                   <div className="group card-retro hidden sm:block absolute -bottom-6 -left-6 w-28 bg-white p-1.5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#0047AB] -rotate-6 hover:rotate-0">
@@ -152,30 +161,23 @@ export function HeroSection() {
                     </p>
                   </div>
                 </div>
-              </ParallaxLayer>
+              </HeroBurgerParallax>
 
-              {/* Selo Circular Flutuante com Rotação Lenta e Paralaxe em Camada */}
-              <ParallaxLayer
-                speed={-0.12}
-                className="absolute -top-6 -right-4 sm:-top-8 sm:-right-7 z-10"
-              >
-                <div className="animate-float">
-                  <div className="rotate-6">
-                    <StampBadge
-                      ringText="MAKING BURGERS LIKE OLD TIMES! • PATTIES • "
-                      centerTop="100%"
-                      centerBottom="SMASH"
-                      variant="mustard"
-                      size="md"
-                      spin
-                    />
-                  </div>
-                </div>
-              </ParallaxLayer>
+              {/* Selo Circular Conectado ao Scroll (rotate -12deg -> 24deg, y negativo) */}
+              <HeroStampParallax className="absolute -top-6 -right-4 sm:-top-8 sm:-right-7 z-10">
+                <StampBadge
+                  ringText="MAKING BURGERS LIKE OLD TIMES! • PATTIES • "
+                  centerTop="100%"
+                  centerBottom="SMASH"
+                  variant="mustard"
+                  size="md"
+                  spin
+                />
+              </HeroStampParallax>
             </div>
           </ScrollReveal>
         </div>
       </div>
-    </section>
+    </HeroParallaxRoot>
   );
 }

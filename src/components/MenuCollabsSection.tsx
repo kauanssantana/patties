@@ -1,8 +1,8 @@
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { Flame, Star } from "lucide-react";
 import { FEATURED_MENU_ITEMS, formatBRL } from "@/data/menu";
+import { RetroMotionCard, RetroMotionLink } from "./MotionPrimitives";
 import { ScrollReveal } from "./ScrollReveal";
 
 const TAG_COLORS = {
@@ -95,7 +95,7 @@ export function MenuCollabsSection() {
                 delay={index * 100}
                 className="h-full"
               >
-                <article className="group card-retro bg-white border-2 border-[#0047AB] rounded-xl sm:rounded-2xl p-2.5 sm:p-5 shadow-[3px_3px_0px_#0047AB] sm:shadow-[4px_4px_0px_#0047AB] flex flex-col justify-between h-full">
+                <RetroMotionCard className="group bg-white border-2 border-[#0047AB] rounded-xl sm:rounded-2xl p-2.5 sm:p-5 shadow-[3px_3px_0px_#0047AB] sm:shadow-[4px_4px_0px_#0047AB] flex flex-col justify-between h-full">
                   <div>
                     <div className="flex items-center justify-between gap-1.5 sm:gap-2 mb-2 sm:mb-3">
                       {item.tag ? (
@@ -156,7 +156,7 @@ export function MenuCollabsSection() {
                       ))}
                     </div>
                   )}
-                </article>
+                </RetroMotionCard>
               </ScrollReveal>
             );
           })}
@@ -164,12 +164,12 @@ export function MenuCollabsSection() {
 
         {/* CTA Centralizado para o Cardápio Completo */}
         <ScrollReveal direction="up" delay={140} className="mt-10 flex justify-center">
-          <Link
+          <RetroMotionLink
             href="/cardapio"
-            className="btn-retro inline-flex items-center gap-2 border-2 border-[#0047AB] bg-[#F5B800] text-[#0B192C] font-display font-black text-base sm:text-lg px-7 py-3.5 rounded-xl shadow-[4px_4px_0px_#0047AB]"
+            className="inline-flex items-center gap-2 border-2 border-[#0047AB] bg-[#F5B800] text-[#0B192C] font-display font-black text-base sm:text-lg px-7 py-3.5 rounded-xl shadow-[4px_4px_0px_#0047AB]"
           >
             <span>Ver Cardápio Completo →</span>
-          </Link>
+          </RetroMotionLink>
         </ScrollReveal>
       </div>
     </section>

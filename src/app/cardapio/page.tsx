@@ -5,7 +5,11 @@ import { ArrowLeft, ExternalLink, MapPin, ShoppingBag } from "lucide-react";
 import { BackToTopButton } from "@/components/BackToTopButton";
 import { Footer } from "@/components/Footer";
 import { MenuCatalog } from "@/components/MenuCatalog";
-import { ParallaxLayer } from "@/components/ParallaxLayer";
+import {
+  BannerParallaxImage,
+  RetroMotionAnchor,
+  RetroMotionLink,
+} from "@/components/MotionPrimitives";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { TopbarHeader } from "@/components/TopbarHeader";
 
@@ -21,22 +25,19 @@ export default function CardapioPage() {
       <TopbarHeader />
 
       <main className="flex-1">
-        {/* Banner Editorial de Topo com Foto Oficial + Overlay Azul Escuro */}
+        {/* Banner Editorial de Topo com Foto Oficial + Paralaxe Contínuo */}
         <section className="relative overflow-hidden border-b-2 border-[#0047AB]">
           <div className="relative min-h-[320px] sm:min-h-[380px] flex items-center overflow-hidden">
-            <ParallaxLayer
-              speed={0.2}
-              className="absolute -inset-y-10 inset-x-0 pointer-events-none"
-            >
+            <BannerParallaxImage>
               <Image
                 src="/patties-banner.jpg"
                 alt="Burger ultra-smashed, batatas fritas e saquinho clássico da Patties"
                 fill
                 priority
                 sizes="100vw"
-                className="object-cover object-center scale-110"
+                className="object-cover object-center"
               />
-            </ParallaxLayer>
+            </BannerParallaxImage>
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-r from-[#0B192C]/90 via-[#0047AB]/70 to-[#0B192C]/35"
@@ -44,13 +45,13 @@ export default function CardapioPage() {
 
             <div className="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 py-12 sm:py-16 space-y-4">
               <ScrollReveal direction="up" delay={0}>
-                <Link
+                <RetroMotionLink
                   href="/"
-                  className="btn-retro btn-retro-mustard inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#0047AB] border-2 border-[#0047AB] shadow-[2px_2px_0px_#F5B800] text-xs font-extrabold uppercase tracking-wider"
+                  className="btn-retro-mustard inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#0047AB] border-2 border-[#0047AB] shadow-[2px_2px_0px_#F5B800] text-xs font-extrabold uppercase tracking-wider"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Voltar para a Home</span>
-                </Link>
+                </RetroMotionLink>
               </ScrollReveal>
 
               <div className="max-w-xl space-y-3">
@@ -103,24 +104,24 @@ export default function CardapioPage() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-4">
-                  <a
+                  <RetroMotionAnchor
                     href="https://www.ifood.com.br/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-retro btn-retro-ink inline-flex items-center gap-2.5 bg-[#F5B800] text-[#0B192C] font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl border-2 border-white shadow-[4px_4px_0px_#0B192C] whitespace-nowrap"
+                    className="btn-retro-ink inline-flex items-center gap-2.5 bg-[#F5B800] text-[#0B192C] font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl border-2 border-white shadow-[4px_4px_0px_#0B192C] whitespace-nowrap"
                   >
                     <ShoppingBag className="w-4 h-4 text-[#0047AB]" />
                     <span>Pedir no Delivery</span>
                     <ExternalLink className="w-4 h-4" />
-                  </a>
+                  </RetroMotionAnchor>
 
-                  <Link
+                  <RetroMotionLink
                     href="/#portinhas"
-                    className="btn-retro btn-retro-ink inline-flex items-center gap-2 bg-white text-[#0047AB] font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl border-2 border-white shadow-[4px_4px_0px_#0B192C] whitespace-nowrap"
+                    className="btn-retro-ink inline-flex items-center gap-2 bg-white text-[#0047AB] font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl border-2 border-white shadow-[4px_4px_0px_#0B192C] whitespace-nowrap"
                   >
                     <MapPin className="w-4 h-4 text-[#D92B2B]" />
                     <span>Ver Portinhas</span>
-                  </Link>
+                  </RetroMotionLink>
                 </div>
               </div>
             </ScrollReveal>

@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import Image from "next/image";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { AlertCircle, Flame, Info, Sparkles } from "lucide-react";
 import {
   COMBO_UPGRADE_NOTE,
@@ -12,7 +13,11 @@ import {
   type MenuCategoryId,
   type MenuItem,
 } from "@/data/menu";
-import { ScrollReveal } from "./ScrollReveal";
+import {
+  RetroMotionButton,
+  RetroMotionCard,
+  TACTILE_SPRING,
+} from "./MotionPrimitives";
 
 type FilterValue = "todos" | MenuCategoryId;
 
@@ -31,7 +36,7 @@ function MenuCard({ item }: { item: MenuItem }) {
   const tagColor = item.tagColor ?? "blue";
 
   return (
-    <article className="group card-retro bg-white border-2 border-[#0047AB] rounded-xl sm:rounded-2xl p-2.5 sm:p-5 shadow-[3px_3px_0px_#0047AB] sm:shadow-[4px_4px_0px_#0047AB] flex flex-col justify-between h-full">
+    <RetroMotionCard className="group bg-white border-2 border-[#0047AB] rounded-xl sm:rounded-2xl p-2.5 sm:p-5 shadow-[3px_3px_0px_#0047AB] sm:shadow-[4px_4px_0px_#0047AB] flex flex-col justify-between h-full">
       <div>
         {/* Foto Oficial do Item com Badge & Preço Sobrepostos com Contraste */}
         <div className="relative aspect-square w-full overflow-hidden rounded-lg sm:rounded-xl border-2 border-[#0047AB] bg-[#F8F7F3] mb-2.5 sm:mb-4">
@@ -95,13 +100,14 @@ function MenuCard({ item }: { item: MenuItem }) {
           )}
         </div>
       )}
-    </article>
+    </RetroMotionCard>
   );
 }
 
 export function MenuCatalog() {
   const [activeCategory, setActiveCategory] = useState<FilterValue>("todos");
   const catalogTopRef = useRef<HTMLElement>(null);
+  const prefersReduced = useReducedMotion();
 
   const visibleCategories =
     activeCategory === "todos"
@@ -137,8 +143,8 @@ export function MenuCatalog() {
       className="scroll-mt-28 py-12 sm:py-16 bg-[#F8F7F3]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
-        {/* Abas de Filtro Interativo por Categoria (Sticky abaixo do Header) */}
-        <div className="sticky top-[106px] sm:top-[116px] z-30 bg-white/95 backdrop-blur-md border-2 border-[#0047AB] rounded-2xl p-3 sm:p-4 shadow-[4px_4px_0px_#0047AB] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 transition-all duration-300 ease-out">
+        {/* Abas de Filtro Interativo com Pílula Deslizante (Sticky abaixo do Header) */}
+        <div className="sticky top-[104px] sm:top-[112px] z-30 bg-white/95 backdrop-blur-md border-2 border-[#0047AB] rounded-2xl p-3 sm:p-4 shadow-[4px_4px_0px_#0047AB] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 transition-shadow duration-300 ease-out">
           <div
             role="tablist"
             aria-label="Filtrar cardápio por categoria"
@@ -147,20 +153,35 @@ export function MenuCatalog() {
             {FILTER_TABS.map((tab) => {
               const isActive = activeCategory === tab.id;
               return (
-                <button
+                <motion.button
                   key={tab.id}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => handleSelectCategory(tab.id)}
-                  className={`btn-retro shrink-0 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-[#0047AB] cursor-pointer whitespace-nowrap ${
+                  whileHover={prefersReduced ? undefined : { x: -2, y: -2 }}
+                  whileTap={prefersReduced ? undefined : { x: 2, y: 2 }}
+                  transition={TACTILE_SPRING}
+                  className={`btn-retro-tactile relative overflow-hidden shrink-0 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-[#0047AB] cursor-pointer whitespace-nowrap ${
                     isActive
-                      ? "btn-retro-mustard bg-[#0047AB] text-white shadow-[3px_3px_0px_#F5B800]"
-                      : "bg-[#F8F7F3] text-[#0047AB] hover:bg-[#F5B800]/30 shadow-[2px_2px_0px_#0047AB]"
+                      ? "btn-retro-mustard text-white shadow-[3px_3px_0px_#F5B800]"
+                      : "bg-[#F8F7F3] text-[#0047AB] hover:bg-[#F5B800]/25 shadow-[2px_2px_0px_#0047AB]"
                   }`}
                 >
-                  {tab.label}
-                </button>
+                  {isActive && (
+                    <motion.span
+                      layoutId="menuCategoryPill"
+                      transition={
+                        prefersReduced
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 400, damping: 30 }
+                      }
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-[#0047AB] rounded-[9px]"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </motion.button>
               );
             })}
           </div>
@@ -172,17 +193,28 @@ export function MenuCatalog() {
           </span>
         </div>
 
-        {/* Listagem por Categorias */}
+        {/* Listagem por Categorias com AnimatePresence e reorganização fluida */}
         <div className="space-y-14">
-          {visibleCategories.map((category) => {
-            const items = MENU_ITEMS.filter(
-              (item) => item.category === category.id
-            );
+          <AnimatePresence mode="popLayout">
+            {visibleCategories.map((category) => {
+              const items = MENU_ITEMS.filter(
+                (item) => item.category === category.id
+              );
 
-            return (
-              <div key={`${activeCategory}-${category.id}`} className="space-y-6">
-                {/* Cabeçalho da Categoria */}
-                <ScrollReveal direction="up" delay={0}>
+              return (
+                <motion.div
+                  key={category.id}
+                  layout={!prefersReduced}
+                  initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
+                  transition={{
+                    duration: prefersReduced ? 0 : 0.3,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="space-y-6"
+                >
+                  {/* Cabeçalho da Categoria */}
                   <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-4 border-b-2 border-dashed border-[#0047AB]/35">
                     <div className="space-y-1.5">
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] text-[11px] font-extrabold uppercase tracking-wider text-[#0047AB]">
@@ -197,11 +229,9 @@ export function MenuCatalog() {
                       {category.subtitle}
                     </p>
                   </div>
-                </ScrollReveal>
 
-                {/* Banner Informativo de Upgrade nos Combos */}
-                {category.id === "combos" && (
-                  <ScrollReveal direction="up" delay={80}>
+                  {/* Banner Informativo de Upgrade nos Combos */}
+                  {category.id === "combos" && (
                     <div className="bg-white border-2 border-[#0047AB] rounded-2xl p-4 sm:p-5 shadow-[4px_4px_0px_#0047AB] flex items-start sm:items-center gap-3.5">
                       <span className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#F5B800] text-[#0B192C] border-2 border-[#0047AB]">
                         <Info className="w-5 h-5" strokeWidth={2.5} />
@@ -213,26 +243,42 @@ export function MenuCatalog() {
                         {COMBO_UPGRADE_NOTE}
                       </div>
                     </div>
-                  </ScrollReveal>
-                )}
+                  )}
 
-                {/* Grid de Cards — 2 colunas no mobile, 3 no tablet, 4 no desktop */}
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-6">
-                  {items.map((item, index) => (
-                    <ScrollReveal
-                      key={`${activeCategory}-${item.id}`}
-                      direction="up"
-                      delay={(index % 4) * 90}
-                      className="h-full"
-                    >
-                      <MenuCard item={item} />
-                    </ScrollReveal>
-                  ))}
-                </div>
+                  {/* Grid de Cards com layout fluido + AnimatePresence mode="popLayout" */}
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-6">
+                    <AnimatePresence mode="popLayout">
+                      {items.map((item, index) => (
+                        <motion.div
+                          key={item.id}
+                          layout={!prefersReduced}
+                          initial={
+                            prefersReduced
+                              ? false
+                              : { opacity: 0, y: 16, scale: 0.96 }
+                          }
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={
+                            prefersReduced
+                              ? { opacity: 0 }
+                              : { opacity: 0, scale: 0.94 }
+                          }
+                          transition={{
+                            duration: prefersReduced ? 0 : 0.32,
+                            delay: prefersReduced ? 0 : (index % 4) * 0.04,
+                            ease: [0.22, 1, 0.36, 1],
+                            layout: { type: "spring", stiffness: 320, damping: 28 },
+                          }}
+                          className="h-full"
+                        >
+                          <MenuCard item={item} />
+                        </motion.div>
+                      ))}
+                    </AnimatePresence>
+                  </div>
 
-                {/* Aviso Oficial de Refil na Seção de Bebidas */}
-                {category.id === "bebidas" && (
-                  <ScrollReveal direction="up" delay={100}>
+                  {/* Aviso Oficial de Refil na Seção de Bebidas */}
+                  {category.id === "bebidas" && (
                     <div className="bg-[#F5B800] border-2 border-[#0047AB] rounded-2xl p-5 sm:p-6 shadow-[4px_4px_0px_#0047AB] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                       <div className="flex items-start sm:items-center gap-3.5">
                         <span className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#D92B2B] text-white border-2 border-[#0047AB]">
@@ -248,19 +294,19 @@ export function MenuCatalog() {
                         </div>
                       </div>
 
-                      <button
+                      <RetroMotionButton
                         type="button"
                         onClick={handleGoToCombos}
-                        className="btn-retro shrink-0 bg-white text-[#0047AB] font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl border-2 border-[#0047AB] shadow-[3px_3px_0px_#0047AB] cursor-pointer"
+                        className="shrink-0 bg-white text-[#0047AB] font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl border-2 border-[#0047AB] shadow-[3px_3px_0px_#0047AB] cursor-pointer"
                       >
                         Ver Combos com Refil →
-                      </button>
+                      </RetroMotionButton>
                     </div>
-                  </ScrollReveal>
-                )}
-              </div>
-            );
-          })}
+                  )}
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
         </div>
       </div>
     </section>

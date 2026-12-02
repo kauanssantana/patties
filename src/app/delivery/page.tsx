@@ -12,6 +12,12 @@ import {
 } from "lucide-react";
 import { BackToTopButton } from "@/components/BackToTopButton";
 import { Footer } from "@/components/Footer";
+import {
+  BannerParallaxImage,
+  RetroMotionAnchor,
+  RetroMotionCard,
+  RetroMotionLink,
+} from "@/components/MotionPrimitives";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { TopbarHeader } from "@/components/TopbarHeader";
 import { DELIVERY_HUBS, IFOOD_APP_URL } from "@/data/delivery";
@@ -30,15 +36,17 @@ export default function DeliveryPage() {
       <main className="flex-1">
         {/* Topo Editorial ("Entregas com Amor") */}
         <section className="relative overflow-hidden border-b-2 border-[#0047AB]">
-          <div className="relative min-h-[290px] sm:min-h-[340px] flex items-center">
-            <Image
-              src="/patties-banner.jpg"
-              alt="Fachada com toldo listrado azul e branco da Patties"
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-center"
-            />
+          <div className="relative min-h-[290px] sm:min-h-[340px] flex items-center overflow-hidden">
+            <BannerParallaxImage>
+              <Image
+                src="/patties-banner.jpg"
+                alt="Fachada com toldo listrado azul e branco da Patties"
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover object-center"
+              />
+            </BannerParallaxImage>
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-r from-[#0B192C]/92 via-[#0047AB]/82 to-[#0B192C]/65"
@@ -46,13 +54,13 @@ export default function DeliveryPage() {
 
             <div className="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 py-12 sm:py-16 space-y-4">
               <ScrollReveal direction="up" delay={0}>
-                <Link
+                <RetroMotionLink
                   href="/"
-                  className="btn-retro btn-retro-mustard inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#0047AB] border-2 border-[#0047AB] shadow-[2px_2px_0px_#F5B800] text-xs font-extrabold uppercase tracking-wider"
+                  className="btn-retro-mustard inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#0047AB] border-2 border-[#0047AB] shadow-[2px_2px_0px_#F5B800] text-xs font-extrabold uppercase tracking-wider"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Voltar para a Home</span>
-                </Link>
+                </RetroMotionLink>
               </ScrollReveal>
 
               <div className="max-w-2xl space-y-3">
@@ -112,15 +120,15 @@ export default function DeliveryPage() {
                   </div>
                 </div>
 
-                <a
+                <RetroMotionAnchor
                   href={IFOOD_APP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-retro shrink-0 inline-flex items-center gap-2.5 bg-[#F5B800] text-[#0B192C] font-display font-black text-sm sm:text-base px-6 py-3.5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#0047AB] whitespace-nowrap"
+                  className="shrink-0 inline-flex items-center gap-2.5 bg-[#F5B800] text-[#0B192C] font-display font-black text-sm sm:text-base px-6 py-3.5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#0047AB] whitespace-nowrap"
                 >
                   <span>Baixar App do iFood →</span>
                   <ExternalLink className="w-4 h-4 text-[#0047AB]" />
-                </a>
+                </RetroMotionAnchor>
               </div>
             </ScrollReveal>
 
@@ -150,7 +158,7 @@ export default function DeliveryPage() {
                   delay={(index % 4) * 95}
                   className="h-full"
                 >
-                  <article className="group card-retro bg-white border-2 border-[#0047AB] rounded-2xl overflow-hidden shadow-[4px_4px_0px_#0047AB] flex flex-col justify-between h-full">
+                  <RetroMotionCard className="group bg-white border-2 border-[#0047AB] rounded-2xl overflow-hidden shadow-[4px_4px_0px_#0047AB] flex flex-col justify-between h-full">
                     <div>
                       {/* Mini Toldo Listrado */}
                       <div
@@ -190,17 +198,17 @@ export default function DeliveryPage() {
                     </div>
 
                     <div className="px-5 pb-5 pt-1">
-                      <a
+                      <RetroMotionAnchor
                         href={hub.ifoodUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-retro btn-retro-mustard w-full inline-flex items-center justify-center gap-2 bg-[#0047AB] text-white font-extrabold text-xs sm:text-sm py-3 px-4 rounded-xl border-2 border-[#0047AB] shadow-[3px_3px_0px_#F5B800]"
+                        className="btn-retro-mustard w-full inline-flex items-center justify-center gap-2 bg-[#0047AB] text-white font-extrabold text-xs sm:text-sm py-3 px-4 rounded-xl border-2 border-[#0047AB] shadow-[3px_3px_0px_#F5B800]"
                       >
                         <span>Pedir no iFood →</span>
                         <ExternalLink className="w-3.5 h-3.5 text-[#F5B800]" />
-                      </a>
+                      </RetroMotionAnchor>
                     </div>
-                  </article>
+                  </RetroMotionCard>
                 </ScrollReveal>
               ))}
             </div>
@@ -219,20 +227,20 @@ export default function DeliveryPage() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3.5">
-                  <Link
+                  <RetroMotionLink
                     href="/cardapio"
-                    className="btn-retro btn-retro-ink inline-flex items-center gap-2 bg-[#F5B800] text-[#0B192C] font-extrabold text-sm px-5 py-3 rounded-xl border-2 border-white shadow-[4px_4px_0px_#0B192C] whitespace-nowrap"
+                    className="btn-retro-ink inline-flex items-center gap-2 bg-[#F5B800] text-[#0B192C] font-extrabold text-sm px-5 py-3 rounded-xl border-2 border-white shadow-[4px_4px_0px_#0B192C] whitespace-nowrap"
                   >
                     <UtensilsCrossed className="w-4 h-4 text-[#0047AB]" />
                     <span>Ver Cardápio Completo</span>
-                  </Link>
-                  <Link
+                  </RetroMotionLink>
+                  <RetroMotionLink
                     href="/#portinhas"
-                    className="btn-retro btn-retro-ink inline-flex items-center gap-2 bg-white text-[#0047AB] font-extrabold text-sm px-5 py-3 rounded-xl border-2 border-white shadow-[4px_4px_0px_#0B192C] whitespace-nowrap"
+                    className="btn-retro-ink inline-flex items-center gap-2 bg-white text-[#0047AB] font-extrabold text-sm px-5 py-3 rounded-xl border-2 border-white shadow-[4px_4px_0px_#0B192C] whitespace-nowrap"
                   >
                     <MapPin className="w-4 h-4 text-[#D92B2B]" />
                     <span>Ver Portinhas</span>
-                  </Link>
+                  </RetroMotionLink>
                 </div>
               </div>
             </ScrollReveal>

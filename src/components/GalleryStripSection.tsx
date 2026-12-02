@@ -2,7 +2,11 @@ import React from "react";
 import Image from "next/image";
 import { Camera } from "lucide-react";
 import { GALLERY_PHOTOS } from "@/data/patties";
-import { ParallaxLayer } from "./ParallaxLayer";
+import {
+  GalleryParallaxColumn,
+  GalleryParallaxGrid,
+  GalleryPhotoCard,
+} from "./MotionPrimitives";
 import { ScrollReveal } from "./ScrollReveal";
 
 export function GalleryStripSection() {
@@ -32,29 +36,28 @@ export function GalleryStripSection() {
           </div>
         </ScrollReveal>
 
-        {/* Galeria das 5 Fotos Reais em Molduras Polaroid / Filme Retrô */}
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-5 py-1 lg:py-4">
+        {/* Galeria das 5 Fotos Reais com Paralaxe Alternado no Desktop (lg:) e Hover Tátil */}
+        <GalleryParallaxGrid className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-5 py-1 lg:py-4">
           {GALLERY_PHOTOS.map((photo, index) => {
             const isLast = index === GALLERY_PHOTOS.length - 1;
-            const parallaxSpeed = index % 2 === 0 ? 0.06 : -0.06;
             return (
-              <ScrollReveal
+              <GalleryParallaxColumn
                 key={photo.id}
-                direction="left"
-                delay={index * 100}
+                index={index}
                 className={
                   isLast
                     ? "col-span-2 w-full max-w-[52%] mx-auto lg:col-span-1 lg:max-w-none h-full"
                     : "h-full"
                 }
               >
-                <ParallaxLayer
-                  speed={parallaxSpeed}
-                  minWidth={1024}
+                <ScrollReveal
+                  direction="left"
+                  delay={index * 100}
                   className="h-full"
                 >
-                  <figure
-                    className={`group card-retro bg-white border-2 border-[#0047AB] rounded-xl sm:rounded-2xl p-2 sm:p-3 shadow-[3px_3px_0px_#0047AB] sm:shadow-[4px_4px_0px_#0047AB] hover:rotate-0 flex flex-col justify-between h-full ${photo.tiltClass}`}
+                  <GalleryPhotoCard
+                    index={index}
+                    className="group card-retro-tactile bg-white border-2 border-[#0047AB] rounded-xl sm:rounded-2xl p-2 sm:p-3 shadow-[3px_3px_0px_#0047AB] sm:shadow-[4px_4px_0px_#0047AB] flex flex-col justify-between h-full cursor-pointer"
                   >
                     <div>
                       <div className="relative aspect-[345/460] w-full overflow-hidden rounded-lg sm:rounded-xl border-2 border-[#0047AB] bg-[#F8F7F3]">
@@ -79,12 +82,12 @@ export function GalleryStripSection() {
                         </p>
                       </figcaption>
                     </div>
-                  </figure>
-                </ParallaxLayer>
-              </ScrollReveal>
+                  </GalleryPhotoCard>
+                </ScrollReveal>
+              </GalleryParallaxColumn>
             );
           })}
-        </div>
+        </GalleryParallaxGrid>
       </div>
     </section>
   );

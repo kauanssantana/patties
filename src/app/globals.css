@@ -103,6 +103,28 @@
   box-shadow: 1px 1px 0px var(--retro-shadow-color);
 }
 
+/* Versão para Framer Motion (transform controlado pela mola sem conflito CSS) */
+.btn-retro-tactile {
+  --retro-shadow-color: #0047AB;
+  transition: box-shadow 180ms ease-out, background-color 180ms ease-out, color 180ms ease-out;
+}
+
+.btn-retro-tactile.btn-retro-mustard {
+  --retro-shadow-color: #F5B800;
+}
+
+.btn-retro-tactile.btn-retro-ink {
+  --retro-shadow-color: #0B192C;
+}
+
+.btn-retro-tactile:hover {
+  box-shadow: 6px 6px 0px var(--retro-shadow-color);
+}
+
+.btn-retro-tactile:active {
+  box-shadow: 1px 1px 0px var(--retro-shadow-color);
+}
+
 .card-retro {
   transition: all 300ms ease-out;
 }
@@ -114,6 +136,18 @@
 
 .card-retro:active {
   transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #0047AB;
+}
+
+.card-retro-tactile {
+  transition: box-shadow 180ms ease-out, border-color 180ms ease-out;
+}
+
+.card-retro-tactile:hover {
+  box-shadow: 6px 6px 0px #0047AB;
+}
+
+.card-retro-tactile:active {
   box-shadow: 1px 1px 0px #0047AB;
 }
 

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
   ArrowLeft,
   Clock,
@@ -11,6 +10,11 @@ import {
 import { BackToTopButton } from "@/components/BackToTopButton";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { Footer } from "@/components/Footer";
+import {
+  RetroMotionAnchor,
+  RetroMotionCard,
+  RetroMotionLink,
+} from "@/components/MotionPrimitives";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { TopbarHeader } from "@/components/TopbarHeader";
 
@@ -33,13 +37,13 @@ export default function DuvidasPage() {
         <section className="bg-white border-b-2 border-[#0047AB]">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-5">
             <ScrollReveal direction="up" delay={0}>
-              <Link
+              <RetroMotionLink
                 href="/"
-                className="btn-retro btn-retro-mustard inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F8F7F3] text-[#0047AB] border-2 border-[#0047AB] shadow-[2px_2px_0px_#F5B800] text-xs font-extrabold uppercase tracking-wider"
+                className="btn-retro-mustard inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F8F7F3] text-[#0047AB] border-2 border-[#0047AB] shadow-[2px_2px_0px_#F5B800] text-xs font-extrabold uppercase tracking-wider"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Voltar para a Home</span>
-              </Link>
+              </RetroMotionLink>
             </ScrollReveal>
 
             <div className="space-y-3 max-w-2xl">
@@ -99,7 +103,7 @@ export default function DuvidasPage() {
               <div className="grid md:grid-cols-2 gap-6">
                 {/* Card WhatsApp Oficial */}
                 <ScrollReveal direction="up" delay={100} className="h-full">
-                  <article className="card-retro bg-white border-2 border-[#0047AB] rounded-2xl p-6 sm:p-7 shadow-[4px_4px_0px_#0047AB] flex flex-col justify-between gap-6 h-full">
+                  <RetroMotionCard className="bg-white border-2 border-[#0047AB] rounded-2xl p-6 sm:p-7 shadow-[4px_4px_0px_#0047AB] flex flex-col justify-between gap-6 h-full">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-3">
                         <span className="w-11 h-11 rounded-xl bg-[#16A34A] text-white border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] flex items-center justify-center">
@@ -121,22 +125,22 @@ export default function DuvidasPage() {
                       </p>
                     </div>
 
-                    <a
+                    <RetroMotionAnchor
                       href={WHATSAPP_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-retro w-full inline-flex items-center justify-center gap-2 bg-[#F5B800] text-[#0B192C] font-extrabold text-sm py-3 px-5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#0047AB]"
+                      className="w-full inline-flex items-center justify-center gap-2 bg-[#F5B800] text-[#0B192C] font-extrabold text-sm py-3 px-5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#0047AB]"
                     >
                       <MessageCircle className="w-4 h-4 text-[#15803D]" />
                       <span>Chamar no WhatsApp</span>
                       <ExternalLink className="w-4 h-4 text-[#0047AB]" />
-                    </a>
-                  </article>
+                    </RetroMotionAnchor>
+                  </RetroMotionCard>
                 </ScrollReveal>
 
                 {/* Card E-mail de Atendimento */}
                 <ScrollReveal direction="up" delay={200} className="h-full">
-                  <article className="card-retro bg-white border-2 border-[#0047AB] rounded-2xl p-6 sm:p-7 shadow-[4px_4px_0px_#0047AB] flex flex-col justify-between gap-6 h-full">
+                  <RetroMotionCard className="bg-white border-2 border-[#0047AB] rounded-2xl p-6 sm:p-7 shadow-[4px_4px_0px_#0047AB] flex flex-col justify-between gap-6 h-full">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-3">
                         <span className="w-11 h-11 rounded-xl bg-[#0047AB] text-white border-2 border-[#0047AB] shadow-[2px_2px_0px_#F5B800] flex items-center justify-center">
@@ -158,14 +162,14 @@ export default function DuvidasPage() {
                       </p>
                     </div>
 
-                    <a
+                    <RetroMotionAnchor
                       href="mailto:atendimento@eatopia.com.br"
-                      className="btn-retro btn-retro-mustard w-full inline-flex items-center justify-center gap-2 bg-[#0047AB] text-white font-extrabold text-sm py-3 px-5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#F5B800]"
+                      className="btn-retro-mustard w-full inline-flex items-center justify-center gap-2 bg-[#0047AB] text-white font-extrabold text-sm py-3 px-5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#F5B800]"
                     >
                       <Mail className="w-4 h-4 text-[#F5B800]" />
                       <span>Enviar E-mail</span>
-                    </a>
-                  </article>
+                    </RetroMotionAnchor>
+                  </RetroMotionCard>
                 </ScrollReveal>
               </div>
             </div>

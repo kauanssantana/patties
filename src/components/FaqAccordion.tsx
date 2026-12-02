@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Bike,
   ChevronDown,
@@ -10,6 +10,7 @@ import {
   MapPin,
   UtensilsCrossed,
 } from "lucide-react";
+import { RetroMotionLink } from "./MotionPrimitives";
 import { ScrollReveal } from "./ScrollReveal";
 
 interface FaqEntry {
@@ -96,20 +97,20 @@ const FAQ_ENTRIES: FaqEntry[] = [
         </p>
 
         <div className="flex flex-wrap items-center gap-3 pt-1">
-          <Link
+          <RetroMotionLink
             href="/cardapio"
-            className="btn-retro inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#F8F7F3] text-[#0047AB] border-2 border-[#0047AB] shadow-[3px_3px_0px_#0047AB] text-xs sm:text-sm font-extrabold"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#F8F7F3] text-[#0047AB] border-2 border-[#0047AB] shadow-[3px_3px_0px_#0047AB] text-xs sm:text-sm font-extrabold"
           >
             <UtensilsCrossed className="w-4 h-4 text-[#D92B2B]" />
             <span>Ver Cardápio no Site</span>
-          </Link>
-          <Link
+          </RetroMotionLink>
+          <RetroMotionLink
             href="/delivery"
-            className="btn-retro inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#F5B800] text-[#0B192C] border-2 border-[#0047AB] shadow-[3px_3px_0px_#0047AB] text-xs sm:text-sm font-extrabold"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#F5B800] text-[#0B192C] border-2 border-[#0047AB] shadow-[3px_3px_0px_#0047AB] text-xs sm:text-sm font-extrabold"
           >
             <Bike className="w-4 h-4 text-[#0047AB]" />
             <span>Ver Lojas no iFood</span>
-          </Link>
+          </RetroMotionLink>
         </div>
       </div>
     ),
@@ -261,6 +262,7 @@ const FAQ_ENTRIES: FaqEntry[] = [
 
 export function FaqAccordion() {
   const [openId, setOpenId] = useState<string | null>(FAQ_ENTRIES[0].id);
+  const prefersReduced = useReducedMotion();
 
   const toggleItem = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -290,34 +292,52 @@ export function FaqAccordion() {
                   </span>
                 </div>
 
-                <span
-                  className={`shrink-0 w-9 h-9 rounded-xl border-2 border-[#0047AB] flex items-center justify-center transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                <motion.span
+                  animate={{ rotate: isOpen ? 180 : 0 }}
+                  transition={
+                    prefersReduced
+                      ? { duration: 0 }
+                      : { type: "spring", stiffness: 360, damping: 26 }
+                  }
+                  className={`shrink-0 w-9 h-9 rounded-xl border-2 border-[#0047AB] flex items-center justify-center transition-colors duration-200 ${
                     isOpen
-                      ? "bg-[#0047AB] text-white rotate-180"
-                      : "bg-[#F8F7F3] text-[#0047AB] rotate-0"
+                      ? "bg-[#0047AB] text-white"
+                      : "bg-[#F8F7F3] text-[#0047AB]"
                   }`}
                 >
                   <ChevronDown className="w-5 h-5" strokeWidth={2.5} />
-                </span>
+                </motion.span>
               </button>
 
-              <div
-                id={`faq-panel-${item.id}`}
-                role="region"
-                aria-labelledby={`faq-trigger-${item.id}`}
-                aria-hidden={!isOpen}
-                className={`grid transition-[grid-template-rows,opacity,visibility] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  isOpen
-                    ? "grid-rows-[1fr] opacity-100 visible"
-                    : "grid-rows-[0fr] opacity-0 invisible"
-                }`}
-              >
-                <div className="overflow-hidden">
-                  <div className="px-5 sm:px-7 pb-6 pt-4 border-t-2 border-dashed border-[#0047AB]/25 text-sm sm:text-base text-[#0B192C]/90 font-medium leading-relaxed">
-                    {item.content}
-                  </div>
-                </div>
-              </div>
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    id={`faq-panel-${item.id}`}
+                    role="region"
+                    aria-labelledby={`faq-trigger-${item.id}`}
+                    initial={
+                      prefersReduced
+                        ? { opacity: 1 }
+                        : { height: 0, opacity: 0 }
+                    }
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={
+                      prefersReduced
+                        ? { opacity: 0 }
+                        : { height: 0, opacity: 0 }
+                    }
+                    transition={{
+                      duration: prefersReduced ? 0 : 0.32,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="overflow-hidden"
+                  >
+                    <div className="px-5 sm:px-7 pb-6 pt-4 border-t-2 border-dashed border-[#0047AB]/25 text-sm sm:text-base text-[#0B192C]/90 font-medium leading-relaxed">
+                      {item.content}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </ScrollReveal>
         );
