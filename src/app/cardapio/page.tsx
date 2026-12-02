@@ -5,6 +5,7 @@ import { ArrowLeft, ExternalLink, MapPin, ShoppingBag } from "lucide-react";
 import { BackToTopButton } from "@/components/BackToTopButton";
 import { Footer } from "@/components/Footer";
 import { MenuCatalog } from "@/components/MenuCatalog";
+import { ParallaxLayer } from "@/components/ParallaxLayer";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { TopbarHeader } from "@/components/TopbarHeader";
 
@@ -22,15 +23,20 @@ export default function CardapioPage() {
       <main className="flex-1">
         {/* Banner Editorial de Topo com Foto Oficial + Overlay Azul Escuro */}
         <section className="relative overflow-hidden border-b-2 border-[#0047AB]">
-          <div className="relative min-h-[320px] sm:min-h-[380px] flex items-center">
-            <Image
-              src="/patties-banner.jpg"
-              alt="Burger ultra-smashed, batatas fritas e saquinho clássico da Patties"
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-center"
-            />
+          <div className="relative min-h-[320px] sm:min-h-[380px] flex items-center overflow-hidden">
+            <ParallaxLayer
+              speed={0.2}
+              className="absolute -inset-y-10 inset-x-0 pointer-events-none"
+            >
+              <Image
+                src="/patties-banner.jpg"
+                alt="Burger ultra-smashed, batatas fritas e saquinho clássico da Patties"
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover object-center scale-110"
+              />
+            </ParallaxLayer>
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-r from-[#0B192C]/90 via-[#0047AB]/70 to-[#0B192C]/35"

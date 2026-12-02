@@ -68,141 +68,151 @@ export function PortinhasSection() {
       id="portinhas"
       className="scroll-mt-24 py-16 sm:py-24 bg-white border-t-2 border-[#0047AB]"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
-        {/* Cabeçalho */}
-        <ScrollReveal direction="up" delay={0}>
-          <div className="grid lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-8 space-y-3">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0047AB] text-white text-xs font-extrabold uppercase tracking-wider border-2 border-[#0047AB] whitespace-nowrap">
-                <Store className="w-3.5 h-3.5 text-[#F5B800]" />
-                Nossas Portinhas &amp; Delivery
-              </span>
-              <h2 className="font-display font-black text-3xl sm:text-5xl text-[#0047AB] leading-tight">
-                Chegou na portinha, pediu no balcão, saiu feliz.
-              </h2>
-              <p className="text-base sm:text-lg text-[#0B192C]/85 font-medium max-w-2xl">
-                As nossas famosas <strong>Portinhas</strong> são lojas compactas,
-                diretas ao ponto e cheias de personalidade em São Paulo: toldo
-                listrado azul e branco, chapa tinindo e o seu saquinho quentinho na
-                mão em minutos.
-              </p>
-            </div>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12 sm:space-y-16">
+        {/* Seção em Duas Colunas no Desktop: Painel Sticky à Esquerda + Lista de Unidades à Direita */}
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Coluna Esquerda Sticky no Desktop (título, introdução e filtros de região) */}
+          <div className="lg:col-span-4 lg:sticky lg:top-28 self-start space-y-6">
+            <ScrollReveal direction="up" delay={0}>
+              <div className="space-y-3.5">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0047AB] text-white text-xs font-extrabold uppercase tracking-wider border-2 border-[#0047AB] whitespace-nowrap">
+                  <Store className="w-3.5 h-3.5 text-[#F5B800]" />
+                  Nossas Portinhas &amp; Delivery
+                </span>
+                <h2 className="font-display font-black text-3xl sm:text-4xl text-[#0047AB] leading-tight">
+                  Chegou na portinha, pediu no balcão, saiu feliz.
+                </h2>
+                <p className="text-sm sm:text-base text-[#0B192C]/85 font-medium leading-relaxed">
+                  As nossas famosas <strong>Portinhas</strong> são lojas compactas,
+                  diretas ao ponto e cheias de personalidade em São Paulo: toldo
+                  listrado azul e branco, chapa tinindo e o seu saquinho quentinho na
+                  mão em minutos.
+                </p>
+              </div>
+            </ScrollReveal>
 
-            <div className="lg:col-span-4 flex lg:justify-end">
+            {/* Filtros por Região / Formato */}
+            <ScrollReveal direction="up" delay={80}>
+              <div className="space-y-2.5">
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#0047AB]">
+                  Filtrar por formato ({filteredUnits.length})
+                </p>
+                <div
+                  role="tablist"
+                  aria-label="Filtrar unidades da Patties"
+                  className="flex flex-wrap gap-2"
+                >
+                  {FILTERS.map((filter) => {
+                    const isActive = activeFilter === filter.id;
+                    return (
+                      <button
+                        key={filter.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() => setActiveFilter(filter.id)}
+                        className={`btn-retro px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 border-[#0047AB] cursor-pointer ${
+                          isActive
+                            ? "btn-retro-mustard bg-[#0047AB] text-white shadow-[3px_3px_0px_#F5B800]"
+                            : "bg-[#F8F7F3] text-[#0047AB] hover:bg-[#F5B800]/30 shadow-[2px_2px_0px_#0047AB]"
+                        }`}
+                      >
+                        {filter.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal direction="up" delay={140}>
               <a
                 href="https://www.ifood.com.br/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-retro inline-flex items-center gap-2.5 bg-[#D92B2B] text-white font-extrabold text-sm sm:text-base px-6 py-4 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#0047AB] whitespace-nowrap"
+                className="btn-retro inline-flex items-center gap-2.5 bg-[#D92B2B] text-white font-extrabold text-sm px-5 py-3.5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#0047AB] whitespace-nowrap"
               >
-                <ShoppingBag className="w-5 h-5" />
+                <ShoppingBag className="w-4 h-4" />
                 <span>Pedir Agora no Delivery</span>
                 <ExternalLink className="w-4 h-4" />
               </a>
-            </div>
+            </ScrollReveal>
           </div>
-        </ScrollReveal>
 
-        {/* Filtros por Região / Formato */}
-        <ScrollReveal direction="up" delay={80}>
-          <div
-            role="tablist"
-            aria-label="Filtrar unidades da Patties"
-            className="flex flex-wrap gap-2.5"
-          >
-            {FILTERS.map((filter) => {
-              const isActive = activeFilter === filter.id;
-              return (
-                <button
-                  key={filter.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveFilter(filter.id)}
-                  className={`btn-retro px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-[#0047AB] cursor-pointer ${
-                    isActive
-                      ? "btn-retro-mustard bg-[#0047AB] text-white shadow-[3px_3px_0px_#F5B800]"
-                      : "bg-[#F8F7F3] text-[#0047AB] hover:bg-[#F5B800]/30 shadow-[2px_2px_0px_#0047AB]"
-                  }`}
+          {/* Coluna Direita: Grid de Unidades — Topo Listrado + Foto Real em Moldura Retrô */}
+          <div className="lg:col-span-8">
+            <div className="grid sm:grid-cols-2 gap-6">
+              {filteredUnits.map((unit, index) => (
+                <ScrollReveal
+                  key={`${activeFilter}-${unit.id}`}
+                  direction="up"
+                  delay={(index % 2) * 100}
+                  className="h-full"
                 >
-                  {filter.label}
-                </button>
-              );
-            })}
-          </div>
-        </ScrollReveal>
+                  <article className="group card-retro bg-[#F8F7F3] border-2 border-[#0047AB] rounded-2xl overflow-hidden shadow-[4px_4px_0px_#0047AB] flex flex-col justify-between h-full">
+                    <div>
+                      {/* Mini Toldo Listrado no Topo de Cada Portinha */}
+                      <div
+                        aria-hidden="true"
+                        className="h-3.5 w-full bg-patties-awning border-b-2 border-[#0047AB]"
+                      />
 
-        {/* Grid de Unidades — Topo Listrado + Foto Real em Moldura Retrô */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredUnits.map((unit, index) => (
-            <ScrollReveal
-              key={`${activeFilter}-${unit.id}`}
-              direction="up"
-              delay={(index % 3) * 100}
-              className="h-full"
-            >
-              <article className="group card-retro bg-[#F8F7F3] border-2 border-[#0047AB] rounded-2xl overflow-hidden shadow-[4px_4px_0px_#0047AB] flex flex-col justify-between h-full">
-                <div>
-                  {/* Mini Toldo Listrado no Topo de Cada Portinha */}
-                  <div
-                    aria-hidden="true"
-                    className="h-3.5 w-full bg-patties-awning border-b-2 border-[#0047AB]"
-                  />
+                      {/* Foto Real com Moldura Retrô */}
+                      <UnitPhotoFrame unit={unit} />
 
-                  {/* Foto Real com Moldura Retrô */}
-                  <UnitPhotoFrame unit={unit} />
-
-                  <div className="p-5 sm:p-6 space-y-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#F5B800] text-[#0B192C] border border-[#0047AB] whitespace-nowrap">
-                        {CATEGORY_LABEL[unit.category]}
-                      </span>
-                      <span className="text-xs font-bold text-[#0047AB] text-right">
-                        {unit.neighborhood}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display font-black text-2xl text-[#0047AB] leading-snug">
-                      {unit.name}
-                    </h3>
-
-                    <div className="space-y-2.5 text-sm text-[#0B192C]/90">
-                      <p className="flex items-start gap-2 font-semibold">
-                        <MapPin className="w-4 h-4 text-[#D92B2B] shrink-0 mt-0.5" />
-                        <span>{unit.address}</span>
-                      </p>
-                      <div className="flex items-start gap-2 font-medium text-[#0B192C]/80">
-                        <Clock className="w-4 h-4 text-[#0047AB] shrink-0 mt-0.5" />
-                        <div className="space-y-0.5">
-                          {unit.hours.map((line) => (
-                            <p key={line}>{line}</p>
-                          ))}
+                      <div className="p-5 sm:p-6 space-y-4">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#F5B800] text-[#0B192C] border border-[#0047AB] whitespace-nowrap">
+                            {CATEGORY_LABEL[unit.category]}
+                          </span>
+                          <span className="text-xs font-bold text-[#0047AB] text-right">
+                            {unit.neighborhood}
+                          </span>
                         </div>
+
+                        <h3 className="font-display font-black text-2xl text-[#0047AB] leading-snug">
+                          {unit.name}
+                        </h3>
+
+                        <div className="space-y-2.5 text-sm text-[#0B192C]/90">
+                          <p className="flex items-start gap-2 font-semibold">
+                            <MapPin className="w-4 h-4 text-[#D92B2B] shrink-0 mt-0.5" />
+                            <span>{unit.address}</span>
+                          </p>
+                          <div className="flex items-start gap-2 font-medium text-[#0B192C]/80">
+                            <Clock className="w-4 h-4 text-[#0047AB] shrink-0 mt-0.5" />
+                            <div className="space-y-0.5">
+                              {unit.hours.map((line) => (
+                                <p key={line}>{line}</p>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+
+                        {unit.note && (
+                          <p className="text-xs font-medium text-[#0B192C]/80 bg-white border border-[#0047AB]/35 rounded-lg p-3 leading-relaxed">
+                            {unit.note}
+                          </p>
+                        )}
                       </div>
                     </div>
 
-                    {unit.note && (
-                      <p className="text-xs font-medium text-[#0B192C]/80 bg-white border border-[#0047AB]/35 rounded-lg p-3 leading-relaxed">
-                        {unit.note}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="px-5 sm:px-6 pb-5 pt-2">
-                  <a
-                    href={unit.orderUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-retro w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-[#F5B800] text-[#0047AB] font-extrabold text-xs sm:text-sm py-2.5 px-4 rounded-xl border-2 border-[#0047AB] shadow-[3px_3px_0px_#0047AB]"
-                  >
-                    <span>Pedir nesta região</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </article>
-            </ScrollReveal>
-          ))}
+                    <div className="px-5 sm:px-6 pb-5 pt-2">
+                      <a
+                        href={unit.orderUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-retro w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-[#F5B800] text-[#0047AB] font-extrabold text-xs sm:text-sm py-2.5 px-4 rounded-xl border-2 border-[#0047AB] shadow-[3px_3px_0px_#0047AB]"
+                      >
+                        <span>Pedir nesta região</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  </article>
+                </ScrollReveal>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Banner Horizontal para Hubs de Delivery / Entregas com Amor + Foto Lifestyle */}

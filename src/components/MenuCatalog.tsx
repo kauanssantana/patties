@@ -108,6 +108,19 @@ export function MenuCatalog() {
       ? MENU_CATEGORIES
       : MENU_CATEGORIES.filter((cat) => cat.id === activeCategory);
 
+  const handleSelectCategory = (category: FilterValue) => {
+    setActiveCategory(category);
+    const el = catalogTopRef.current;
+    if (el && el.getBoundingClientRect().top < 110) {
+      requestAnimationFrame(() => {
+        el.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      });
+    }
+  };
+
   const handleGoToCombos = () => {
     setActiveCategory("combos");
     requestAnimationFrame(() => {
@@ -121,15 +134,15 @@ export function MenuCatalog() {
   return (
     <section
       ref={catalogTopRef}
-      className="scroll-mt-24 py-12 sm:py-16 bg-[#F8F7F3]"
+      className="scroll-mt-28 py-12 sm:py-16 bg-[#F8F7F3]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
-        {/* Abas de Filtro Interativo por Categoria */}
-        <div className="bg-white border-2 border-[#0047AB] rounded-2xl p-4 sm:p-5 shadow-[4px_4px_0px_#0047AB] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        {/* Abas de Filtro Interativo por Categoria (Sticky abaixo do Header) */}
+        <div className="sticky top-[106px] sm:top-[116px] z-30 bg-white/95 backdrop-blur-md border-2 border-[#0047AB] rounded-2xl p-3 sm:p-4 shadow-[4px_4px_0px_#0047AB] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 transition-all duration-300 ease-out">
           <div
             role="tablist"
             aria-label="Filtrar cardápio por categoria"
-            className="flex flex-wrap gap-2.5"
+            className="flex flex-nowrap overflow-x-auto sm:flex-wrap gap-2 sm:gap-2.5 pb-1 sm:pb-0"
           >
             {FILTER_TABS.map((tab) => {
               const isActive = activeCategory === tab.id;
@@ -139,8 +152,8 @@ export function MenuCatalog() {
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => setActiveCategory(tab.id)}
-                  className={`btn-retro px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-[#0047AB] cursor-pointer ${
+                  onClick={() => handleSelectCategory(tab.id)}
+                  className={`btn-retro shrink-0 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-[#0047AB] cursor-pointer whitespace-nowrap ${
                     isActive
                       ? "btn-retro-mustard bg-[#0047AB] text-white shadow-[3px_3px_0px_#F5B800]"
                       : "bg-[#F8F7F3] text-[#0047AB] hover:bg-[#F5B800]/30 shadow-[2px_2px_0px_#0047AB]"
@@ -152,7 +165,7 @@ export function MenuCatalog() {
             })}
           </div>
 
-          <span className="text-xs font-extrabold uppercase tracking-wider text-[#0047AB] whitespace-nowrap">
+          <span className="hidden sm:inline-block text-xs font-extrabold uppercase tracking-wider text-[#0047AB] whitespace-nowrap">
             {activeCategory === "todos"
               ? `${MENU_ITEMS.length} itens no cardápio`
               : `${MENU_ITEMS.filter((i) => i.category === activeCategory).length} itens nesta categoria`}

@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { ArrowRight, Flame, MapPin, Sparkles } from "lucide-react";
+import { ParallaxLayer } from "./ParallaxLayer";
 import { ScrollReveal } from "./ScrollReveal";
 import { StampBadge } from "./StampBadge";
 
@@ -97,71 +98,80 @@ export function HeroSection() {
             delay={160}
             className="lg:col-span-5 relative flex justify-center"
           >
-            <div className="relative w-full max-w-md bg-[#F8F7F3] border-2 border-[#0047AB] rounded-2xl shadow-[6px_6px_0px_#0047AB] p-4 sm:p-5">
-              {/* Faixa Quadriculada Decorativa no Topo */}
-              <div className="h-5 w-full bg-patties-checker border-2 border-[#0047AB] rounded-lg mb-4" />
+            <div className="relative w-full max-w-md">
+              <ParallaxLayer speed={0.08}>
+                <div className="relative w-full bg-[#F8F7F3] border-2 border-[#0047AB] rounded-2xl shadow-[6px_6px_0px_#0047AB] p-4 sm:p-5">
+                  {/* Faixa Quadriculada Decorativa no Topo */}
+                  <div className="h-5 w-full bg-patties-checker border-2 border-[#0047AB] rounded-lg mb-4" />
 
-              {/* Polaroid Principal: Burger + Batatas + Copo Patties */}
-              <div className="group card-retro bg-white border-2 border-[#0047AB] rounded-xl p-3 shadow-[3px_3px_0px_#0047AB]">
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg border-2 border-[#0047AB]">
-                  <Image
-                    src="/burguer-front.jpg"
-                    alt="Hambúrguer ultra-smashed do Patties acompanhado de batatas fritas e copo oficial"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 420px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#D92B2B] text-white text-[10px] font-extrabold uppercase tracking-widest border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] whitespace-nowrap">
-                    Chapa Quente • Sem Frescura
-                  </span>
-                </div>
+                  {/* Polaroid Principal: Burger + Batatas + Copo Patties */}
+                  <div className="group card-retro bg-white border-2 border-[#0047AB] rounded-xl p-3 shadow-[3px_3px_0px_#0047AB]">
+                    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg border-2 border-[#0047AB]">
+                      <Image
+                        src="/burguer-front.jpg"
+                        alt="Hambúrguer ultra-smashed do Patties acompanhado de batatas fritas e copo oficial"
+                        fill
+                        priority
+                        sizes="(max-width: 1024px) 100vw, 420px"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#D92B2B] text-white text-[10px] font-extrabold uppercase tracking-widest border-2 border-[#0047AB] shadow-[2px_2px_0px_#0047AB] whitespace-nowrap">
+                        Chapa Quente • Sem Frescura
+                      </span>
+                    </div>
 
-                {/* Legenda estilo Diner */}
-                <div className="mt-3 pt-3 border-t-2 border-dashed border-[#0047AB]/30 flex items-center justify-between gap-3">
-                  <div>
-                    <p className="font-display font-black text-lg text-[#0047AB] leading-tight">
-                      Original Ultrasmash &amp; Fritas
-                    </p>
-                    <p className="text-xs font-semibold text-[#0B192C]/75">
-                      Crosta rendada • Queijo derretido • Saquinho na mão
+                    {/* Legenda estilo Diner */}
+                    <div className="mt-3 pt-3 border-t-2 border-dashed border-[#0047AB]/30 flex items-center justify-between gap-3">
+                      <div>
+                        <p className="font-display font-black text-lg text-[#0047AB] leading-tight">
+                          Original Ultrasmash &amp; Fritas
+                        </p>
+                        <p className="text-xs font-semibold text-[#0B192C]/75">
+                          Crosta rendada • Queijo derretido • Saquinho na mão
+                        </p>
+                      </div>
+                      <span className="shrink-0 px-2.5 py-1 rounded-lg bg-[#F5B800] text-[#0B192C] border-2 border-[#0047AB] font-extrabold text-xs whitespace-nowrap">
+                        Desde SP
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Mini Polaroid Secundária (Fachada Brooklin) no canto inferior esquerdo */}
+                  <div className="group card-retro hidden sm:block absolute -bottom-6 -left-6 w-28 bg-white p-1.5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#0047AB] -rotate-6 hover:rotate-0">
+                    <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg border border-[#0047AB]">
+                      <Image
+                        src="/patties-burguer-frente-loja-brooklin.jpg"
+                        alt="Fachada da Portinha Patties Brooklin"
+                        fill
+                        sizes="120px"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                    <p className="text-[9px] font-extrabold uppercase tracking-wider text-center text-[#0047AB] mt-1">
+                      Brooklin • 1420B
                     </p>
                   </div>
-                  <span className="shrink-0 px-2.5 py-1 rounded-lg bg-[#F5B800] text-[#0B192C] border-2 border-[#0047AB] font-extrabold text-xs whitespace-nowrap">
-                    Desde SP
-                  </span>
                 </div>
-              </div>
+              </ParallaxLayer>
 
-              {/* Mini Polaroid Secundária (Fachada Brooklin) no canto inferior esquerdo */}
-              <div className="group card-retro hidden sm:block absolute -bottom-6 -left-6 w-28 bg-white p-1.5 rounded-xl border-2 border-[#0047AB] shadow-[4px_4px_0px_#0047AB] -rotate-6 hover:rotate-0">
-                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg border border-[#0047AB]">
-                  <Image
-                    src="/patties-burguer-frente-loja-brooklin.jpg"
-                    alt="Fachada da Portinha Patties Brooklin"
-                    fill
-                    sizes="120px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+              {/* Selo Circular Flutuante com Rotação Lenta e Paralaxe em Camada */}
+              <ParallaxLayer
+                speed={-0.12}
+                className="absolute -top-6 -right-4 sm:-top-8 sm:-right-7 z-10"
+              >
+                <div className="animate-float">
+                  <div className="rotate-6">
+                    <StampBadge
+                      ringText="MAKING BURGERS LIKE OLD TIMES! • PATTIES • "
+                      centerTop="100%"
+                      centerBottom="SMASH"
+                      variant="mustard"
+                      size="md"
+                      spin
+                    />
+                  </div>
                 </div>
-                <p className="text-[9px] font-extrabold uppercase tracking-wider text-center text-[#0047AB] mt-1">
-                  Brooklin • 1420B
-                </p>
-              </div>
-
-              {/* Selo Circular Flutuante com Rotação Lenta */}
-              <div className="animate-float absolute -top-6 -right-4 sm:-top-8 sm:-right-7 z-10">
-                <div className="rotate-6">
-                  <StampBadge
-                    ringText="MAKING BURGERS LIKE OLD TIMES! • PATTIES • "
-                    centerTop="100%"
-                    centerBottom="SMASH"
-                    variant="mustard"
-                    size="md"
-                    spin
-                  />
-                </div>
-              </div>
+              </ParallaxLayer>
             </div>
           </ScrollReveal>
         </div>
