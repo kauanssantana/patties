@@ -24,6 +24,17 @@ export const metadata: Metadata = {
     shortcut: "/logo.png",
     apple: "/logo.png",
   },
+  // TEMPORÁRIO (PRÉVIA): liberar indexação no lançamento oficial
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: {
+      index: false,
+      follow: false,
+      noimageindex: true,
+    },
+  },
   keywords: [
     "Patties",
     "Patties Burger",
